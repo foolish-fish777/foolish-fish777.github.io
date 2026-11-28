@@ -139,10 +139,20 @@ main {
   padding: 2.25rem 0 3rem;
 }
 
+main:has(> .page-hero) {
+  padding-top: 0;
+  padding-bottom: 2.5rem;
+}
+
 .page-head {
   margin-bottom: 1.5rem;
   padding-bottom: 1.15rem;
   border-bottom: 1px solid var(--line);
+}
+
+main:has(> .page-hero) .page-head {
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.9rem;
 }
 
 h1,
@@ -344,29 +354,268 @@ address {
   padding: 1.25rem 0 2.25rem;
 }
 
-.world-quote {
-  background:
-    linear-gradient(rgba(250, 247, 238, 0.62), rgba(250, 247, 238, 0.38)),
-    #efe7d3 url("../images/world-map-vintage.jpg") center 32% / cover no-repeat;
-  border-top: 1px solid #d8cbb2;
-  padding: 3.25rem 1rem 2.75rem;
-  margin-top: 1rem;
+html.welcome-pending {
+  background: var(--bg);
 }
 
-.world-quote-inner {
-  width: min(100% - 2rem, 40rem);
+html.welcome-pending body {
+  visibility: hidden;
+}
+
+html.welcome-open {
+  overflow: hidden;
+}
+
+.welcome-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: auto;
+  padding: 2.25rem 1.25rem;
+  background-color: #efe7d3;
+  background-image:
+    radial-gradient(ellipse 72% 78% at center, rgba(250, 247, 238, 0.9) 0%, rgba(250, 247, 238, 0.7) 46%, rgba(250, 247, 238, 0.46) 100%),
+    url("../images/world-map-vintage.jpg");
+  background-repeat: no-repeat;
+  background-position: center, center 32%;
+  background-size: cover, cover;
+  visibility: visible;
+}
+
+.welcome-inner {
+  width: min(100%, var(--measure));
+  min-height: calc(100vh - 4.5rem);
+  min-height: calc(100dvh - 4.5rem);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.welcome-title,
+.welcome-text,
+.quote-text,
+.quote-attr {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  color: #4a3226;
+  text-shadow: 0 1px 0 rgba(250, 246, 236, 0.75);
+}
+
+.welcome-title {
+  margin: 0 0 1.35rem;
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+
+.welcome-text,
+.quote-text {
+  margin: 0;
+  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.3rem);
+  font-weight: 400;
+  line-height: 2;
+}
+
+.welcome-enter {
+  align-self: center;
+  margin-top: 2.15rem;
+  min-width: 7.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.75rem;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: #4a3226;
+  background: rgba(250, 247, 238, 0.9);
+  border: 1px solid #c4b29a;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+.welcome-enter:hover {
+  background: #faf8f5;
+}
+
+.page-hero,
+.quote-banner {
+  --quote-veil: radial-gradient(ellipse 70% 85% at center, rgba(250, 247, 238, 0.9) 0%, rgba(250, 247, 238, 0.7) 48%, rgba(250, 247, 238, 0.42) 100%);
+  --hero-veil: radial-gradient(ellipse 62% 78% at center, rgba(250, 247, 238, 0.86) 0%, rgba(250, 247, 238, 0.5) 52%, rgba(250, 247, 238, 0.22) 100%);
+  --scene: none;
+}
+
+.page-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(14.5rem, 36vh, 22rem);
+  padding: 2.5rem 1.25rem 3.5rem;
+  border-bottom: 1px solid #d8cbb2;
+  background-color: #efe7d3;
+  background-image: var(--hero-veil), var(--scene);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.page-hero-inner {
+  width: min(100% - 1rem, 34rem);
+  text-align: center;
+}
+
+.page-hero .quote-text {
+  font-size: clamp(1.2rem, 1.02rem + 0.9vw, 1.65rem);
+  line-height: 1.9;
+}
+
+.page-hero .quote-attr {
+  margin-top: 0.85rem;
+}
+
+/* The same illustration sits behind the whole page, including the
+   writing and the links. A paper wash keeps the type readable
+   without turning the middle back into a blank sheet. */
+body:has(.page-hero) {
+  background: transparent;
+}
+
+body:has(.page-hero)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #efe7d3;
+  background-image:
+    linear-gradient(rgba(250, 248, 245, 0.68), rgba(250, 248, 245, 0.74)),
+    var(--scene);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+body:has(.page-hero) .site-header,
+body:has(.page-hero) main,
+body:has(.page-hero) .quote-banner,
+body:has(.page-hero) .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+body:has(.page-hero) .site-header {
+  background: rgba(250, 248, 245, 0.5);
+  border-bottom-color: rgba(228, 217, 200, 0.85);
+}
+
+body:has(.page-hero) .site-footer {
+  background: rgba(250, 248, 245, 0.72);
+}
+
+.page-hero + .wrap,
+.page-hero + article {
+  margin-top: 0;
+  padding-top: 1.6rem;
+  background: transparent;
+  border-top: 0;
+}
+
+.home-sheet .page-head {
+  text-align: center;
+  border-bottom: 0;
+  margin-bottom: 0.25rem;
+  padding-bottom: 0;
+}
+
+.home-sheet .page-head .lede {
+  margin-top: 0.35rem;
+}
+
+.home-sheet > section {
+  margin-top: 1.75rem;
+}
+
+.quote-banner {
+  margin-top: 1rem;
+  padding: 3.25rem 1rem 2.75rem;
+  border-top: 1px solid #d8cbb2;
+  background-color: #efe7d3;
+  background-image: var(--quote-veil), var(--scene);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.quote-banner-inner {
+  width: min(100% - 2rem, var(--measure));
   margin-inline: auto;
   text-align: center;
 }
 
-.world-quote-text {
+.quote-text p {
   margin: 0;
-  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
-  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.3rem);
-  line-height: 2;
-  color: #4a3226;
-  text-shadow: 0 1px 0 rgba(250, 246, 236, 0.75);
 }
+
+.quote-attr {
+  margin: 1.15rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: #6a5144;
+}
+
+body:has(.page-hero--home),
+.page-hero--home,
+.quote-banner--home { --scene: url("../images/quote-home.jpg"); }
+body:has(.page-hero--forum),
+.page-hero--forum,
+.quote-banner--forum { --scene: url("../images/quote-forum.jpg"); }
+body:has(.page-hero--river),
+.page-hero--river,
+.quote-banner--river { --scene: url("../images/quote-river.jpg"); }
+body:has(.page-hero--measure),
+.page-hero--measure,
+.quote-banner--measure { --scene: url("../images/quote-measure.jpg"); }
+body:has(.page-hero--still),
+.page-hero--still,
+.quote-banner--still { --scene: url("../images/quote-still.jpg"); }
+body:has(.page-hero--lamp),
+.page-hero--lamp,
+.quote-banner--lamp { --scene: url("../images/quote-lamp.jpg"); }
+body:has(.page-hero--cliff),
+.page-hero--cliff,
+.quote-banner--cliff { --scene: url("../images/quote-cliff.jpg"); }
+body:has(.page-hero--child),
+.page-hero--child,
+.quote-banner--child { --scene: url("../images/quote-child.jpg"); }
+body:has(.page-hero--study),
+.page-hero--study,
+.quote-banner--study { --scene: url("../images/quote-study.jpg"); }
+body:has(.page-hero--sealed),
+.page-hero--sealed,
+.quote-banner--sealed { --scene: url("../images/quote-sealed.jpg"); }
+body:has(.page-hero--trust),
+.page-hero--trust,
+.quote-banner--trust { --scene: url("../images/quote-trust.jpg"); }
+body:has(.page-hero--clouds),
+.page-hero--clouds,
+.quote-banner--clouds { --scene: url("../images/quote-clouds.jpg"); }
+
+.page-hero--home { background-position: center, center 30%; }
+.page-hero--forum { background-position: center, center 42%; }
+.page-hero--river { background-position: center, center 58%; }
+.page-hero--measure { background-position: center, center 46%; }
+.page-hero--still { background-position: center, center 42%; }
+.page-hero--lamp { background-position: center, center 48%; }
+.page-hero--cliff { background-position: center, center 34%; }
+.page-hero--child { background-position: center, center 64%; }
+.page-hero--study { background-position: center, center 62%; }
+.page-hero--sealed { background-position: center, center 50%; }
+.page-hero--trust { background-position: center, center 38%; }
+.page-hero--clouds { background-position: center, center 46%; }
+
+.quote-banner--child { background-position: center, center 72%; }
 
 .site-footer p {
   margin: 0.1rem 0;
@@ -384,6 +633,24 @@ address {
 
 ::selection {
   background: #d9e8df;
+}
+
+@media (max-width: 42rem) {
+  .page-hero {
+    min-height: 12.5rem;
+    padding: 1.7rem 0.9rem 2.7rem;
+  }
+
+  .page-hero .quote-text {
+    font-size: 1.08rem;
+    line-height: 1.85;
+  }
+
+  .page-hero + .wrap,
+  .page-hero + article {
+    margin-top: 0;
+    padding-top: 1.15rem;
+  }
 }
 
 @media (max-width: 28rem) {
@@ -432,10 +699,34 @@ address {
     font-size: 11pt;
   }
 
+  body:has(.page-hero)::before {
+    display: none;
+  }
+
   .skip,
   .site-header,
-  .related {
+  .related,
+  .welcome-modal,
+  .quote-banner {
     display: none;
+  }
+
+  .page-hero {
+    min-height: 0;
+    padding: 0 0 0.75rem;
+    border: 0;
+    background: none;
+  }
+
+  .page-hero + .wrap,
+  .page-hero + article {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  html.welcome-pending body {
+    visibility: visible;
   }
 
   a {

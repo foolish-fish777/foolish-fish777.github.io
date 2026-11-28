@@ -8,6 +8,13 @@
   <meta name="description" data-i18n-attr="content:priv_metaDesc" content="已发布的应用隐私政策。本站会记录访客的 IP 地址和访问时间，用于统计访问次数。">
   <link rel="canonical" href="https://sumiger.me/privacy/">
   <link rel="stylesheet" href="../css/style.css">
+  <script>
+    try {
+      if (sessionStorage.getItem("sumiger-welcome") !== "1") document.documentElement.classList.add("welcome-pending");
+    } catch (e) {
+      document.documentElement.classList.add("welcome-pending");
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="common_skip">跳到主要内容</a>
@@ -21,6 +28,14 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
+    <div class="page-hero page-hero--lamp" lang="zh-CN" aria-label="题辞">
+      <div class="page-hero-inner">
+        <blockquote class="quote-text">
+        <p>莫见乎隐，莫显乎微，<br>故君子慎其独也。</p>
+        </blockquote>
+        <p class="quote-attr">《礼记·中庸》</p>
+      </div>
+    </div>
     <div class="wrap">
       <div class="page-head">
         <h1 data-i18n="common_navPrivacy">隐私政策</h1>
@@ -58,6 +73,14 @@
       <p data-i18n="priv_siteNote">本网站只发布静态说明。本站会记录访客的 IP 地址和访问时间，用于统计访问次数。</p>
     </div>
   </main>
+  <section class="quote-banner quote-banner--lamp" lang="zh-CN" aria-hidden="true">
+    <div class="quote-banner-inner">
+      <blockquote class="quote-text">
+        <p>莫见乎隐，莫显乎微，<br>故君子慎其独也。</p>
+      </blockquote>
+      <p class="quote-attr">《礼记·中庸》</p>
+    </div>
+  </section>
   <footer class="site-footer">
     <div class="wrap">
       <p>孙明威 / Sumiger</p>
@@ -65,6 +88,7 @@
       <p class="visit-note" data-i18n="common_visitNote">本站会记录访客的 IP 地址和访问时间，用于统计访问次数。</p>
     </div>
   </footer>
+  <script src="/js/welcome.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/site.js" defer></script>
 </body>
