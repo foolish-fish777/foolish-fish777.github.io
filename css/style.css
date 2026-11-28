@@ -139,10 +139,20 @@ main {
   padding: 2.25rem 0 3rem;
 }
 
+main:has(> .page-hero) {
+  padding-top: 0;
+  padding-bottom: 2.5rem;
+}
+
 .page-head {
   margin-bottom: 1.5rem;
   padding-bottom: 1.15rem;
   border-bottom: 1px solid var(--line);
+}
+
+main:has(> .page-hero) .page-head {
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.9rem;
 }
 
 h1,
@@ -429,12 +439,72 @@ html.welcome-open {
   background: #faf8f5;
 }
 
+.page-hero,
 .quote-banner {
   --quote-veil: radial-gradient(ellipse 70% 85% at center, rgba(250, 247, 238, 0.9) 0%, rgba(250, 247, 238, 0.7) 48%, rgba(250, 247, 238, 0.42) 100%);
+  --hero-veil: radial-gradient(ellipse 62% 78% at center, rgba(250, 247, 238, 0.86) 0%, rgba(250, 247, 238, 0.5) 52%, rgba(250, 247, 238, 0.22) 100%);
+  --scene: none;
+}
+
+.page-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(14.5rem, 36vh, 22rem);
+  padding: 2.5rem 1.25rem 3.5rem;
+  border-bottom: 1px solid #d8cbb2;
+  background-color: #efe7d3;
+  background-image: var(--hero-veil), var(--scene);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.page-hero-inner {
+  width: min(100% - 1rem, 34rem);
+  text-align: center;
+}
+
+.page-hero .quote-text {
+  font-size: clamp(1.2rem, 1.02rem + 0.9vw, 1.65rem);
+  line-height: 1.9;
+}
+
+.page-hero .quote-attr {
+  margin-top: 0.85rem;
+}
+
+.page-hero + .wrap,
+.page-hero + article {
+  position: relative;
+  z-index: 1;
+  margin-top: -1.65rem;
+  padding-top: 1.45rem;
+  background: var(--bg);
+  border-top: 1px solid #e4d9c8;
+}
+
+.home-sheet .page-head {
+  text-align: center;
+  border-bottom: 0;
+  margin-bottom: 0.25rem;
+  padding-bottom: 0;
+}
+
+.home-sheet .page-head .lede {
+  margin-top: 0.35rem;
+}
+
+.home-sheet > section {
+  margin-top: 1.75rem;
+}
+
+.quote-banner {
   margin-top: 1rem;
   padding: 3.25rem 1rem 2.75rem;
   border-top: 1px solid #d8cbb2;
   background-color: #efe7d3;
+  background-image: var(--quote-veil), var(--scene);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -458,54 +528,45 @@ html.welcome-open {
   color: #6a5144;
 }
 
-.quote-banner--home {
-  background-image: var(--quote-veil), url("../images/quote-home.jpg");
-}
+.page-hero--home,
+.quote-banner--home { --scene: url("../images/quote-home.jpg"); }
+.page-hero--forum,
+.quote-banner--forum { --scene: url("../images/quote-forum.jpg"); }
+.page-hero--river,
+.quote-banner--river { --scene: url("../images/quote-river.jpg"); }
+.page-hero--measure,
+.quote-banner--measure { --scene: url("../images/quote-measure.jpg"); }
+.page-hero--still,
+.quote-banner--still { --scene: url("../images/quote-still.jpg"); }
+.page-hero--lamp,
+.quote-banner--lamp { --scene: url("../images/quote-lamp.jpg"); }
+.page-hero--cliff,
+.quote-banner--cliff { --scene: url("../images/quote-cliff.jpg"); }
+.page-hero--child,
+.quote-banner--child { --scene: url("../images/quote-child.jpg"); }
+.page-hero--study,
+.quote-banner--study { --scene: url("../images/quote-study.jpg"); }
+.page-hero--sealed,
+.quote-banner--sealed { --scene: url("../images/quote-sealed.jpg"); }
+.page-hero--trust,
+.quote-banner--trust { --scene: url("../images/quote-trust.jpg"); }
+.page-hero--clouds,
+.quote-banner--clouds { --scene: url("../images/quote-clouds.jpg"); }
 
-.quote-banner--forum {
-  background-image: var(--quote-veil), url("../images/quote-forum.jpg");
-}
+.page-hero--home { background-position: center, center 30%; }
+.page-hero--forum { background-position: center, center 42%; }
+.page-hero--river { background-position: center, center 58%; }
+.page-hero--measure { background-position: center, center 46%; }
+.page-hero--still { background-position: center, center 42%; }
+.page-hero--lamp { background-position: center, center 48%; }
+.page-hero--cliff { background-position: center, center 34%; }
+.page-hero--child { background-position: center, center 64%; }
+.page-hero--study { background-position: center, center 62%; }
+.page-hero--sealed { background-position: center, center 50%; }
+.page-hero--trust { background-position: center, center 38%; }
+.page-hero--clouds { background-position: center, center 46%; }
 
-.quote-banner--river {
-  background-image: var(--quote-veil), url("../images/quote-river.jpg");
-}
-
-.quote-banner--measure {
-  background-image: var(--quote-veil), url("../images/quote-measure.jpg");
-}
-
-.quote-banner--still {
-  background-image: var(--quote-veil), url("../images/quote-still.jpg");
-}
-
-.quote-banner--lamp {
-  background-image: var(--quote-veil), url("../images/quote-lamp.jpg");
-}
-
-.quote-banner--cliff {
-  background-image: var(--quote-veil), url("../images/quote-cliff.jpg");
-}
-
-.quote-banner--child {
-  background-image: var(--quote-veil), url("../images/quote-child.jpg");
-  background-position: center, center 72%;
-}
-
-.quote-banner--study {
-  background-image: var(--quote-veil), url("../images/quote-study.jpg");
-}
-
-.quote-banner--sealed {
-  background-image: var(--quote-veil), url("../images/quote-sealed.jpg");
-}
-
-.quote-banner--trust {
-  background-image: var(--quote-veil), url("../images/quote-trust.jpg");
-}
-
-.quote-banner--clouds {
-  background-image: var(--quote-veil), url("../images/quote-clouds.jpg");
-}
+.quote-banner--child { background-position: center, center 72%; }
 
 .site-footer p {
   margin: 0.1rem 0;
@@ -523,6 +584,24 @@ html.welcome-open {
 
 ::selection {
   background: #d9e8df;
+}
+
+@media (max-width: 42rem) {
+  .page-hero {
+    min-height: 12.5rem;
+    padding: 1.7rem 0.9rem 2.7rem;
+  }
+
+  .page-hero .quote-text {
+    font-size: 1.08rem;
+    line-height: 1.85;
+  }
+
+  .page-hero + .wrap,
+  .page-hero + article {
+    margin-top: -1.1rem;
+    padding-top: 1.15rem;
+  }
 }
 
 @media (max-width: 28rem) {
@@ -574,8 +653,23 @@ html.welcome-open {
   .skip,
   .site-header,
   .related,
-  .welcome-modal {
+  .welcome-modal,
+  .quote-banner {
     display: none;
+  }
+
+  .page-hero {
+    min-height: 0;
+    padding: 0 0 0.75rem;
+    border: 0;
+    background: none;
+  }
+
+  .page-hero + .wrap,
+  .page-hero + article {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 
   html.welcome-pending body {
