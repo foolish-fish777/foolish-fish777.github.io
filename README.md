@@ -20,6 +20,9 @@ GitHub Pages 按目录里的 `index.html` 提供页面，因此带末尾斜杠�
 - `/privacy/max-timetable/` MAX课程表隐私政策
 - `/privacy/max-timetable/children/` 儿童个人信息保护说明
 - `/apps/max-timetable/` 应用介绍
+- `/apps/unzip-bao/` 解压宝（占位介绍，安装包尚未发布）
+- `/privacy/unzip-bao/` 解压宝隐私政策
+- `/privacy/unzip-bao/children/` 解压宝儿童个人信息保护说明
 - `/404.html` 未找到页面
 
 ## 以后添加新应用

@@ -20,3 +20,5 @@
 | `quote-clouds.jpg` | `/404.html` | 溪流尽处，云起山间 |
 
 These twelve banner images are original illustrations made for this site and committed in this repository. They are not copied photographs, and no third-party license or attribution is required. The welcome modal reuses the existing `world-map-vintage.jpg`.
+
+解压宝没有新图片，复用已有题辞图：`/apps/unzip-bao/` 用 `quote-sealed.jpg`，`/privacy/unzip-bao/` 用 `quote-cliff.jpg`，`/privacy/unzip-bao/children/` 用 `quote-child.jpg`。
