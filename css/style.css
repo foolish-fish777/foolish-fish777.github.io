@@ -474,14 +474,51 @@ html.welcome-open {
   margin-top: 0.85rem;
 }
 
-.page-hero + .wrap,
-.page-hero + article {
+/* The same illustration sits behind the whole page, including the
+   writing and the links. A paper wash keeps the type readable
+   without turning the middle back into a blank sheet. */
+body:has(.page-hero) {
+  background: transparent;
+}
+
+body:has(.page-hero)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #efe7d3;
+  background-image:
+    linear-gradient(rgba(250, 248, 245, 0.68), rgba(250, 248, 245, 0.74)),
+    var(--scene);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+body:has(.page-hero) .site-header,
+body:has(.page-hero) main,
+body:has(.page-hero) .quote-banner,
+body:has(.page-hero) .site-footer {
   position: relative;
   z-index: 1;
-  margin-top: -1.65rem;
-  padding-top: 1.45rem;
-  background: var(--bg);
-  border-top: 1px solid #e4d9c8;
+}
+
+body:has(.page-hero) .site-header {
+  background: rgba(250, 248, 245, 0.5);
+  border-bottom-color: rgba(228, 217, 200, 0.85);
+}
+
+body:has(.page-hero) .site-footer {
+  background: rgba(250, 248, 245, 0.72);
+}
+
+.page-hero + .wrap,
+.page-hero + article {
+  margin-top: 0;
+  padding-top: 1.6rem;
+  background: transparent;
+  border-top: 0;
 }
 
 .home-sheet .page-head {
@@ -528,28 +565,40 @@ html.welcome-open {
   color: #6a5144;
 }
 
+body:has(.page-hero--home),
 .page-hero--home,
 .quote-banner--home { --scene: url("../images/quote-home.jpg"); }
+body:has(.page-hero--forum),
 .page-hero--forum,
 .quote-banner--forum { --scene: url("../images/quote-forum.jpg"); }
+body:has(.page-hero--river),
 .page-hero--river,
 .quote-banner--river { --scene: url("../images/quote-river.jpg"); }
+body:has(.page-hero--measure),
 .page-hero--measure,
 .quote-banner--measure { --scene: url("../images/quote-measure.jpg"); }
+body:has(.page-hero--still),
 .page-hero--still,
 .quote-banner--still { --scene: url("../images/quote-still.jpg"); }
+body:has(.page-hero--lamp),
 .page-hero--lamp,
 .quote-banner--lamp { --scene: url("../images/quote-lamp.jpg"); }
+body:has(.page-hero--cliff),
 .page-hero--cliff,
 .quote-banner--cliff { --scene: url("../images/quote-cliff.jpg"); }
+body:has(.page-hero--child),
 .page-hero--child,
 .quote-banner--child { --scene: url("../images/quote-child.jpg"); }
+body:has(.page-hero--study),
 .page-hero--study,
 .quote-banner--study { --scene: url("../images/quote-study.jpg"); }
+body:has(.page-hero--sealed),
 .page-hero--sealed,
 .quote-banner--sealed { --scene: url("../images/quote-sealed.jpg"); }
+body:has(.page-hero--trust),
 .page-hero--trust,
 .quote-banner--trust { --scene: url("../images/quote-trust.jpg"); }
+body:has(.page-hero--clouds),
 .page-hero--clouds,
 .quote-banner--clouds { --scene: url("../images/quote-clouds.jpg"); }
 
@@ -599,7 +648,7 @@ html.welcome-open {
 
   .page-hero + .wrap,
   .page-hero + article {
-    margin-top: -1.1rem;
+    margin-top: 0;
     padding-top: 1.15rem;
   }
 }
@@ -648,6 +697,10 @@ html.welcome-open {
     background: #fff;
     color: #000;
     font-size: 11pt;
+  }
+
+  body:has(.page-hero)::before {
+    display: none;
   }
 
   .skip,
