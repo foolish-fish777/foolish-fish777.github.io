@@ -8,6 +8,13 @@
   <meta name="description" data-i18n-attr="content:home_metaDesc" content="孙明威（Sumiger）的个人站点，列出独立开发的应用与隐私政策。">
   <link rel="canonical" href="https://sumiger.me/">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    try {
+      if (sessionStorage.getItem("sumiger-welcome") !== "1") document.documentElement.classList.add("welcome-pending");
+    } catch (e) {
+      document.documentElement.classList.add("welcome-pending");
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="common_skip">跳到主要内容</a>
@@ -71,9 +78,12 @@
       </section>
     </div>
   </main>
-  <section class="world-quote" aria-label="寄语">
-    <div class="world-quote-inner">
-      <blockquote class="world-quote-text" data-i18n-html="home_worldQuote">“世界很大，我们很小。<br>我们都不过是世界的过客，<br>如同蜉蝣之于天地，<br>我们能做的，<br>就是在有限的时间里，<br>留下我们的痕迹，告诉世界我们来过”</blockquote>
+  <section class="quote-banner quote-banner--home" lang="zh-CN" aria-label="题辞">
+    <div class="quote-banner-inner">
+      <blockquote class="quote-text">
+        <p>夫天地者，万物之逆旅也；<br>光阴者，百代之过客也。</p>
+      </blockquote>
+      <p class="quote-attr">李白《春夜宴从弟桃花园序》</p>
     </div>
   </section>
   <footer class="site-footer">
@@ -83,6 +93,7 @@
       <p class="visit-note" data-i18n="common_visitNote">本站会记录访客的 IP 地址和访问时间，用于统计访问次数。</p>
     </div>
   </footer>
+  <script src="/js/welcome.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/geo.js" defer></script>
   <script src="/js/site.js" defer></script>

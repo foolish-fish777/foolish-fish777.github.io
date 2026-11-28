@@ -8,6 +8,13 @@
   <meta name="description" data-i18n-attr="content:forum_metaDesc" content="匿名讨论区：不用登录，直接发帖，自动获得一个匿名编号。">
   <link rel="canonical" href="https://sumiger.me/forum/">
   <link rel="stylesheet" href="../css/style.css">
+  <script>
+    try {
+      if (sessionStorage.getItem("sumiger-welcome") !== "1") document.documentElement.classList.add("welcome-pending");
+    } catch (e) {
+      document.documentElement.classList.add("welcome-pending");
+    }
+  </script>
   <style>
     .post-form textarea {
       width: 100%;
@@ -111,6 +118,14 @@
       </div>
     </article>
   </main>
+  <section class="quote-banner quote-banner--forum" lang="zh-CN" aria-label="题辞">
+    <div class="quote-banner-inner">
+      <blockquote class="quote-text">
+        <p>嘤其鸣矣，<br>求其友声。</p>
+      </blockquote>
+      <p class="quote-attr">《诗经·小雅·伐木》</p>
+    </div>
+  </section>
   <footer class="site-footer">
     <div class="wrap">
       <p>孙明威 / Sumiger</p>
@@ -118,6 +133,7 @@
       <p class="visit-note" data-i18n="common_visitNote">本站会记录访客的 IP 地址和访问时间，用于统计访问次数。</p>
     </div>
   </footer>
+  <script src="/js/welcome.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/geo.js" defer></script>
   <script src="forum.js" defer></script>

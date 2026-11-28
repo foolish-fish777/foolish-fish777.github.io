@@ -8,6 +8,13 @@
   <meta name="description" data-i18n-attr="content:app_metaDesc" content="MAX课程表是一款本地课程表工具，用于每日与每周排课、作息设置，以及主题和会员。">
   <link rel="canonical" href="https://sumiger.me/apps/max-timetable/">
   <link rel="stylesheet" href="../../css/style.css">
+  <script>
+    try {
+      if (sessionStorage.getItem("sumiger-welcome") !== "1") document.documentElement.classList.add("welcome-pending");
+    } catch (e) {
+      document.documentElement.classList.add("welcome-pending");
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="common_skip">跳到主要内容</a>
@@ -54,6 +61,14 @@
       </ul>
     </article>
   </main>
+  <section class="quote-banner quote-banner--river" lang="zh-CN" aria-label="题辞">
+    <div class="quote-banner-inner">
+      <blockquote class="quote-text">
+        <p>逝者如斯夫！<br>不舍昼夜。</p>
+      </blockquote>
+      <p class="quote-attr">孔子《论语·子罕》</p>
+    </div>
+  </section>
   <footer class="site-footer">
     <div class="wrap">
       <p>孙明威 / Sumiger</p>
@@ -61,6 +76,7 @@
       <p class="visit-note" data-i18n="common_visitNote">本站会记录访客的 IP 地址和访问时间，用于统计访问次数。</p>
     </div>
   </footer>
+  <script src="/js/welcome.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/site.js" defer></script>
 </body>

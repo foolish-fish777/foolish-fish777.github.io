@@ -344,28 +344,167 @@ address {
   padding: 1.25rem 0 2.25rem;
 }
 
-.world-quote {
-  background:
-    linear-gradient(rgba(250, 247, 238, 0.62), rgba(250, 247, 238, 0.38)),
-    #efe7d3 url("../images/world-map-vintage.jpg") center 32% / cover no-repeat;
-  border-top: 1px solid #d8cbb2;
-  padding: 3.25rem 1rem 2.75rem;
-  margin-top: 1rem;
+html.welcome-pending {
+  background: var(--bg);
 }
 
-.world-quote-inner {
-  width: min(100% - 2rem, 40rem);
+html.welcome-pending body {
+  visibility: hidden;
+}
+
+html.welcome-open {
+  overflow: hidden;
+}
+
+.welcome-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: auto;
+  padding: 2.25rem 1.25rem;
+  background-color: #efe7d3;
+  background-image:
+    radial-gradient(ellipse 72% 78% at center, rgba(250, 247, 238, 0.9) 0%, rgba(250, 247, 238, 0.7) 46%, rgba(250, 247, 238, 0.46) 100%),
+    url("../images/world-map-vintage.jpg");
+  background-repeat: no-repeat;
+  background-position: center, center 32%;
+  background-size: cover, cover;
+  visibility: visible;
+}
+
+.welcome-inner {
+  width: min(100%, var(--measure));
+  min-height: calc(100vh - 4.5rem);
+  min-height: calc(100dvh - 4.5rem);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.welcome-title,
+.welcome-text,
+.quote-text,
+.quote-attr {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  color: #4a3226;
+  text-shadow: 0 1px 0 rgba(250, 246, 236, 0.75);
+}
+
+.welcome-title {
+  margin: 0 0 1.35rem;
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+
+.welcome-text,
+.quote-text {
+  margin: 0;
+  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.3rem);
+  font-weight: 400;
+  line-height: 2;
+}
+
+.welcome-enter {
+  align-self: center;
+  margin-top: 2.15rem;
+  min-width: 7.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.75rem;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: #4a3226;
+  background: rgba(250, 247, 238, 0.9);
+  border: 1px solid #c4b29a;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+.welcome-enter:hover {
+  background: #faf8f5;
+}
+
+.quote-banner {
+  --quote-veil: radial-gradient(ellipse 70% 85% at center, rgba(250, 247, 238, 0.9) 0%, rgba(250, 247, 238, 0.7) 48%, rgba(250, 247, 238, 0.42) 100%);
+  margin-top: 1rem;
+  padding: 3.25rem 1rem 2.75rem;
+  border-top: 1px solid #d8cbb2;
+  background-color: #efe7d3;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.quote-banner-inner {
+  width: min(100% - 2rem, var(--measure));
   margin-inline: auto;
   text-align: center;
 }
 
-.world-quote-text {
+.quote-text p {
   margin: 0;
-  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
-  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.3rem);
-  line-height: 2;
-  color: #4a3226;
-  text-shadow: 0 1px 0 rgba(250, 246, 236, 0.75);
+}
+
+.quote-attr {
+  margin: 1.15rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: #6a5144;
+}
+
+.quote-banner--home {
+  background-image: var(--quote-veil), url("../images/quote-home.jpg");
+}
+
+.quote-banner--forum {
+  background-image: var(--quote-veil), url("../images/quote-forum.jpg");
+}
+
+.quote-banner--river {
+  background-image: var(--quote-veil), url("../images/quote-river.jpg");
+}
+
+.quote-banner--measure {
+  background-image: var(--quote-veil), url("../images/quote-measure.jpg");
+}
+
+.quote-banner--still {
+  background-image: var(--quote-veil), url("../images/quote-still.jpg");
+}
+
+.quote-banner--lamp {
+  background-image: var(--quote-veil), url("../images/quote-lamp.jpg");
+}
+
+.quote-banner--cliff {
+  background-image: var(--quote-veil), url("../images/quote-cliff.jpg");
+}
+
+.quote-banner--child {
+  background-image: var(--quote-veil), url("../images/quote-child.jpg");
+  background-position: center, center 72%;
+}
+
+.quote-banner--study {
+  background-image: var(--quote-veil), url("../images/quote-study.jpg");
+}
+
+.quote-banner--sealed {
+  background-image: var(--quote-veil), url("../images/quote-sealed.jpg");
+}
+
+.quote-banner--trust {
+  background-image: var(--quote-veil), url("../images/quote-trust.jpg");
+}
+
+.quote-banner--clouds {
+  background-image: var(--quote-veil), url("../images/quote-clouds.jpg");
 }
 
 .site-footer p {
@@ -434,8 +573,13 @@ address {
 
   .skip,
   .site-header,
-  .related {
+  .related,
+  .welcome-modal {
     display: none;
+  }
+
+  html.welcome-pending body {
+    visibility: visible;
   }
 
   a {

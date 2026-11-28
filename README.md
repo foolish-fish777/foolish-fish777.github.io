@@ -41,3 +41,7 @@ python3 -m http.server 8000
 ```
 
 然后打开 `http://127.0.0.1:8000/`。
+
+## 题辞图片
+
+各页底部的题辞横带用的是仓库里的原创插图，说明见 `images/CREDITS.md`。欢迎弹层的底图是原来的 `images/world-map-vintage.jpg`。
