@@ -760,3 +760,12 @@ body:has(.page-hero--clouds),
     widows: 3;
   }
 }
+
+.poem {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  line-height: 2;
+}
+
+.poem p {
+  margin: 1rem 0;
+}

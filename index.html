@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
   <title data-i18n="home_metaTitle">Sumiger</title>
-  <meta name="description" data-i18n-attr="content:home_metaDesc" content="孙明威（Sumiger）的个人站点，列出独立开发的应用与隐私政策。">
+  <meta name="description" data-i18n-attr="content:home_metaDesc" content="Sumiger 的个人站点：作品、针砭时弊与匿名讨论区。">
   <link rel="canonical" href="https://sumiger.me/">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -22,6 +22,8 @@
     <div class="wrap bar">
       <a class="brand" href="./" aria-current="page">Sumiger</a>
       <nav class="site-nav" aria-label="站点" data-i18n-attr="aria-label:common_navLabel">
+        <a href="apps/" data-i18n="common_navWorks">作品</a>
+        <a href="commentary/" data-i18n="common_navCommentary">针砭时弊</a>
         <a href="privacy/" data-i18n="common_navPrivacy">隐私政策</a>
         <label class="lang-switch"><span class="visually-hidden" data-i18n="common_langLabel">语言</span><select id="lang-select" data-i18n-attr="aria-label:common_langLabel" aria-label="语言"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="yue">廣東話</option><option value="en">English</option><option value="wuu">上海闲话</option><option value="tairu">泰如方言</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
       </nav>
@@ -42,37 +44,25 @@
         <p class="lede" data-i18n="home_lede">个人独立开发者</p>
       </div>
 
-      <section aria-labelledby="apps-title">
-        <h2 id="apps-title" data-i18n="home_appsTitle">应用</h2>
+      <section aria-labelledby="works-title">
+        <h2 id="works-title" data-i18n="home_worksTitle">作品</h2>
         <ul class="index-list">
           <li>
-            <a href="apps/max-timetable/">
-              <span class="item-title" data-i18n="home_appTitle">MAX课程表</span>
-              <span class="item-note" data-i18n="home_appNote">本地课程表</span>
-            </a>
-          </li>
-          <li>
-            <a href="apps/watanabe-bookkeeping/">
-              <span class="item-title" data-i18n="home_watanabeTitle">渡边记账</span>
-              <span class="item-note" data-i18n="home_watanabeNote">本地记账</span>
-            </a>
-          </li>
-          <li>
-            <a href="apps/unzip-bao/">
-              <span class="item-title" data-i18n="home_unzipTitle">解压宝</span>
-              <span class="item-note" data-i18n="home_unzipNote">本地解压与文件</span>
+            <a href="apps/">
+              <span class="item-title" data-i18n="home_worksTitle">作品</span>
+              <span class="item-note" data-i18n="home_worksNote">应用与隐私政策</span>
             </a>
           </li>
         </ul>
       </section>
 
-      <section aria-labelledby="privacy-title">
-        <h2 id="privacy-title" data-i18n="common_navPrivacy">隐私政策</h2>
+      <section aria-labelledby="commentary-title">
+        <h2 id="commentary-title" data-i18n="home_commentaryTitle">针砭时弊</h2>
         <ul class="index-list">
           <li>
-            <a href="privacy/">
-              <span class="item-title" data-i18n="common_navPrivacy">隐私政策</span>
-              <span class="item-note" lang="en">Privacy</span>
+            <a href="commentary/">
+              <span class="item-title" data-i18n="home_commentaryTitle">针砭时弊</span>
+              <span class="item-note" data-i18n="home_commentaryNote">《文灭》</span>
             </a>
           </li>
         </ul>
@@ -102,7 +92,7 @@
   </section>
   <footer class="site-footer">
     <div class="wrap">
-      <p>孙明威 / Sumiger</p>
+      <p>Sumiger</p>
       <p><a href="mailto:MAXschedule@outlook.com">MAXschedule@outlook.com</a></p>
       <p class="visit-note" data-i18n="common_visitNote">本站会记录访客的 IP 地址和访问时间，用于统计访问次数。</p>
     </div>
