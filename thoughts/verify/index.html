@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
-  <title data-i18n="verify_metaTitle">答个题 · 作者的个人看法 — Sumiger</title>
+  <title data-i18n="verify_metaTitle">身份验证 · 作者的个人看法 — Sumiger</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="../../css/style.css">
   <script>
@@ -33,10 +33,10 @@
     <div class="wrap dream-stage">
       <section class="monolith verify-chamber" aria-labelledby="verify-title">
         <div class="monolith-head">
-          <h1 id="verify-title" data-i18n="verify_h1">门上贴了张纸条</h1>
-          <span class="monolith-index">verify</span>
+          <h1 id="verify-title" data-i18n="verify_h1">身份验证</h1>
+          <span class="monolith-index" lang="en">verify</span>
         </div>
-        <p class="monolith-desc" data-i18n="verify_lede">里面是我随便写的一些个人看法，答对这个问题就能推开门。</p>
+        <p class="monolith-desc" data-i18n="verify_lede">回答下面的问题才能进入「作者的个人看法」。</p>
 
         <div class="verify-question-box">
           <span class="verify-q-tag">Q：</span>
@@ -45,17 +45,17 @@
 
         <form id="verify-form" autocomplete="off">
           <div class="field-group">
-            <label class="field-label" for="verify-answer" data-i18n="verify_placeholder">把答案填在这里</label>
+            <label class="field-label" for="verify-answer" data-i18n="verify_placeholder">请输入答案</label>
             <div class="input-row">
-              <input id="verify-answer" class="field-input" type="password" inputmode="text" autocomplete="off" spellcheck="false" required data-i18n-attr="placeholder:verify_placeholder" placeholder="把答案填在这里">
+              <input id="verify-answer" class="field-input" type="password" inputmode="text" autocomplete="off" spellcheck="false" required data-i18n-attr="placeholder:verify_placeholder" placeholder="请输入答案">
               <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="toggle-answer-btn">显示</button>
             </div>
           </div>
           <div class="btn-row">
             <button type="submit" class="ritual-btn" id="verify-submit">
-              <span data-i18n="verify_btn">开门</span>
+              <span data-i18n="verify_btn">验证进入</span>
             </button>
-            <a class="ritual-btn ritual-btn--ghost" href="../../">算了，回首页</a>
+            <a class="ritual-btn ritual-btn--ghost" href="../../">返回首页</a>
           </div>
           <p class="status-msg" id="verify-status" aria-live="polite"></p>
         </form>

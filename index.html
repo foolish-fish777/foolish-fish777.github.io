@@ -33,29 +33,15 @@
   <main id="main" tabindex="-1">
     <div class="wrap dream-stage">
       <header class="home-hero">
-        <div class="home-hero-grid">
-          <div>
-            <p class="home-hero-kicker" data-i18n="home_kicker">坐标：某个下午四点的梦里</p>
-            <h1 class="home-hero-title" data-i18n="home_h1">Sumiger 的个人网站</h1>
-            <p class="home-hero-sub" data-i18n="home_lede">做点小软件，藏点碎碎念，尽量不和人对视。</p>
-          </div>
-          <div class="home-dream-sticker" aria-hidden="true">
-            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="60" r="50" fill="rgba(255,255,255,0.55)" stroke="rgba(76,100,184,0.28)" stroke-dasharray="4 5"/>
-              <path d="M35 84 L35 56 C35 42 46 32 60 32 C74 32 85 42 85 56 L85 84 Z" fill="rgba(205,222,246,0.75)" stroke="rgba(76,100,184,0.45)" stroke-width="1.3"/>
-              <ellipse cx="60" cy="56" rx="14" ry="8" fill="rgba(255,252,235,0.95)" stroke="rgba(76,100,184,0.4)" stroke-width="1.1"/>
-              <circle cx="60" cy="56" r="4.2" fill="#4c64b8"/>
-              <circle cx="61.5" cy="54.8" r="1.2" fill="#fff"/>
-              <path d="M24 84 H96" stroke="rgba(76,100,184,0.35)" stroke-width="1.2" stroke-dasharray="3 4"/>
-            </svg>
-          </div>
-        </div>
+        <p class="home-hero-kicker" lang="en">SUMIGER.ME</p>
+        <h1 class="home-hero-title" data-i18n="home_h1">Sumiger 的个人网站</h1>
+        <p class="home-hero-sub" data-i18n="home_lede">独立开发者的个人主页。</p>
       </header>
 
       <section class="monolith" aria-labelledby="apps-title">
         <div class="monolith-head">
           <h2 id="apps-title" data-i18n="home_appsTitle">我制作的 App</h2>
-          <span class="monolith-index">01 · 做了点东西</span>
+          <span class="monolith-index" lang="en">01</span>
         </div>
         <ul class="index-list">
           <li>
@@ -91,12 +77,12 @@
       <section class="monolith" aria-labelledby="thoughts-title">
         <div class="monolith-head">
           <h2 id="thoughts-title" data-i18n="home_thoughtsTitle">作者的个人看法</h2>
-          <span class="monolith-index">02 · 门后面</span>
+          <span class="monolith-index" lang="en">02</span>
         </div>
-        <p class="monolith-desc" data-i18n="home_thoughtsDesc">里面写了点平时不好意思当面说的话。答对一个小问题就能推开门。</p>
+        <p class="monolith-desc" data-i18n="home_thoughtsDesc">需要回答一个问题才能进入。</p>
         <div class="btn-row">
           <a class="ritual-btn" href="thoughts/verify/">
-            <span data-i18n="home_thoughtsBtn">去答个题</span>
+            <span data-i18n="home_thoughtsBtn">进入验证</span>
           </a>
         </div>
       </section>
@@ -104,12 +90,12 @@
       <section class="monolith" aria-labelledby="forum-title">
         <div class="monolith-head">
           <h2 id="forum-title" data-i18n="home_forumTitle">讨论区：留下你的意见</h2>
-          <span class="monolith-index">03 · 树洞信箱</span>
+          <span class="monolith-index" lang="en">03</span>
         </div>
-        <p class="monolith-desc" data-i18n="home_forumDesc">先用邮箱收个验证码，写完就溜也行。前台显示是匿名的，我会在后台看完再决定放不放出来。</p>
+        <p class="monolith-desc" data-i18n="home_forumDesc">邮箱验证后匿名留言，所有评论经作者审核后公开。</p>
         <div class="btn-row">
           <a class="ritual-btn" href="forum/">
-            <span data-i18n="home_forumBtn">去留个言</span>
+            <span data-i18n="home_forumBtn">进入讨论区</span>
           </a>
         </div>
       </section>
@@ -117,9 +103,8 @@
       <section class="monolith" aria-labelledby="contact-title">
         <div class="monolith-head">
           <h2 id="contact-title" data-i18n="home_contactTitle">联系我</h2>
-          <span class="monolith-index">04 · 漂流瓶</span>
+          <span class="monolith-index" lang="en">04</span>
         </div>
-        <p class="monolith-desc" data-i18n="home_contactDesc">如果实在要找我的话，发邮件吧（回得可能有点慢，不好意思）。</p>
         <div class="contact-line">
           <a class="contact-email" href="mailto:MAXschedule@outlook.com">MAXschedule@outlook.com</a>
           <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="copy-email-btn" data-i18n="home_copyEmail">复制邮箱</button>
@@ -137,7 +122,7 @@
         </div>
         <div class="footer-quiet-links">
           <a href="privacy/" data-i18n="common_navPrivacy">隐私政策</a>
-          <a href="admin/">小后台</a>
+          <a href="admin/">后台</a>
         </div>
       </div>
       <p class="visit-note" data-i18n="common_visitNote">本站会记录访客的 IP 地址和访问时间，用于统计访问次数。</p>
@@ -157,7 +142,7 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(email).then(function () {
             var orig = btn.textContent;
-            btn.textContent = (window.SumigerI18n && window.SumigerI18n.t(localStorage.getItem("sumiger-lang") || "zh-CN", "home_copiedEmail")) || "复制好啦";
+            btn.textContent = (window.SumigerI18n && window.SumigerI18n.t(localStorage.getItem("sumiger-lang") || "zh-CN", "home_copiedEmail")) || "已复制";
             setTimeout(function () { btn.textContent = orig; }, 1800);
           }).catch(function () {});
         }

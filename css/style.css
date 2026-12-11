@@ -1,31 +1,29 @@
-/* sumiger.me — Dreamcore / Liminal Absurd Theme
- * Hazy afternoon sky, fluorescent mist, soft VHS bloom, gentle liminal grids,
- * weirdly cozy for an introvert. Zero pretentiousness. */
+/* sumiger.me — Chinese Dreamcore (中式梦核) × Early-2000s CCD Nostalgia
+ * Sun-dappled concrete vine corridor, hazy overexposed summer bloom,
+ * classic Windows / 2000s nostalgic frosted panels, crisp legibility. */
 
 :root {
   color-scheme: light;
-  --bg: #d9e3f0;
-  --bg-card: rgba(250, 251, 255, 0.68);
-  --bg-card-strong: rgba(252, 252, 255, 0.84);
-  --ink: #22253a;
-  --ink-strong: #15182b;
-  --muted: #525874;
-  --dim: #79809c;
-  --line: rgba(45, 53, 88, 0.16);
-  --line-dashed: rgba(45, 53, 88, 0.28);
-  --accent: #4c64b8;
-  --accent-soft: rgba(76, 100, 184, 0.12);
-  --pink: #d489a8;
-  --mint: #5ca595;
-  --butter: #e7d996;
-  --link: #3951a6;
-  --focus: #4c64b8;
-  --shadow-dream: 0 12px 38px rgba(74, 88, 138, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+  --bg: #d9e3dc;
+  --bg-card: rgba(248, 251, 249, 0.8);
+  --bg-card-strong: rgba(252, 254, 252, 0.9);
+  --ink: #1d2825;
+  --ink-strong: #101917;
+  --muted: #4b5e58;
+  --dim: #6f827c;
+  --line: rgba(34, 58, 52, 0.18);
+  --line-strong: rgba(34, 58, 52, 0.34);
+  --accent: #2563a6; /* classic school stairwell / WinXP blue */
+  --accent-deep: #1b4d85;
+  --moss: #2e6b5e;
+  --rose: #b84b68;
+  --link: #1f5a99;
+  --focus: #2563a6;
+  --shadow-card: 0 10px 32px rgba(24, 44, 38, 0.14), 0 1px 0 rgba(255, 255, 255, 0.75) inset;
   --measure: 44rem;
-  --radius: 10px;
+  --radius: 6px;
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC",
     "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
   --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
 }
 
@@ -50,31 +48,32 @@ body {
   -webkit-font-smoothing: antialiased;
   position: relative;
   overflow-x: hidden;
-  /* Dreamcore hazy afternoon / pool-tile / lavender horizon gradient */
-  background-color: #d7e2f1;
-  background-image:
-    radial-gradient(ellipse 72% 54% at 15% 12%, rgba(255, 244, 214, 0.72) 0%, transparent 62%),
-    radial-gradient(ellipse 60% 52% at 86% 18%, rgba(226, 198, 236, 0.65) 0%, transparent 60%),
-    radial-gradient(ellipse 68% 58% at 72% 88%, rgba(186, 229, 224, 0.62) 0%, transparent 64%),
-    radial-gradient(ellipse 58% 48% at 18% 82%, rgba(196, 212, 245, 0.7) 0%, transparent 62%),
-    linear-gradient(180deg, #cddbf0 0%, #e1e5f2 46%, #e7e1ee 76%, #dceae8 100%);
-  background-attachment: fixed;
+  background-color: #d6e1d9;
 }
 
-/* Faint liminal graph-paper / tiled hallway grid */
+/* Full-bleed Chinese Dreamcore (中式梦核) CCD sunlit pergola backdrop */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  background-color: #d6e1d9;
   background-image:
-    linear-gradient(rgba(68, 82, 130, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(68, 82, 130, 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(
+      180deg,
+      rgba(232, 241, 236, 0.5) 0%,
+      rgba(235, 242, 238, 0.62) 45%,
+      rgba(222, 234, 228, 0.72) 100%
+    ),
+    url("../images/dreamcore-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center 42%;
+  background-size: cover;
+  filter: saturate(0.95) contrast(0.96);
 }
 
-/* Soft dream-haze vignette + nostalgic scan/grain texture */
+/* Soft early-2000s CCD halation vignette & faint scanlines */
 body::after {
   content: "";
   position: fixed;
@@ -82,13 +81,14 @@ body::after {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at center, transparent 56%, rgba(138, 148, 192, 0.22) 100%),
+    radial-gradient(ellipse 75% 65% at 50% 35%, rgba(255, 255, 246, 0.22) 0%, transparent 65%),
+    radial-gradient(circle at center, transparent 58%, rgba(36, 58, 52, 0.2) 100%),
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.05) 0px,
-      rgba(255, 255, 255, 0.05) 1px,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
       transparent 1px,
-      transparent 4px
+      transparent 3px
     );
 }
 
@@ -114,7 +114,7 @@ main,
   padding: 0.5rem 0.85rem;
   background: var(--ink-strong);
   color: #fff;
-  border-radius: 6px;
+  border-radius: 4px;
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
   height: 1px;
@@ -133,8 +133,8 @@ main,
 }
 
 :focus-visible {
-  outline: 2px dashed var(--focus);
-  outline-offset: 3px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 main:focus {
@@ -146,16 +146,16 @@ main:focus {
   margin-inline: auto;
 }
 
-/* ---- Site Header ---- */
+/* ---- Site Header (Nostalgic Frosted Bar) ---- */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 15;
-  background: rgba(242, 245, 252, 0.68);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px dashed var(--line-dashed);
+  background: rgba(244, 248, 246, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 }
 
 .bar {
@@ -164,8 +164,8 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.25rem;
-  min-height: 3.5rem;
-  padding: 0.45rem 0;
+  min-height: 3.4rem;
+  padding: 0.4rem 0;
 }
 
 .brand {
@@ -176,16 +176,8 @@ main:focus {
   color: var(--ink-strong);
   text-decoration: none;
   font-weight: 600;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   letter-spacing: 0.03em;
-  text-shadow: 1px 0 0 rgba(212, 137, 168, 0.35), -1px 0 0 rgba(92, 165, 149, 0.35);
-}
-
-.brand::before {
-  content: "\2601";
-  font-size: 1.05em;
-  color: var(--accent);
-  opacity: 0.8;
 }
 
 .site-nav {
@@ -196,18 +188,18 @@ main:focus {
 }
 
 .site-nav a {
-  padding: 0.3rem 0.45rem;
+  padding: 0.28rem 0.45rem;
   color: var(--muted);
   text-decoration: none;
   font-size: 0.88rem;
-  border-radius: 6px;
+  border-radius: 4px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   color: var(--ink-strong);
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .visually-hidden {
@@ -228,11 +220,11 @@ main:focus {
 .lang-switch select {
   font: inherit;
   font-size: 0.82rem;
-  padding: 0.28rem 0.5rem;
-  background: rgba(255, 255, 255, 0.72);
+  padding: 0.26rem 0.48rem;
+  background: rgba(255, 255, 255, 0.82);
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 4px;
   cursor: pointer;
 }
 
@@ -252,20 +244,18 @@ h3,
 
 h1 {
   margin: 0;
-  font-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.25rem);
+  font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.15rem);
   line-height: 1.3;
-  letter-spacing: 0.02em;
-  text-shadow: 1.5px 0 0 rgba(212, 137, 168, 0.25), -1.5px 0 0 rgba(92, 165, 149, 0.25);
 }
 
 h2 {
-  margin: 1.85rem 0 0.75rem;
-  font-size: clamp(1.18rem, 1.06rem + 0.4vw, 1.35rem);
+  margin: 1.75rem 0 0.7rem;
+  font-size: clamp(1.16rem, 1.05rem + 0.35vw, 1.32rem);
   line-height: 1.4;
 }
 
 h3 {
-  margin: 1.35rem 0 0.45rem;
+  margin: 1.3rem 0 0.45rem;
   font-size: 1.04rem;
 }
 
@@ -287,14 +277,14 @@ ol {
 }
 
 li + li {
-  margin-top: 0.38rem;
+  margin-top: 0.35rem;
 }
 
 a {
   color: var(--link);
   text-decoration: none;
-  border-bottom: 1px dashed rgba(57, 81, 166, 0.35);
-  transition: color 0.2s ease, border-color 0.2s ease;
+  border-bottom: 1px solid rgba(31, 90, 153, 0.3);
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 a:hover {
@@ -312,11 +302,11 @@ a:hover {
 code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  padding: 0.12rem 0.4rem;
-  background: rgba(255, 255, 255, 0.65);
+  padding: 0.1rem 0.38rem;
+  background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--line);
-  border-radius: 5px;
-  color: var(--accent);
+  border-radius: 4px;
+  color: var(--accent-deep);
   overflow-wrap: anywhere;
 }
 
@@ -333,7 +323,7 @@ a[href^="mailto:"] {
 }
 
 ::selection {
-  background: rgba(212, 137, 168, 0.32);
+  background: rgba(37, 99, 166, 0.2);
   color: var(--ink-strong);
 }
 
@@ -342,15 +332,14 @@ a[href^="mailto:"] {
 article.wrap,
 main > .wrap:has(> .page-head) {
   padding: 1.75rem 1.85rem 2rem;
-  background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: var(--bg-card-strong);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-dream);
+  box-shadow: var(--shadow-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* Homepage wrap stays airy so individual dream cards float separately */
 .wrap.dream-stage {
   padding: 0;
   background: transparent;
@@ -360,15 +349,15 @@ main > .wrap:has(> .page-head) {
 }
 
 .page-head {
-  margin-bottom: 1.6rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px dashed var(--line-dashed);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .eyebrow {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--dim);
 }
@@ -389,7 +378,7 @@ main > .wrap:has(> .page-head) {
 }
 
 .lede {
-  margin: 0.85rem 0 0;
+  margin: 0.8rem 0 0;
   font-size: 0.98rem;
   line-height: 1.8;
 }
@@ -398,104 +387,62 @@ main > .wrap:has(> .page-head) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.25rem;
-  margin: 0.75rem 0 0;
+  margin: 0.7rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.8rem;
 }
 
 section {
-  margin-top: 2rem;
+  margin-top: 1.85rem;
 }
 
-/* ---- Homepage Hero (Dreamcore Liminal Intro) ---- */
+/* ---- Homepage Hero & Dreamcore Cards ---- */
 
 .home-hero {
   position: relative;
-  padding: 1.85rem 1.85rem 1.75rem;
-  margin-bottom: 1.5rem;
-  background: rgba(252, 253, 255, 0.62);
+  padding: 1.65rem 1.75rem;
+  margin-bottom: 1.35rem;
+  background: var(--bg-card);
   border: 1px solid rgba(255, 255, 255, 0.82);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-dream);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.home-hero-grid {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1.25rem;
-  align-items: center;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .home-hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0 0 0.75rem;
-  padding: 0.18rem 0.62rem;
+  margin: 0 0 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--muted);
-  background: rgba(231, 217, 150, 0.35);
-  border: 1px dashed rgba(90, 96, 132, 0.28);
-  border-radius: 999px;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--moss);
 }
 
 .home-hero-title {
   margin: 0;
-  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.35rem);
+  font-size: clamp(1.7rem, 1.35rem + 1.5vw, 2.25rem);
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink-strong);
-  text-shadow: 2px 0 0 rgba(212, 137, 168, 0.28), -2px 0 0 rgba(92, 165, 149, 0.28);
 }
 
 .home-hero-sub {
-  margin: 0.85rem 0 0;
-  max-width: 34rem;
-  font-size: 0.98rem;
-  line-height: 1.85;
+  margin: 0.65rem 0 0;
+  font-size: 0.96rem;
+  line-height: 1.75;
   color: var(--muted);
 }
 
-.home-dream-sticker {
-  width: 5.5rem;
-  height: 5.5rem;
-  flex-shrink: 0;
-  opacity: 0.88;
-  animation: dreamFloat 7s ease-in-out infinite;
-}
-
-.home-dream-sticker svg {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 6px 14px rgba(105, 118, 175, 0.22));
-}
-
-@keyframes dreamFloat {
-  0%, 100% { transform: translateY(0px) rotate(-2deg); }
-  50% { transform: translateY(-7px) rotate(2deg); }
-}
-
-/* ---- Floating Dream Cards (replacing monolith) ---- */
-
 .monolith {
   position: relative;
-  margin-top: 1.5rem;
-  padding: 1.5rem 1.65rem 1.6rem;
+  margin-top: 1.35rem;
+  padding: 1.45rem 1.65rem 1.55rem;
   background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.82);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-dream);
+  box-shadow: var(--shadow-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.monolith:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 16px 44px rgba(74, 88, 138, 0.17), 0 0 0 1px rgba(255, 255, 255, 0.72) inset;
 }
 
 .monolith-head {
@@ -504,32 +451,28 @@ section {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.35rem 1rem;
-  padding-bottom: 0.75rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px dashed var(--line-dashed);
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.95rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .monolith-head h2,
 .monolith-head h1 {
   margin: 0;
-  font-size: 1.24rem;
+  font-size: 1.2rem;
 }
 
 .monolith-index {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  padding: 0.12rem 0.5rem;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  color: var(--dim);
 }
 
 .monolith-desc {
-  margin: 0 0 1.15rem;
+  margin: 0 0 1.05rem;
   color: var(--muted);
   font-size: 0.94rem;
-  line-height: 1.8;
+  line-height: 1.78;
 }
 
 /* ---- Index List & Apps ---- */
@@ -538,7 +481,7 @@ section {
   list-style: none;
   padding: 0;
   margin: 0.2rem 0 0;
-  border-top: 1px dashed var(--line-dashed);
+  border-top: 1px solid var(--line);
 }
 
 .monolith .index-list {
@@ -556,11 +499,11 @@ section {
   justify-content: space-between;
   align-items: center;
   gap: 0.25rem 1rem;
-  padding: 0.88rem 0.65rem;
-  border-bottom: 1px dashed var(--line);
+  padding: 0.85rem 0.6rem;
+  border-bottom: 1px solid var(--line);
   color: var(--ink);
-  border-radius: 6px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  border-radius: 4px;
+  transition: background-color 0.18s ease, transform 0.18s ease;
 }
 
 .index-list li:last-child a {
@@ -569,14 +512,14 @@ section {
 
 .index-list a:hover,
 .index-list a:focus-visible {
-  background: rgba(255, 255, 255, 0.72);
-  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.76);
+  transform: translateX(3px);
 }
 
 .item-left {
   display: flex;
   align-items: baseline;
-  gap: 0.75rem;
+  gap: 0.7rem;
   flex: 1 1 13rem;
 }
 
@@ -587,7 +530,7 @@ section {
 }
 
 .item-title {
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   color: var(--ink-strong);
 }
 
@@ -603,71 +546,64 @@ section {
 .item-arrow {
   font-family: var(--font-mono);
   color: var(--accent);
-  transition: transform 0.2s ease;
 }
 
-.index-list a:hover .item-arrow {
-  transform: translateX(3px);
-}
-
-/* ---- Buttons (Soft Liminal Tactile) ---- */
+/* ---- Buttons (Classic Clean 2000s Tactile) ---- */
 
 .ritual-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.62rem 1.3rem;
+  gap: 0.45rem;
+  padding: 0.58rem 1.28rem;
   font: inherit;
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   font-weight: 500;
   color: #fff;
-  background: linear-gradient(135deg, #4b61b0, #6f7bc4);
-  border: 1px solid rgba(57, 75, 146, 0.35);
-  border-radius: 8px;
+  background: linear-gradient(180deg, #3578c0 0%, #245f9e 100%);
+  border: 1px solid #1d4e84;
+  border-radius: 5px;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(75, 97, 176, 0.22);
-  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.28) inset, 0 3px 10px rgba(24, 56, 94, 0.18);
+  transition: filter 0.16s ease, transform 0.16s ease;
 }
 
 .ritual-btn:hover,
 .ritual-btn:focus-visible {
   color: #fff;
+  filter: brightness(1.06);
   transform: translateY(-1px);
-  box-shadow: 0 7px 20px rgba(75, 97, 176, 0.3);
-  filter: brightness(1.04);
 }
 
 .ritual-btn--ghost {
-  background: rgba(255, 255, 255, 0.76);
-  border: 1px dashed var(--line-dashed);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 243, 240, 0.9) 100%);
+  border: 1px solid var(--line-strong);
   color: var(--ink);
-  box-shadow: none;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
 }
 
 .ritual-btn--ghost:hover,
 .ritual-btn--ghost:focus-visible {
   color: var(--ink-strong);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 4px 12px rgba(74, 88, 138, 0.12);
+  filter: brightness(1.02);
 }
 
 .ritual-btn--danger {
-  background: rgba(212, 108, 136, 0.14);
-  border: 1px solid rgba(200, 84, 118, 0.36);
-  color: #9e3152;
+  background: rgba(184, 75, 104, 0.12);
+  border: 1px solid rgba(184, 75, 104, 0.36);
+  color: #8f2945;
   box-shadow: none;
 }
 
 .ritual-btn--danger:hover {
-  background: #c85476;
+  background: #b84b68;
   color: #fff;
-  border-color: #c85476;
+  border-color: #b84b68;
 }
 
 .ritual-btn--sm {
-  padding: 0.38rem 0.85rem;
+  padding: 0.36rem 0.85rem;
   font-size: 0.84rem;
 }
 
@@ -675,14 +611,13 @@ section {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
-  box-shadow: none;
 }
 
 .btn-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
 }
 
 /* ---- Contact Panel ---- */
@@ -693,26 +628,26 @@ section {
   align-items: center;
   justify-content: space-between;
   gap: 0.7rem 1.2rem;
-  padding: 0.85rem 1.05rem;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px dashed var(--line-dashed);
-  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 5px;
 }
 
 .contact-email {
   font-family: var(--font-mono);
-  font-size: 0.96rem;
-  color: var(--accent);
+  font-size: 0.95rem;
+  color: var(--accent-deep);
 }
 
 /* ---- Subpage Components ---- */
 
 .toc {
-  margin-top: 1.5rem;
+  margin-top: 1.4rem;
   padding: 1rem 1.2rem;
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px dashed var(--line-dashed);
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid var(--line);
+  border-radius: 5px;
 }
 
 .toc ol {
@@ -727,8 +662,8 @@ section {
   display: grid;
   grid-template-columns: 7em 1fr;
   gap: 0.35rem 0.8rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px dashed var(--line);
+  padding: 0.48rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .identity dt {
@@ -753,11 +688,11 @@ section {
 }
 
 .blocks li {
-  padding: 0.95rem 1.05rem;
-  margin-top: 0.7rem;
-  background: rgba(255, 255, 255, 0.6);
+  padding: 0.9rem 1rem;
+  margin-top: 0.65rem;
+  background: rgba(255, 255, 255, 0.68);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 5px;
 }
 
 .blocks strong {
@@ -768,23 +703,23 @@ section {
 
 .related {
   margin-top: 2rem;
-  padding-top: 1.15rem;
-  border-top: 1px dashed var(--line-dashed);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
 }
 
 .related h2 {
   margin-top: 0;
 }
 
-/* ---- Forms, Verify Door, Forum, Admin ---- */
+/* ---- Forms, Verify, Forum, Admin ---- */
 
 .field-group {
-  margin: 1rem 0;
+  margin: 0.95rem 0;
 }
 
 .field-label {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.38rem;
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--ink-strong);
@@ -794,19 +729,19 @@ section {
 .field-textarea {
   width: 100%;
   font: inherit;
-  padding: 0.7rem 0.9rem;
-  background: rgba(255, 255, 255, 0.85);
+  padding: 0.66rem 0.85rem;
+  background: rgba(255, 255, 255, 0.92);
   color: var(--ink-strong);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .field-input:focus,
 .field-textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(76, 100, 184, 0.14);
+  box-shadow: 0 0 0 3px rgba(37, 99, 166, 0.14);
 }
 
 .field-textarea {
@@ -828,51 +763,45 @@ section {
 
 .status-msg {
   min-height: 1.4em;
-  margin: 0.7rem 0 0;
+  margin: 0.65rem 0 0;
   font-size: 0.88rem;
   color: var(--muted);
 }
 
 .status-msg.is-error {
-  color: #b4365a;
+  color: #a82e4d;
 }
 
 .status-msg.is-ok {
-  color: #247864;
+  color: #216b55;
 }
 
 .status-msg.is-gold {
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .notice-box {
-  margin: 1.1rem 0;
-  padding: 0.9rem 1.1rem;
-  background: rgba(231, 217, 150, 0.28);
-  border: 1px dashed rgba(130, 114, 52, 0.35);
-  border-radius: 8px;
+  margin: 1rem 0;
+  padding: 0.85rem 1.05rem;
+  background: rgba(255, 250, 224, 0.82);
+  border: 1px solid rgba(154, 134, 62, 0.35);
+  border-radius: 5px;
   font-size: 0.9rem;
   color: var(--ink);
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
-.notice-box--warn {
-  background: rgba(231, 217, 150, 0.34);
-}
-
-/* Verify Note on the Door */
 .verify-chamber {
   max-width: 34rem;
   margin: 1.5rem auto;
 }
 
 .verify-question-box {
-  margin: 1.1rem 0 1.25rem;
-  padding: 1rem 1.15rem;
-  background: rgba(255, 251, 232, 0.75);
-  border: 1px dashed rgba(112, 102, 64, 0.34);
-  border-radius: 8px;
-  transform: rotate(-0.5deg);
+  margin: 1rem 0 1.2rem;
+  padding: 0.95rem 1.1rem;
+  background: rgba(255, 255, 255, 0.78);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
 }
 
 .verify-q-tag {
@@ -880,17 +809,16 @@ section {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--dim);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .verify-q-text {
   margin: 0;
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   font-weight: 600;
   color: var(--ink-strong);
 }
 
-/* Thought Reader */
 .thought-meta {
   display: flex;
   flex-wrap: wrap;
@@ -901,7 +829,7 @@ section {
 }
 
 .thought-body {
-  margin-top: 1.5rem;
+  margin-top: 1.4rem;
   font-size: 1.02rem;
   line-height: 1.95;
   color: var(--ink);
@@ -909,14 +837,12 @@ section {
   overflow-wrap: anywhere;
 }
 
-/* Forum & Admin Cards */
 .post-card {
-  padding: 1.05rem 1.2rem;
-  margin-top: 0.85rem;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(74, 88, 138, 0.08);
+  padding: 1rem 1.15rem;
+  margin-top: 0.8rem;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 5px;
 }
 
 .post-meta {
@@ -928,11 +854,11 @@ section {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--dim);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .post-author {
-  color: var(--accent);
+  color: var(--accent-deep);
   font-weight: 600;
 }
 
@@ -947,7 +873,7 @@ section {
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.14rem 0.55rem;
+  padding: 0.12rem 0.52rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   border-radius: 999px;
@@ -955,55 +881,54 @@ section {
 }
 
 .pill--pending {
-  color: #82671a;
-  border-color: rgba(168, 138, 42, 0.35);
-  background: rgba(231, 217, 150, 0.42);
+  color: #7d6214;
+  border-color: rgba(168, 138, 42, 0.36);
+  background: rgba(247, 234, 178, 0.65);
 }
 
 .pill--approved {
-  color: #1f6e5c;
-  border-color: rgba(92, 165, 149, 0.4);
-  background: rgba(178, 232, 220, 0.45);
+  color: #1c654f;
+  border-color: rgba(64, 148, 122, 0.36);
+  background: rgba(196, 238, 224, 0.65);
 }
 
 .pill--rejected {
-  color: #9e3152;
-  border-color: rgba(200, 84, 118, 0.35);
-  background: rgba(242, 198, 212, 0.45);
+  color: #932a46;
+  border-color: rgba(184, 75, 104, 0.35);
+  background: rgba(248, 210, 222, 0.65);
 }
 
 .pill--email {
-  color: #464c9e;
-  border-color: rgba(98, 108, 196, 0.35);
-  background: rgba(212, 218, 252, 0.55);
+  color: #1f548c;
+  border-color: rgba(37, 99, 166, 0.32);
+  background: rgba(214, 232, 252, 0.72);
 }
 
 .tab-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 1px dashed var(--line-dashed);
-  padding-bottom: 0.75rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.7rem;
 }
 
 .tab-btn {
-  padding: 0.45rem 0.95rem;
+  padding: 0.44rem 0.92rem;
   font: inherit;
   font-size: 0.92rem;
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.58);
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 5px;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .tab-btn.is-active {
   color: var(--ink-strong);
   font-weight: 600;
   border-color: var(--line);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
 }
 
 .identity-chip {
@@ -1011,20 +936,22 @@ section {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.85rem;
-  padding: 0.55rem 0.9rem;
-  margin-bottom: 0.95rem;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px dashed var(--line-dashed);
-  border-radius: 8px;
+  padding: 0.52rem 0.88rem;
+  margin-bottom: 0.9rem;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid var(--line);
+  border-radius: 5px;
   font-size: 0.88rem;
 }
 
 /* ---- Site Footer ---- */
 
 .site-footer {
-  border-top: 1px dashed var(--line-dashed);
-  padding: 1.75rem 0 2.5rem;
-  background: rgba(240, 244, 252, 0.55);
+  border-top: 1px solid var(--line);
+  padding: 1.65rem 0 2.4rem;
+  background: rgba(242, 247, 244, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   font-size: 0.88rem;
 }
 
@@ -1063,10 +990,10 @@ section {
   font-size: 0.78rem;
 }
 
-/* ---- Dreamcore Welcome Overlay ---- */
+/* ---- Splash Welcome Screen (Classic Windows Bliss + AI Surreal Kitten, Minimal Text) ---- */
 
 html.welcome-pending {
-  background: #d7e2f1;
+  background: #4e91d6;
 }
 
 html.welcome-pending body {
@@ -1081,140 +1008,85 @@ html.welcome-open {
   position: fixed;
   inset: 0;
   z-index: 30;
-  overflow: auto;
-  padding: 2rem 1.25rem;
-  background:
-    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(255, 250, 232, 0.78) 0%, rgba(212, 224, 245, 0.92) 56%, rgba(218, 210, 238, 0.97) 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 2rem 1.25rem clamp(2rem, 6vh, 3.6rem);
+  background-color: #4a8fd4;
+  background-image:
+    linear-gradient(180deg, rgba(16, 40, 74, 0.06) 0%, rgba(16, 40, 74, 0) 58%, rgba(14, 34, 22, 0.42) 100%),
+    url("../images/welcome-cat-win.jpg");
+  background-repeat: no-repeat;
+  background-position: center 46%;
+  background-size: cover;
   visibility: visible;
   opacity: 1;
-  transition: opacity 0.34s ease, filter 0.34s ease;
+  transition: opacity 0.35s ease;
 }
 
 .welcome-modal.is-leaving {
   opacity: 0;
-  filter: blur(8px);
   pointer-events: none;
 }
 
-.welcome-backdrop {
-  position: fixed;
-  inset: 0;
+.welcome-dock {
   display: flex;
   align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.welcome-dream-art {
-  width: min(86vw, 29rem);
-  height: min(86vw, 29rem);
-  opacity: 0.55;
-  animation: dreamFloat 9s ease-in-out infinite;
-}
-
-.welcome-inner {
-  position: relative;
-  z-index: 2;
-  width: min(100%, 31rem);
-  min-height: calc(100vh - 4rem);
-  min-height: calc(100dvh - 4rem);
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.welcome-card {
-  width: 100%;
-  padding: 2.2rem 1.8rem 2rem;
-  background: rgba(254, 254, 255, 0.72);
-  border: 1px dashed rgba(62, 72, 114, 0.32);
-  border-radius: 14px;
-  box-shadow: 0 20px 60px rgba(84, 96, 150, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.welcome-eyebrow {
-  display: inline-block;
-  margin: 0 0 0.95rem;
-  padding: 0.16rem 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--muted);
-  background: rgba(231, 217, 150, 0.42);
-  border-radius: 999px;
+  gap: 1.1rem;
+  padding: 0.65rem 0.85rem 0.65rem 1.25rem;
+  background: rgba(236, 242, 249, 0.86);
+  border: 2px solid #ffffff;
+  border-right-color: #7c8ca0;
+  border-bottom-color: #7c8ca0;
+  border-radius: 6px;
+  box-shadow: 0 12px 34px rgba(14, 32, 48, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .welcome-title {
-  margin: 0 0 1rem;
-  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink-strong);
-  text-shadow: 1.5px 0 0 rgba(212, 137, 168, 0.3), -1.5px 0 0 rgba(92, 165, 149, 0.3);
-}
-
-.welcome-text {
   margin: 0;
-  font-size: 0.98rem;
-  line-height: 2;
-  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #162436;
 }
 
 .welcome-enter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  margin-top: 1.75rem;
-  min-width: 9rem;
-  min-height: 2.75rem;
-  padding: 0.55rem 1.65rem;
+  min-width: 5.5rem;
+  min-height: 2.35rem;
+  padding: 0.42rem 1.25rem;
   font: inherit;
-  font-size: 0.96rem;
-  font-weight: 500;
+  font-size: 0.94rem;
+  font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #4b61b0, #7681ca);
-  border: 1px solid rgba(57, 75, 146, 0.3);
-  border-radius: 8px;
+  background: linear-gradient(180deg, #3c8be0 0%, #2463b2 100%);
+  border: 1px solid #194b8c;
+  border-radius: 4px;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(75, 97, 176, 0.24);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  transition: filter 0.16s ease, transform 0.16s ease;
 }
 
 .welcome-enter:hover,
 .welcome-enter:focus-visible {
+  filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(75, 97, 176, 0.32);
-}
-
-.welcome-hint {
-  margin: 1rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--dim);
 }
 
 /* ---- Responsive ---- */
 
 @media (max-width: 42rem) {
-  .home-hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .home-dream-sticker {
-    display: none;
-  }
-
   .home-hero,
   .monolith,
   article.wrap,
   main > .wrap:has(> .page-head) {
-    padding: 1.3rem 1.15rem 1.4rem;
+    padding: 1.25rem 1.1rem 1.35rem;
   }
 
   .index-list a {
@@ -1232,15 +1104,9 @@ html.welcome-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-dream-sticker,
-  .welcome-dream-art {
-    animation: none;
-  }
-
   .welcome-modal,
   .ritual-btn,
-  .index-list a,
-  .monolith {
+  .index-list a {
     transition: none;
   }
 }
@@ -1274,8 +1140,7 @@ html.welcome-open {
   .skip,
   .site-header,
   .related,
-  .welcome-modal,
-  .home-dream-sticker {
+  .welcome-modal {
     display: none !important;
   }
 
