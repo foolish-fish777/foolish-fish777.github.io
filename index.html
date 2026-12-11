@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
-  <title data-i18n="home_metaTitle">Sumiger</title>
-  <meta name="description" data-i18n-attr="content:home_metaDesc" content="孙明威（Sumiger）的个人站点，列出独立开发的应用与隐私政策。">
+  <title data-i18n="home_metaTitle">Sumiger 的个人网站</title>
+  <meta name="description" data-i18n-attr="content:home_metaDesc" content="Sumiger 的个人网站——我制作的 App、作者的个人看法、讨论区与联系方式。">
   <link rel="canonical" href="https://sumiger.me/">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -22,94 +22,148 @@
     <div class="wrap bar">
       <a class="brand" href="./" aria-current="page">Sumiger</a>
       <nav class="site-nav" aria-label="站点" data-i18n-attr="aria-label:common_navLabel">
+        <a href="thoughts/verify/" data-i18n="common_navThoughts">个人看法</a>
+        <a href="forum/" data-i18n="common_navForum">讨论区</a>
         <a href="privacy/" data-i18n="common_navPrivacy">隐私政策</a>
         <label class="lang-switch"><span class="visually-hidden" data-i18n="common_langLabel">语言</span><select id="lang-select" data-i18n-attr="aria-label:common_langLabel" aria-label="语言"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="yue">廣東話</option><option value="en">English</option><option value="wuu">上海闲话</option><option value="tairu">泰如方言</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
       </nav>
     </div>
   </header>
-  <main id="main" tabindex="-1">
-    <div class="page-hero page-hero--home" lang="zh-CN" aria-label="题辞">
-      <div class="page-hero-inner">
-        <blockquote class="quote-text">
-        <p>夫天地者，万物之逆旅也；<br>光阴者，百代之过客也。</p>
-        </blockquote>
-        <p class="quote-attr">李白《春夜宴从弟桃花园序》</p>
-      </div>
-    </div>
-    <div class="wrap home-sheet">
-      <div class="page-head">
-        <h1>Sumiger</h1>
-        <p class="lede" data-i18n="home_lede">个人独立开发者</p>
-      </div>
 
-      <section aria-labelledby="apps-title">
-        <h2 id="apps-title" data-i18n="home_appsTitle">应用</h2>
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <header class="home-hero">
+        <div class="home-hero-grid">
+          <div>
+            <p class="home-hero-kicker" lang="en"><span>&#9789;</span><span>NOCTURNE ARCHIVE // SOLITARY BUILDER</span></p>
+            <h1 class="home-hero-title" data-i18n="home_h1">Sumiger 的个人网站</h1>
+            <p class="home-hero-sub" data-i18n="home_lede">在秩序与荒原的交界处，独自造物、记录偏见、收藏微弱的回声。</p>
+          </div>
+          <div class="home-sigil-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 5" stroke-opacity="0.65"/>
+              <circle cx="60" cy="60" r="38" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.85"/>
+              <ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(-30 60 60)" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+              <path d="M60 12 L65 55 L108 60 L65 65 L60 108 L55 65 L12 60 L55 55 Z" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.45"/>
+              <circle cx="60" cy="60" r="2.8" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <section class="monolith" aria-labelledby="apps-title">
+        <div class="monolith-head">
+          <h2 id="apps-title" data-i18n="home_appsTitle">我制作的 App</h2>
+          <span class="monolith-index" lang="en">01 // ARTIFACTS</span>
+        </div>
         <ul class="index-list">
           <li>
             <a href="apps/max-timetable/">
-              <span class="item-title" data-i18n="home_appTitle">MAX课程表</span>
-              <span class="item-note" data-i18n="home_appNote">本地课程表</span>
-            </a>
-          </li>
-          <li>
-            <a href="apps/watanabe-bookkeeping/">
-              <span class="item-title" data-i18n="home_watanabeTitle">渡边记账</span>
-              <span class="item-note" data-i18n="home_watanabeNote">本地记账</span>
+              <span class="item-left">
+                <span class="item-num" lang="en">01</span>
+                <span class="item-title" data-i18n="home_appTitle">MAX课程表</span>
+              </span>
+              <span class="item-note"><span data-i18n="home_appNote">本地课程表</span><span class="item-arrow" aria-hidden="true">&rarr;</span></span>
             </a>
           </li>
           <li>
             <a href="apps/unzip-bao/">
-              <span class="item-title" data-i18n="home_unzipTitle">解压宝</span>
-              <span class="item-note" data-i18n="home_unzipNote">本地解压与文件</span>
+              <span class="item-left">
+                <span class="item-num" lang="en">02</span>
+                <span class="item-title" data-i18n="home_unzipTitle">解压宝</span>
+              </span>
+              <span class="item-note"><span data-i18n="home_unzipNote">本地解压与文件</span><span class="item-arrow" aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="apps/watanabe-bookkeeping/">
+              <span class="item-left">
+                <span class="item-num" lang="en">03</span>
+                <span class="item-title" data-i18n="home_watanabeTitle">渡边记账</span>
+              </span>
+              <span class="item-note"><span data-i18n="home_watanabeNote">本地记账</span><span class="item-arrow" aria-hidden="true">&rarr;</span></span>
             </a>
           </li>
         </ul>
       </section>
 
-      <section aria-labelledby="privacy-title">
-        <h2 id="privacy-title" data-i18n="common_navPrivacy">隐私政策</h2>
-        <ul class="index-list">
-          <li>
-            <a href="privacy/">
-              <span class="item-title" data-i18n="common_navPrivacy">隐私政策</span>
-              <span class="item-note" lang="en">Privacy</span>
-            </a>
-          </li>
-        </ul>
+      <section class="monolith" aria-labelledby="thoughts-title">
+        <div class="monolith-head">
+          <h2 id="thoughts-title" data-i18n="home_thoughtsTitle">作者的个人看法</h2>
+          <span class="monolith-index" lang="en">02 // SEALED MONOLOGUE</span>
+        </div>
+        <p class="monolith-desc" data-i18n="home_thoughtsDesc">一些不打算讨好世界的私人断想与手记。须先通过密匙验证，方可推门而入。</p>
+        <div class="btn-row">
+          <a class="ritual-btn" href="thoughts/verify/">
+            <span aria-hidden="true">&#10022;</span>
+            <span data-i18n="home_thoughtsBtn">进入验证</span>
+          </a>
+        </div>
       </section>
 
-      <section aria-labelledby="forum-title">
-        <h2 id="forum-title" data-i18n="home_forumTitle">匿名讨论区</h2>
-        <ul class="index-list">
-          <li>
-            <a href="forum/" id="forum-link">
-              <span class="item-title" data-i18n="home_forumTitle">匿名讨论区</span>
-              <span class="item-note" id="forum-note" data-i18n="home_forumNote">匿名发帖</span>
-            </a>
-          </li>
-        </ul>
-        <p class="gate-note" id="forum-gate-note" hidden></p>
+      <section class="monolith" aria-labelledby="forum-title">
+        <div class="monolith-head">
+          <h2 id="forum-title" data-i18n="home_forumTitle">讨论区：留下你的意见</h2>
+          <span class="monolith-index" lang="en">03 // NOCTURNE AGORA</span>
+        </div>
+        <p class="monolith-desc" data-i18n="home_forumDesc">以邮箱验证身份，以匿名姿态发言。每一条声音都将先落入后台，经审核后点亮于此。</p>
+        <div class="btn-row">
+          <a class="ritual-btn" href="forum/">
+            <span aria-hidden="true">&#9790;</span>
+            <span data-i18n="home_forumBtn">进入讨论区</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="monolith" aria-labelledby="contact-title">
+        <div class="monolith-head">
+          <h2 id="contact-title" data-i18n="home_contactTitle">联系我</h2>
+          <span class="monolith-index" lang="en">04 // SIGNAL</span>
+        </div>
+        <p class="monolith-desc" data-i18n="home_contactDesc">若有合作、反馈或深夜来信，欢迎直接致函。</p>
+        <div class="contact-line">
+          <a class="contact-email" href="mailto:MAXschedule@outlook.com">MAXschedule@outlook.com</a>
+          <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="copy-email-btn" data-i18n="home_copyEmail">复制邮箱</button>
+        </div>
       </section>
     </div>
   </main>
-  <section class="quote-banner quote-banner--home" lang="zh-CN" aria-hidden="true">
-    <div class="quote-banner-inner">
-      <blockquote class="quote-text">
-        <p>夫天地者，万物之逆旅也；<br>光阴者，百代之过客也。</p>
-      </blockquote>
-      <p class="quote-attr">李白《春夜宴从弟桃花园序》</p>
-    </div>
-  </section>
+
   <footer class="site-footer">
     <div class="wrap">
-      <p>孙明威 / Sumiger</p>
-      <p><a href="mailto:MAXschedule@outlook.com">MAXschedule@outlook.com</a></p>
+      <div class="footer-grid">
+        <div>
+          <p>孙明威 / Sumiger</p>
+          <p><a href="mailto:MAXschedule@outlook.com">MAXschedule@outlook.com</a></p>
+        </div>
+        <div class="footer-quiet-links">
+          <a href="privacy/" data-i18n="common_navPrivacy">隐私政策</a>
+          <a href="admin/" lang="en">ADMIN</a>
+        </div>
+      </div>
       <p class="visit-note" data-i18n="common_visitNote">本站会记录访客的 IP 地址和访问时间，用于统计访问次数。</p>
     </div>
   </footer>
+
+  <script src="/js/cosmos.js" defer></script>
   <script src="/js/welcome.js" defer></script>
   <script src="/js/i18n.js" defer></script>
-  <script src="/js/geo.js" defer></script>
   <script src="/js/site.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var btn = document.getElementById("copy-email-btn");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var email = "MAXschedule@outlook.com";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            var orig = btn.textContent;
+            btn.textContent = (window.SumigerI18n && window.SumigerI18n.t(localStorage.getItem("sumiger-lang") || "zh-CN", "home_copiedEmail")) || "已复制";
+            setTimeout(function () { btn.textContent = orig; }, 1800);
+          }).catch(function () {});
+        }
+      });
+    });
+  </script>
 </body>
 </html>

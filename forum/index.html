@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
-  <title data-i18n="forum_metaTitle">匿名讨论区 — Sumiger</title>
-  <meta name="description" data-i18n-attr="content:forum_metaDesc" content="匿名讨论区：不用登录，直接发帖，自动获得一个匿名编号。">
+  <title data-i18n="forum_metaTitle">讨论区：留下你的意见 — Sumiger</title>
+  <meta name="description" data-i18n-attr="content:forum_metaDesc" content="邮箱验证注册后匿名发表意见，所有评论经作者后台审核后上线。">
   <link rel="canonical" href="https://sumiger.me/forum/">
   <link rel="stylesheet" href="../css/style.css">
   <script>
@@ -15,62 +15,6 @@
       document.documentElement.classList.add("welcome-pending");
     }
   </script>
-  <style>
-    .post-form textarea {
-      width: 100%;
-      min-height: 6rem;
-      font: inherit;
-      line-height: 1.6;
-      padding: 0.6rem 0.7rem;
-      background: var(--bg);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 0.4rem;
-      resize: vertical;
-    }
-    .post-form button {
-      font: inherit;
-      padding: 0.5rem 1.1rem;
-      margin-top: 0.6rem;
-      background: var(--link);
-      color: #fff;
-      border: 0;
-      border-radius: 0.4rem;
-      cursor: pointer;
-    }
-    .post-form button:disabled {
-      opacity: 0.55;
-      cursor: default;
-    }
-    .post-status {
-      min-height: 1.5em;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .post-item p {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      margin: 0.35rem 0 0;
-    }
-    .post-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 1rem;
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-    .post-del {
-      padding: 0;
-      background: none;
-      border: 0;
-      color: var(--muted);
-      font: inherit;
-      font-size: 0.875rem;
-      text-decoration: underline;
-      text-underline-offset: 0.15em;
-      cursor: pointer;
-    }
-  </style>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="common_skip">跳到主要内容</a>
@@ -78,72 +22,119 @@
     <div class="wrap bar">
       <a class="brand" href="../">Sumiger</a>
       <nav class="site-nav" aria-label="站点" data-i18n-attr="aria-label:common_navLabel">
+        <a href="../thoughts/verify/" data-i18n="common_navThoughts">个人看法</a>
+        <a href="./" aria-current="page" data-i18n="common_navForum">讨论区</a>
         <a href="../privacy/" data-i18n="common_navPrivacy">隐私政策</a>
         <label class="lang-switch"><span class="visually-hidden" data-i18n="common_langLabel">语言</span><select id="lang-select" data-i18n-attr="aria-label:common_langLabel" aria-label="语言"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="yue">廣東話</option><option value="en">English</option><option value="wuu">上海闲话</option><option value="tairu">泰如方言</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
       </nav>
     </div>
   </header>
+
   <main id="main" tabindex="-1">
-    <div class="page-hero page-hero--forum" lang="zh-CN" aria-label="题辞">
-      <div class="page-hero-inner">
-        <blockquote class="quote-text">
-        <p>嘤其鸣矣，<br>求其友声。</p>
-        </blockquote>
-        <p class="quote-attr">《诗经·小雅·伐木》</p>
-      </div>
-    </div>
-    <article class="wrap">
+    <div class="wrap">
       <header class="page-head">
-        <h1 data-i18n="forum_h1">匿名讨论区</h1>
-        <p class="lede" data-i18n="forum_lede">不用登录，直接发帖。第一次发帖时会自动给你一个匿名编号，存在你自己的浏览器里。</p>
-        <p class="lede" data-i18n="forum_rules">请勿发布广告、违法内容；违规帖子会被管理员删除。</p>
-        <p class="lede"><span data-i18n="forum_yourId">你的匿名编号是</span> <strong id="anon-name"></strong></p>
+        <p class="eyebrow" lang="en">NOCTURNE AGORA // VERIFIED ANONYMITY</p>
+        <h1 data-i18n="forum_h1">讨论区：留下你的意见</h1>
+        <p class="lede" data-i18n="forum_lede">先完成邮箱验证码验证，前台全程以匿名身份展示（仅作者后台可见邮箱）。所有评论需经作者审核后上线。</p>
+        <p class="lede" data-i18n="forum_rules">你可以坦诚表达观点，但请勿发布广告、骚扰或违法内容。</p>
       </header>
 
-      <section aria-labelledby="gate-title" id="gate-blocked" hidden>
-        <h2 id="gate-title" data-i18n="forum_blocked">地区不适配</h2>
-        <p><a href="../" data-i18n="forum_backHome">返回首页</a></p>
-      </section>
-
-      <div id="forum-content">
-      <section aria-labelledby="post-title">
-        <h2 id="post-title" data-i18n="forum_postBtn">发帖</h2>
-        <form class="post-form" id="post-form">
-          <label class="visually-hidden" for="post-text" data-i18n="forum_postBtn">发帖</label>
-          <textarea id="post-text" maxlength="1000" data-i18n-attr="placeholder:forum_placeholder" placeholder="写点什么…（最多 1000 字）"></textarea>
-          <button type="submit" id="post-btn" data-i18n="forum_postBtn">发帖</button>
-        </form>
-        <p class="post-status" id="post-status" aria-live="polite"></p>
-        <p class="post-status" id="offline-note" data-i18n="forum_offline" hidden>讨论区后端正在接通中，暂时发不了帖子，稍后再来。</p>
-      </section>
-
-      <section aria-labelledby="list-title">
-        <h2 id="list-title" data-i18n="forum_h1">匿名讨论区</h2>
-        <p class="post-status" id="list-status" data-i18n="forum_loading">加载中…</p>
-        <ul class="blocks" id="post-list"></ul>
-        <p id="empty-note" data-i18n="forum_empty" hidden>还没有帖子，来发第一条吧。</p>
-      </section>
+      <div class="notice-box notice-box--warn" id="offline-note" hidden>
+        <span data-i18n="forum_offline">讨论区 Azure 后端尚未接通，部署完成后即可收发验证码与评论。</span>
       </div>
-    </article>
-  </main>
-  <section class="quote-banner quote-banner--forum" lang="zh-CN" aria-hidden="true">
-    <div class="quote-banner-inner">
-      <blockquote class="quote-text">
-        <p>嘤其鸣矣，<br>求其友声。</p>
-      </blockquote>
-      <p class="quote-attr">《诗经·小雅·伐木》</p>
+
+      <!-- Step 1: Email Verification Registration -->
+      <section class="monolith" id="auth-section" aria-labelledby="auth-title">
+        <div class="monolith-head">
+          <h2 id="auth-title">邮箱验证注册</h2>
+          <span class="monolith-index" lang="en">STEP 01 // VERIFY EMAIL</span>
+        </div>
+        <p class="monolith-desc">验证码将由 <code>MAXschedule@outlook.com</code> 发送至你的邮箱。验证通过后，你将在前台以匿名代号发言，你的邮箱仅作者后台可见。</p>
+
+        <form id="send-code-form">
+          <div class="field-group">
+            <label class="field-label" for="auth-email">你的邮箱地址</label>
+            <div class="input-row">
+              <input id="auth-email" class="field-input" type="email" autocomplete="email" required placeholder="you@example.com">
+              <button type="submit" class="ritual-btn ritual-btn--ghost" id="send-code-btn">发送验证码</button>
+            </div>
+          </div>
+        </form>
+
+        <form id="verify-code-form" hidden>
+          <div class="field-group">
+            <label class="field-label" for="auth-code">6 位邮箱验证码</label>
+            <div class="input-row">
+              <input id="auth-code" class="field-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required placeholder="输入邮件中的 6 位数字">
+              <button type="submit" class="ritual-btn" id="verify-code-btn">验证并开启发言</button>
+            </div>
+          </div>
+        </form>
+        <p class="status-msg" id="auth-status" aria-live="polite"></p>
+      </section>
+
+      <!-- Step 2: Compose Anonymous Post -->
+      <section class="monolith" id="compose-section" aria-labelledby="post-title" hidden>
+        <div class="monolith-head">
+          <h2 id="post-title">留下你的意见</h2>
+          <span class="monolith-index" lang="en">STEP 02 // ANONYMOUS ECHO</span>
+        </div>
+
+        <div class="identity-chip">
+          <span>前台匿名代号：<strong id="anon-name"></strong></span>
+          <span style="color: var(--dim);">（邮箱已加密验证，仅作者后台可见）</span>
+          <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="forum-logout-btn">切换邮箱</button>
+        </div>
+
+        <form id="post-form">
+          <div class="field-group">
+            <label class="visually-hidden" for="post-text">意见内容</label>
+            <textarea id="post-text" class="field-textarea" maxlength="1000" data-i18n-attr="placeholder:forum_placeholder" placeholder="写点什么…（最多 1000 字，提交后由作者审核上线）"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="ritual-btn" id="post-btn">
+              <span aria-hidden="true">&#10022;</span>
+              <span data-i18n="forum_postBtn">提交审核</span>
+            </button>
+          </div>
+        </form>
+        <p class="status-msg" id="post-status" aria-live="polite"></p>
+      </section>
+
+      <!-- Step 3: Approved Public Posts -->
+      <section class="monolith" aria-labelledby="list-title">
+        <div class="monolith-head">
+          <h2 id="list-title">已公开的回声</h2>
+          <span class="monolith-index" lang="en">ARCHIVE // PUBLISHED</span>
+        </div>
+        <p class="status-msg" id="list-status" data-i18n="forum_loading">加载中…</p>
+        <div id="post-list"></div>
+        <p class="status-msg" id="empty-note" data-i18n="forum_empty" hidden>夜色尚静，还没有公开的回声。</p>
+      </section>
     </div>
-  </section>
+  </main>
+
   <footer class="site-footer">
     <div class="wrap">
-      <p>孙明威 / Sumiger</p>
-      <p><a href="mailto:MAXschedule@outlook.com">MAXschedule@outlook.com</a></p>
+      <div class="footer-grid">
+        <div>
+          <p>孙明威 / Sumiger</p>
+          <p><a href="mailto:MAXschedule@outlook.com">MAXschedule@outlook.com</a></p>
+        </div>
+        <div class="footer-quiet-links">
+          <a href="../">首页</a>
+          <a href="../admin/" lang="en">作者审核后台</a>
+        </div>
+      </div>
       <p class="visit-note" data-i18n="common_visitNote">本站会记录访客的 IP 地址和访问时间，用于统计访问次数。</p>
     </div>
   </footer>
+
+  <script src="/js/cosmos.js" defer></script>
   <script src="/js/welcome.js" defer></script>
   <script src="/js/i18n.js" defer></script>
-  <script src="/js/geo.js" defer></script>
+  <script src="/js/config.js" defer></script>
   <script src="forum.js" defer></script>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>
