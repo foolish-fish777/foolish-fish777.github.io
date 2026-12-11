@@ -19,7 +19,7 @@ const SESSION_TTL_SEC = 30 * 24 * 3600; // 30 days
 
 function makeAnonName(emailHash) {
   const num = parseInt(emailHash.slice(0, 6), 16) % 9000 + 1000;
-  return `匿影 · #${num}`;
+  return `路过的云 · #${num}`;
 }
 
 /* GET /api/forum/health */

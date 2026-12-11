@@ -31,42 +31,41 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="wrap">
-      <header class="page-head">
-        <p class="eyebrow" lang="en">NOCTURNE AGORA // VERIFIED ANONYMITY</p>
-        <h1 data-i18n="forum_h1">讨论区：留下你的意见</h1>
-        <p class="lede" data-i18n="forum_lede">先完成邮箱验证码验证，前台全程以匿名身份展示（仅作者后台可见邮箱）。所有评论需经作者审核后上线。</p>
-        <p class="lede" data-i18n="forum_rules">你可以坦诚表达观点，但请勿发布广告、骚扰或违法内容。</p>
+    <div class="wrap dream-stage">
+      <header class="home-hero" style="margin-bottom: 1.5rem;">
+        <p class="home-hero-kicker">树洞信箱 · 写完就溜也没关系</p>
+        <h1 class="home-hero-title" data-i18n="forum_h1">讨论区：留下你的意见</h1>
+        <p class="home-hero-sub" data-i18n="forum_lede">先用邮箱收个验证码，前台全程匿名显示（只有我后台能看到邮箱）。所有留言都会先存在后台，我审核完再放上来。</p>
       </header>
 
       <div class="notice-box notice-box--warn" id="offline-note" hidden>
-        <span data-i18n="forum_offline">讨论区 Azure 后端尚未接通，部署完成后即可收发验证码与评论。</span>
+        <span data-i18n="forum_offline">讨论区的 Azure 后端还没接上呢，等部署好就可以收验证码和留言了。</span>
       </div>
 
-      <!-- Step 1: Email Verification Registration -->
+      <!-- Step 1: Email Verification -->
       <section class="monolith" id="auth-section" aria-labelledby="auth-title">
         <div class="monolith-head">
-          <h2 id="auth-title">邮箱验证注册</h2>
-          <span class="monolith-index" lang="en">STEP 01 // VERIFY EMAIL</span>
+          <h2 id="auth-title">先验证一下邮箱</h2>
+          <span class="monolith-index">第 1 步</span>
         </div>
-        <p class="monolith-desc">验证码将由 <code>MAXschedule@outlook.com</code> 发送至你的邮箱。验证通过后，你将在前台以匿名代号发言，你的邮箱仅作者后台可见。</p>
+        <p class="monolith-desc">验证码会从 <code>MAXschedule@outlook.com</code> 发过去。验证完你在前台就是匿名路人，别人看不到你的邮箱（只有我后台能看到）。</p>
 
         <form id="send-code-form">
           <div class="field-group">
-            <label class="field-label" for="auth-email">你的邮箱地址</label>
+            <label class="field-label" for="auth-email">你的邮箱</label>
             <div class="input-row">
               <input id="auth-email" class="field-input" type="email" autocomplete="email" required placeholder="you@example.com">
-              <button type="submit" class="ritual-btn ritual-btn--ghost" id="send-code-btn">发送验证码</button>
+              <button type="submit" class="ritual-btn ritual-btn--ghost" id="send-code-btn">发个验证码</button>
             </div>
           </div>
         </form>
 
         <form id="verify-code-form" hidden>
           <div class="field-group">
-            <label class="field-label" for="auth-code">6 位邮箱验证码</label>
+            <label class="field-label" for="auth-code">邮件里的 6 位数字</label>
             <div class="input-row">
-              <input id="auth-code" class="field-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required placeholder="输入邮件中的 6 位数字">
-              <button type="submit" class="ritual-btn" id="verify-code-btn">验证并开启发言</button>
+              <input id="auth-code" class="field-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required placeholder="6 位验证码">
+              <button type="submit" class="ritual-btn" id="verify-code-btn">验证通过</button>
             </div>
           </div>
         </form>
@@ -76,25 +75,24 @@
       <!-- Step 2: Compose Anonymous Post -->
       <section class="monolith" id="compose-section" aria-labelledby="post-title" hidden>
         <div class="monolith-head">
-          <h2 id="post-title">留下你的意见</h2>
-          <span class="monolith-index" lang="en">STEP 02 // ANONYMOUS ECHO</span>
+          <h2 id="post-title">随便说点什么</h2>
+          <span class="monolith-index">第 2 步</span>
         </div>
 
         <div class="identity-chip">
-          <span>前台匿名代号：<strong id="anon-name"></strong></span>
-          <span style="color: var(--dim);">（邮箱已加密验证，仅作者后台可见）</span>
-          <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="forum-logout-btn">切换邮箱</button>
+          <span>你现在的匿名代号：<strong id="anon-name"></strong></span>
+          <span style="color: var(--dim);">（邮箱只在我后台可见）</span>
+          <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="forum-logout-btn">换个邮箱</button>
         </div>
 
         <form id="post-form">
           <div class="field-group">
             <label class="visually-hidden" for="post-text">意见内容</label>
-            <textarea id="post-text" class="field-textarea" maxlength="1000" data-i18n-attr="placeholder:forum_placeholder" placeholder="写点什么…（最多 1000 字，提交后由作者审核上线）"></textarea>
+            <textarea id="post-text" class="field-textarea" maxlength="1000" data-i18n-attr="placeholder:forum_placeholder" placeholder="想吐槽、提建议或者随便留句话都可以…（最多 1000 字，审核通过后会显示在下面）"></textarea>
           </div>
           <div class="btn-row">
             <button type="submit" class="ritual-btn" id="post-btn">
-              <span aria-hidden="true">&#10022;</span>
-              <span data-i18n="forum_postBtn">提交审核</span>
+              <span data-i18n="forum_postBtn">投进信箱</span>
             </button>
           </div>
         </form>
@@ -104,12 +102,12 @@
       <!-- Step 3: Approved Public Posts -->
       <section class="monolith" aria-labelledby="list-title">
         <div class="monolith-head">
-          <h2 id="list-title">已公开的回声</h2>
-          <span class="monolith-index" lang="en">ARCHIVE // PUBLISHED</span>
+          <h2 id="list-title">已经贴出来的留言</h2>
+          <span class="monolith-index">公开墙</span>
         </div>
-        <p class="status-msg" id="list-status" data-i18n="forum_loading">加载中…</p>
+        <p class="status-msg" id="list-status" data-i18n="forum_loading">正在加载…</p>
         <div id="post-list"></div>
-        <p class="status-msg" id="empty-note" data-i18n="forum_empty" hidden>夜色尚静，还没有公开的回声。</p>
+        <p class="status-msg" id="empty-note" data-i18n="forum_empty" hidden>这里还空荡荡的，只有风扇转的声音。</p>
       </section>
     </div>
   </main>
@@ -122,8 +120,8 @@
           <p><a href="mailto:MAXschedule@outlook.com">MAXschedule@outlook.com</a></p>
         </div>
         <div class="footer-quiet-links">
-          <a href="../">首页</a>
-          <a href="../admin/" lang="en">作者审核后台</a>
+          <a href="../">回首页</a>
+          <a href="../admin/">审核小后台</a>
         </div>
       </div>
       <p class="visit-note" data-i18n="common_visitNote">本站会记录访客的 IP 地址和访问时间，用于统计访问次数。</p>

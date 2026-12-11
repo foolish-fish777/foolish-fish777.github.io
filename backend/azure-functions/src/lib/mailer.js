@@ -11,15 +11,15 @@ function buildOtpMail(toEmail, code) {
     `— Sumiger (MAXschedule@outlook.com)`;
 
   const html = `
-    <div style="background:#08070d;color:#efeae1;padding:32px 24px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;line-height:1.8;">
-      <div style="max-width:480px;margin:0 auto;border:1px solid rgba(216,188,138,0.28);background:#12101d;padding:28px;">
-        <p style="margin:0 0 12px;font-size:12px;letter-spacing:0.22em;color:#d8bc8a;">SUMIGER &middot; NOCTURNE AGORA</p>
-        <h2 style="margin:0 0 16px;font-size:20px;color:#faf6ee;font-weight:600;">讨论区邮箱验证码</h2>
-        <p style="margin:0 0 18px;color:#b4abbf;font-size:14px;">你正在验证 <strong>sumiger.me</strong> 讨论区发言身份。验证后前台将以匿名代号展示，仅作者后台可见邮箱。</p>
-        <div style="margin:20px 0;padding:18px;text-align:center;border:1px solid rgba(216,188,138,0.38);background:#090810;">
-          <span style="font-family:Consolas,monospace;font-size:32px;letter-spacing:0.35em;color:#ecd4a7;font-weight:700;">${code}</span>
+    <div style="background:#dce6f3;color:#22253a;padding:32px 20px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;line-height:1.8;">
+      <div style="max-width:460px;margin:0 auto;border:1px dashed rgba(62,72,114,0.3);border-radius:12px;background:#fafbff;padding:26px;">
+        <p style="margin:0 0 10px;font-size:12px;color:#6c7391;">sumiger.me · 讨论区树洞信箱</p>
+        <h2 style="margin:0 0 14px;font-size:19px;color:#15182b;font-weight:600;">这是你的邮箱验证码</h2>
+        <p style="margin:0 0 16px;color:#525874;font-size:14px;">验证通过后，你在前台会以匿名代号显示（只有我后台能看到邮箱）。留言会在我审核完再放上去。</p>
+        <div style="margin:18px 0;padding:16px;text-align:center;border:1px dashed rgba(76,100,184,0.35);border-radius:8px;background:#f1f5fc;">
+          <span style="font-family:Consolas,monospace;font-size:30px;letter-spacing:0.32em;color:#3951a6;font-weight:700;">${code}</span>
         </div>
-        <p style="margin:0;color:#8e86a0;font-size:12px;">验证码 10 分钟内有效。如非本人操作，请直接忽略。</p>
+        <p style="margin:0;color:#79809c;font-size:12px;">10 分钟内有效。如果不是你点的，直接无视这封信就行。</p>
       </div>
     </div>
   `;

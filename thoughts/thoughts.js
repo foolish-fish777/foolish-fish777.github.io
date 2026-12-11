@@ -83,7 +83,7 @@
         return;
       }
       submit.disabled = true;
-      setStatus(status, "正在核验密匙…", "is-gold");
+      setStatus(status, "正在对一下答案…", "is-gold");
 
       fetch(base + "/thoughts/verify", {
         method: "POST",
@@ -101,14 +101,14 @@
         .then(function (r) {
           if (r.status === 200 && r.data && r.data.ok && r.data.token) {
             setToken(r.data.token);
-            setStatus(status, "验证通过，正在推开密室之门…", "is-ok");
+            setStatus(status, "答对啦，开门中…", "is-ok");
             window.location.href = "../";
             return;
           }
           if (r.status === 429) {
             setStatus(status, "尝试次数过多，请稍后再试。", "is-error");
           } else if (r.status === 401 || r.status === 403) {
-            setStatus(status, "答案不对，密门未启。", "is-error");
+            setStatus(status, "好像不太对，门没开。", "is-error");
           } else {
             setStatus(status, (r.data && r.data.error) || "验证服务暂不可用。", "is-error");
           }
@@ -162,7 +162,7 @@
         }
         var items = data.articles;
         if (items.length === 0) {
-          setStatus(status, "密室中暂时还没有收录文章。作者可前往「作者写作后台」发布第一篇。", "is-gold");
+          setStatus(status, "里面暂时还是空的，作者可以去「小后台」写第一篇。", "is-gold");
           return;
         }
         setStatus(status, "", "");

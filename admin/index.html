@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
-  <title>作者后台管理 — Sumiger</title>
+  <title>作者的小后台 — Sumiger</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -16,31 +16,31 @@
       <nav class="site-nav" aria-label="站点">
         <a href="../thoughts/verify/">个人看法</a>
         <a href="../forum/">讨论区</a>
-        <a href="./" aria-current="page">后台管理</a>
+        <a href="./" aria-current="page">小后台</a>
       </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="wrap">
-      <header class="page-head">
-        <p class="eyebrow" lang="en">PRIVATE SANCTUARY // ADMIN CONSOLE</p>
-        <h1>作者后台管理</h1>
-        <p class="lede">审核讨论区留言（可查看发帖人真实邮箱并决定是否上线），以及撰写、管理「作者的个人看法」。</p>
+    <div class="wrap dream-stage">
+      <header class="home-hero" style="margin-bottom: 1.5rem;">
+        <p class="home-hero-kicker">仅作者可见 · 偷偷处理消息的地方</p>
+        <h1 class="home-hero-title">作者的小后台</h1>
+        <p class="home-hero-sub">在这里审核讨论区的留言（能看到每条留言背后的真实邮箱），也可以写新的「作者的个人看法」。</p>
       </header>
 
       <!-- Admin Login -->
       <section class="monolith" id="admin-login-panel">
         <div class="monolith-head">
-          <h2>管理员口令验证</h2>
-          <span class="monolith-index" lang="en">AUTH // ADMIN TOKEN</span>
+          <h2>输入管理员口令</h2>
+          <span class="monolith-index">admin</span>
         </div>
         <form id="admin-login-form">
           <div class="field-group">
             <label class="field-label" for="admin-token-input">ADMIN_TOKEN</label>
             <div class="input-row">
-              <input id="admin-token-input" class="field-input" type="password" required placeholder="输入 Azure 环境变量中配置的 ADMIN_TOKEN">
-              <button type="submit" class="ritual-btn" id="admin-login-btn">进入后台</button>
+              <input id="admin-token-input" class="field-input" type="password" required placeholder="输入你在 Azure 环境变量里设的 ADMIN_TOKEN">
+              <button type="submit" class="ritual-btn" id="admin-login-btn">进去看看</button>
             </div>
           </div>
           <p class="status-msg" id="admin-login-status" aria-live="polite"></p>
@@ -50,16 +50,16 @@
       <!-- Admin Workspace -->
       <div id="admin-workspace" hidden>
         <div class="tab-bar">
-          <button type="button" class="tab-btn is-active" data-tab="forum">讨论区审核（含邮箱）</button>
+          <button type="button" class="tab-btn is-active" data-tab="forum">讨论区审核（能看邮箱）</button>
           <button type="button" class="tab-btn" data-tab="thoughts">个人看法文章管理</button>
-          <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="admin-logout-btn" style="margin-left: auto;">退出登录</button>
+          <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="admin-logout-btn" style="margin-left: auto;">退出</button>
         </div>
 
         <!-- Tab 1: Forum Moderation -->
         <section class="monolith" id="tab-forum">
           <div class="monolith-head">
-            <h2>评论审核队列</h2>
-            <span class="monolith-index" lang="en">MODERATION // EMAIL VISIBLE</span>
+            <h2>待审与历史留言</h2>
+            <span class="monolith-index">邮箱仅此页可见</span>
           </div>
           <div class="btn-row" style="margin-bottom: 1rem;">
             <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" data-filter="pending">待审核</button>
@@ -75,37 +75,37 @@
         <!-- Tab 2: Personal Thoughts Publishing -->
         <section class="monolith" id="tab-thoughts" hidden>
           <div class="monolith-head">
-            <h2>撰写 / 编辑个人看法</h2>
-            <span class="monolith-index" lang="en">MONOLOGUE // EDITOR</span>
+            <h2>写点「作者的个人看法」</h2>
+            <span class="monolith-index">私有存储</span>
           </div>
-          <p class="monolith-desc">文章储存在 Azure 私有存储中，不会出现在公开 GitHub 仓库里。只有通过「作者妈妈的身份证」验证的访客才能阅读。</p>
+          <p class="monolith-desc">文章存在你的 Azure 私有表里，不会出现在公开 GitHub 仓库里。只有答对问题的人才能看到。</p>
 
           <form id="thought-editor-form">
             <div class="field-group">
               <label class="field-label" for="art-slug">文章标识（slug，英文/数字/连字符）</label>
-              <input id="art-slug" class="field-input" type="text" required placeholder="例如：notes-on-solitude">
+              <input id="art-slug" class="field-input" type="text" required placeholder="比如：random-thought-01">
             </div>
             <div class="field-group">
               <label class="field-label" for="art-title">标题</label>
-              <input id="art-title" class="field-input" type="text" required placeholder="输入文章标题">
+              <input id="art-title" class="field-input" type="text" required placeholder="输入标题">
             </div>
             <div class="field-group">
-              <label class="field-label" for="art-subtitle">副标题 / 导语（可选）</label>
-              <input id="art-subtitle" class="field-input" type="text" placeholder="简短注记">
+              <label class="field-label" for="art-subtitle">小备注（可选）</label>
+              <input id="art-subtitle" class="field-input" type="text" placeholder="比如：凌晨三点随便写的">
             </div>
             <div class="field-group">
               <label class="field-label" for="art-content">正文</label>
-              <textarea id="art-content" class="field-textarea" style="min-height: 14rem;" required placeholder="写下你的想法…"></textarea>
+              <textarea id="art-content" class="field-textarea" style="min-height: 14rem;" required placeholder="想写什么就写什么…"></textarea>
             </div>
             <div class="btn-row">
-              <button type="submit" class="ritual-btn" id="art-save-btn">保存并发布</button>
-              <button type="button" class="ritual-btn ritual-btn--ghost" id="art-reset-btn">清空表单</button>
+              <button type="submit" class="ritual-btn" id="art-save-btn">保存发布</button>
+              <button type="button" class="ritual-btn ritual-btn--ghost" id="art-reset-btn">清空</button>
             </div>
             <p class="status-msg" id="art-status" aria-live="polite"></p>
           </form>
 
-          <div style="margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem;">
-            <h3>已有文章</h3>
+          <div style="margin-top: 2rem; border-top: 1px dashed var(--line-dashed); padding-top: 1.5rem;">
+            <h3>已经写好的文章</h3>
             <div id="admin-thoughts-list"></div>
           </div>
         </section>

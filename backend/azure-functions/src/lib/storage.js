@@ -30,21 +30,21 @@ function reverseId() {
 
 const STARTER_ARTICLES = [
   {
-    slug: "on-solitude-and-craft",
-    title: "关于孤独与造物（示例模板）",
-    subtitle: "你可以在 /admin/ 后台随时编辑或删除这篇示例",
+    slug: "first-note-sample",
+    title: "第一篇随便写的示例（可在后台改掉）",
+    subtitle: "测试用的占位文章",
     content:
-      "这是一篇预置在「作者的个人看法」中的示例手记。\n\n" +
-      "当你通过 Azure Functions 后端与密匙验证来到这里时，说明整个验证链路与子页读取已经完整跑通。\n\n" +
-      "所有文章均保存在你的 Azure Table Storage 私有表中，不会出现在公开的 GitHub 仓库里。前往 https://sumiger.me/admin/ 输入你的 ADMIN_TOKEN，即可撰写、修改或删除任意文章。",
+      "如果你看到这段话，说明门已经顺利打开了。\n\n" +
+      "这篇文章存在你的 Azure 私有存储表里，不会出现在公开的 GitHub 仓库里。\n\n" +
+      "随时去 https://sumiger.me/admin/ 输入你的 ADMIN_TOKEN，就可以把这篇删掉或者改成你想写的东西。",
   },
   {
-    slug: "notes-after-midnight",
-    title: "午夜之后的私人断想（示例模板）",
-    subtitle: "未竟之言 · 模板条目",
+    slug: "afternoon-hallway-note",
+    title: "关于下午四点半的空走廊（示例模板）",
+    subtitle: "另一个占位条目",
     content:
-      "有些观点不必向所有人解释，也不必追求共识。\n\n" +
-      "点击上方「返回看法列表」可回到索引页；在 /admin/ 后台中你可以直接用自己的文字替换本篇内容。",
+      "有时候觉得网页就像一间没人路过的小房间，自己摆两把椅子就挺舒服。\n\n" +
+      "点左上角「回列表」就能回到文章目录。",
   },
 ];
 

@@ -1,6 +1,6 @@
 # foolish-fish777.github.io
 
-`sumiger.me` 的个人站点（GitHub Pages 发布），采用后现代个人主义 × 浪漫主义 × 神秘主义暗夜视觉体系（Nocturne Archive）。
+`sumiger.me` 的个人站点（GitHub Pages 发布），采用轻松荒诞的梦核（Dreamcore）视觉风格。
 
 ## 页面结构
 
