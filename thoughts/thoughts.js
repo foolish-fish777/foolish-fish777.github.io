@@ -116,9 +116,9 @@
         })
         .catch(function (err) {
           if (err && err.code === "NOT_DEPLOYED") {
-            setStatus(status, "后端验证接口尚未部署到 Azure Functions，请先按仓库内 backend/azure-functions/README.md 部署。", "is-error");
+            setStatus(status, "验证接口暂时不可用，请稍后再试。", "is-error");
           } else {
-            setStatus(status, "无法连接到验证后端，请稍后再试或确认 Azure Functions 已部署。", "is-error");
+            setStatus(status, "无法连接到验证后端，请稍后再试。", "is-error");
           }
           submit.disabled = false;
         });

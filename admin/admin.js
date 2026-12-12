@@ -16,10 +16,9 @@
     return (cfg().API_BASE || "").replace(/\/+$/, "");
   }
 
-  function statsUrl(mode) {
+  function statsEndpoint(mode) {
     var base = (cfg().STATS_URL || "https://func-sumiger-analytics.azurewebsites.net/api/stats").replace(/\?.*$/, "");
-    var tok = getToken();
-    return base + "?mode=" + encodeURIComponent(mode || "detail") + "&token=" + encodeURIComponent(tok);
+    return base + "?mode=" + encodeURIComponent(mode || "detail");
   }
 
   function getToken() {
@@ -68,7 +67,7 @@
     var statsDetailBtn = document.getElementById("stats-detail-btn");
     var statsSimpleBtn = document.getElementById("stats-simple-btn");
     var statsRefreshBtn = document.getElementById("stats-refresh-btn");
-    var statsExtLink = document.getElementById("stats-ext-link");
+    var statsStatus = document.getElementById("stats-status");
     var statsMode = "detail";
 
     var modStatus = document.getElementById("mod-status");
@@ -96,13 +95,32 @@
 
     function loadStats(mode) {
       statsMode = mode || statsMode;
-      var url = statsUrl(statsMode);
-      if (statsFrame) statsFrame.src = url;
-      if (statsExtLink) statsExtLink.href = url;
       if (statsDetailBtn && statsSimpleBtn) {
         statsDetailBtn.className = "ritual-btn ritual-btn--sm" + (statsMode === "detail" ? "" : " ritual-btn--ghost");
         statsSimpleBtn.className = "ritual-btn ritual-btn--sm" + (statsMode === "simple" ? "" : " ritual-btn--ghost");
       }
+      setStatus(statsStatus, "正在安全加载统计面板…", "is-gold");
+      fetch(statsEndpoint(statsMode), {
+        method: "GET",
+        headers: { "Authorization": "Bearer " + getToken() },
+        cache: "no-store"
+      })
+        .then(function (res) {
+          if (res.status === 401 || res.status === 403) throw { code: "UNAUTHORIZED" };
+          if (!res.ok) throw { code: "HTTP_" + res.status };
+          return res.text();
+        })
+        .then(function (html) {
+          if (statsFrame) statsFrame.srcdoc = html;
+          setStatus(statsStatus, "", "");
+        })
+        .catch(function (err) {
+          if (err && err.code === "UNAUTHORIZED") {
+            setStatus(statsStatus, "统计口令校验失败，请重新登录。", "is-error");
+          } else {
+            setStatus(statsStatus, "加载统计页面失败，请稍后重试。", "is-error");
+          }
+        });
     }
 
     function enterWorkspace() {
@@ -115,7 +133,7 @@
 
     function leaveWorkspace() {
       setToken("");
-      if (statsFrame) statsFrame.src = "about:blank";
+      if (statsFrame) statsFrame.srcdoc = "";
       workspace.hidden = true;
       loginPanel.hidden = false;
     }

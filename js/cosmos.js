@@ -1,4 +1,4 @@
-/* sumiger.me — subtle afternoon sunlit dust motes drifting across the Dreamcore corridor. */
+/* sumiger.me — Y2K Frutiger Aero ambient floating iridescent soap bubbles & 4-point chrome sparkles. */
 (function () {
   "use strict";
   if (typeof window === "undefined" || !document.body) {
@@ -23,7 +23,8 @@
     var w = 0;
     var h = 0;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var motes = [];
+    var bubbles = [];
+    var stars = [];
 
     function resize() {
       w = window.innerWidth;
@@ -34,37 +35,93 @@
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var count = Math.min(Math.max(Math.floor((w * h) / 36000), 14), 32);
-      motes = [];
-      for (var i = 0; i < count; i++) {
-        motes.push({
+      var bCount = Math.min(Math.max(Math.floor((w * h) / 72000), 8), 18);
+      bubbles = [];
+      for (var i = 0; i < bCount; i++) {
+        bubbles.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: 1.1 + Math.random() * 2.0,
-          vy: -0.05 - Math.random() * 0.1,
-          vx: (Math.random() - 0.5) * 0.08,
+          r: 6 + Math.random() * 16,
+          vy: -0.14 - Math.random() * 0.22,
+          vx: (Math.random() - 0.5) * 0.14,
           phase: Math.random() * Math.PI * 2,
-          a: 0.22 + Math.random() * 0.34
+          hue: 185 + Math.random() * 145,
+          a: 0.22 + Math.random() * 0.24
         });
       }
+
+      var sCount = Math.min(Math.max(Math.floor((w * h) / 68000), 8), 18);
+      stars = [];
+      for (var j = 0; j < sCount; j++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 3.5 + Math.random() * 5.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.0016 + Math.random() * 0.0018,
+          a: 0.35 + Math.random() * 0.4
+        });
+      }
+    }
+
+    function drawStar(x, y, s, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.quadraticCurveTo(0, 0, s, 0);
+      ctx.quadraticCurveTo(0, 0, 0, s);
+      ctx.quadraticCurveTo(0, 0, -s, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -s);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(255, 255, 255, " + alpha.toFixed(3) + ")";
+      ctx.fill();
+      ctx.restore();
     }
 
     var raf = 0;
     function draw(t) {
       ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < motes.length; i++) {
-        var m = motes[i];
-        m.x += m.vx + Math.sin(t * 0.0007 + m.phase) * 0.06;
-        m.y += m.vy;
-        if (m.y < -6) m.y = h + 6;
-        if (m.x < -6) m.x = w + 6;
-        if (m.x > w + 6) m.x = -6;
-        var alpha = m.a * (0.55 + 0.45 * Math.sin(t * 0.0012 + m.phase));
+
+      for (var i = 0; i < bubbles.length; i++) {
+        var b = bubbles[i];
+        b.x += b.vx + Math.sin(t * 0.0008 + b.phase) * 0.18;
+        b.y += b.vy;
+        if (b.y < -b.r * 2) {
+          b.y = h + b.r * 2;
+          b.x = Math.random() * w;
+        }
+        if (b.x < -b.r * 2) b.x = w + b.r * 2;
+        if (b.x > w + b.r * 2) b.x = -b.r * 2;
+
+        // Translucent iridescent Y2K soap bubble
+        var grad = ctx.createRadialGradient(
+          b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.08,
+          b.x, b.y, b.r
+        );
+        grad.addColorStop(0, "rgba(255, 255, 255, " + (b.a * 1.35).toFixed(3) + ")");
+        grad.addColorStop(0.55, "hsla(" + b.hue.toFixed(0) + ", 90%, 82%, " + (b.a * 0.25).toFixed(3) + ")");
+        grad.addColorStop(0.88, "hsla(" + ((b.hue + 65) % 360).toFixed(0) + ", 95%, 78%, " + (b.a * 0.72).toFixed(3) + ")");
+        grad.addColorStop(1, "rgba(255, 255, 255, " + (b.a * 0.95).toFixed(3) + ")");
+
         ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255,253,242," + alpha.toFixed(3) + ")";
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Crisp specular highlight dot
+        ctx.beginPath();
+        ctx.arc(b.x - b.r * 0.34, b.y - b.r * 0.34, Math.max(1.2, b.r * 0.18), 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, " + Math.min(0.85, b.a * 2.1).toFixed(3) + ")";
         ctx.fill();
       }
+
+      for (var j = 0; j < stars.length; j++) {
+        var st = stars[j];
+        var pulse = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
+        drawStar(st.x, st.y, st.size * (0.75 + 0.35 * pulse), st.a * pulse);
+      }
+
       raf = window.requestAnimationFrame(draw);
     }
 

@@ -63,10 +63,10 @@
             <button type="button" class="ritual-btn ritual-btn--sm" id="stats-detail-btn">详细模式</button>
             <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="stats-simple-btn">简单模式</button>
             <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="stats-refresh-btn">刷新统计</button>
-            <a class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="stats-ext-link" href="#" target="_blank" rel="noopener noreferrer">新标签页打开 &nearr;</a>
           </div>
+          <p class="status-msg" id="stats-status" aria-live="polite"></p>
           <div class="stats-frame-wrap">
-            <iframe id="stats-frame" class="stats-frame" title="网站访问统计" referrerpolicy="no-referrer"></iframe>
+            <iframe id="stats-frame" class="stats-frame" title="网站访问统计" sandbox="" referrerpolicy="no-referrer"></iframe>
           </div>
         </section>
 
@@ -136,6 +136,7 @@
   </footer>
 
   <script src="/js/cosmos.js" defer></script>
+  <script src="/js/y2k-cat.js" defer></script>
   <script src="/js/config.js" defer></script>
   <script src="admin.js" defer></script>
 </body>
