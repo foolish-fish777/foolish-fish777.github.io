@@ -1,12 +1,25 @@
-/* sumiger.me — Private Admin Console (Forum Moderation + Personal Thoughts CMS) */
+/* sumiger.me — Unified 3-in-1 Admin Console
+ * 1. Visit Analytics (embeds existing func-sumiger-analytics /api/stats?token=...)
+ * 2. Forum Moderation (view real author emails + approve/reject/delete)
+ * 3. Personal Thoughts CMS (create/edit/delete protected essays)
+ */
 (function () {
   "use strict";
 
   var TOKEN_KEY = "sumiger-admin-token";
 
+  function cfg() {
+    return window.SUMIGER_CONFIG || {};
+  }
+
   function apiBase() {
-    var cfg = window.SUMIGER_CONFIG || {};
-    return (cfg.API_BASE || "").replace(/\/+$/, "");
+    return (cfg().API_BASE || "").replace(/\/+$/, "");
+  }
+
+  function statsUrl(mode) {
+    var base = (cfg().STATS_URL || "https://func-sumiger-analytics.azurewebsites.net/api/stats").replace(/\?.*$/, "");
+    var tok = getToken();
+    return base + "?mode=" + encodeURIComponent(mode || "detail") + "&token=" + encodeURIComponent(tok);
   }
 
   function getToken() {
@@ -47,8 +60,16 @@
     var logoutBtn = document.getElementById("admin-logout-btn");
 
     var tabBtns = document.querySelectorAll(".tab-btn");
+    var tabStats = document.getElementById("tab-stats");
     var tabForum = document.getElementById("tab-forum");
     var tabThoughts = document.getElementById("tab-thoughts");
+
+    var statsFrame = document.getElementById("stats-frame");
+    var statsDetailBtn = document.getElementById("stats-detail-btn");
+    var statsSimpleBtn = document.getElementById("stats-simple-btn");
+    var statsRefreshBtn = document.getElementById("stats-refresh-btn");
+    var statsExtLink = document.getElementById("stats-ext-link");
+    var statsMode = "detail";
 
     var modStatus = document.getElementById("mod-status");
     var modList = document.getElementById("mod-list");
@@ -73,15 +94,28 @@
       };
     }
 
+    function loadStats(mode) {
+      statsMode = mode || statsMode;
+      var url = statsUrl(statsMode);
+      if (statsFrame) statsFrame.src = url;
+      if (statsExtLink) statsExtLink.href = url;
+      if (statsDetailBtn && statsSimpleBtn) {
+        statsDetailBtn.className = "ritual-btn ritual-btn--sm" + (statsMode === "detail" ? "" : " ritual-btn--ghost");
+        statsSimpleBtn.className = "ritual-btn ritual-btn--sm" + (statsMode === "simple" ? "" : " ritual-btn--ghost");
+      }
+    }
+
     function enterWorkspace() {
       loginPanel.hidden = true;
       workspace.hidden = false;
+      loadStats("detail");
       loadAdminPosts();
       loadAdminThoughts();
     }
 
     function leaveWorkspace() {
       setToken("");
+      if (statsFrame) statsFrame.src = "about:blank";
       workspace.hidden = true;
       loginPanel.hidden = false;
     }
@@ -178,17 +212,21 @@
       setStatus(modStatus, "正在拉取评论队列…", "is-gold");
       fetch(apiBase() + "/forum/admin/posts", { headers: authHeaders() })
         .then(function (res) {
-          if (res.status === 401) { leaveWorkspace(); setStatus(loginStatus, "口令失效或不正确。", "is-error"); return null; }
+          if (res.status === 404) throw { code: "NOT_DEPLOYED" };
+          if (res.status === 401) throw { code: "UNAUTHORIZED" };
           return res.json();
         })
         .then(function (data) {
-          if (!data) return;
-          if (!data.ok) { setStatus(modStatus, data.error || "加载失败", "is-error"); return; }
+          if (!data || !data.ok) { setStatus(modStatus, (data && data.error) || "加载失败", "is-error"); return; }
           allPosts = data.posts || [];
           renderModerationList();
         })
-        .catch(function () {
-          setStatus(modStatus, "无法连接 Azure 后端。", "is-error");
+        .catch(function (err) {
+          if (err && err.code === "UNAUTHORIZED") {
+            setStatus(modStatus, "讨论区后端口令不匹配，请确认后端 ADMIN_TOKEN 与当前登录 Token 一致。", "is-error");
+          } else {
+            setStatus(modStatus, "讨论区后端尚未接通（网站访问统计 Tab 已可正常使用）。部署完讨论区后端并配置 js/config.js 后这里即可审核评论。", "is-gold");
+          }
         });
     }
 
@@ -221,7 +259,10 @@
 
     function loadAdminThoughts() {
       fetch(apiBase() + "/thoughts/admin/articles", { headers: authHeaders() })
-        .then(function (res) { return res.json(); })
+        .then(function (res) {
+          if (!res.ok) throw new Error("unavailable");
+          return res.json();
+        })
         .then(function (data) {
           thoughtsListEl.innerHTML = "";
           if (!data || !data.ok || !Array.isArray(data.articles)) return;
@@ -278,46 +319,57 @@
             thoughtsListEl.appendChild(card);
           });
         })
-        .catch(function () {});
+        .catch(function () {
+          thoughtsListEl.innerHTML = "";
+          var p = document.createElement("p");
+          p.className = "status-msg";
+          p.textContent = "后端尚未接通，部署完成后这里会列出已保存的文章。";
+          thoughtsListEl.appendChild(p);
+        });
     }
 
     loginForm.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var tok = (tokenInput.value || "").trim();
       if (!tok) return;
-      setStatus(loginStatus, "正在验证管理员口令…", "is-gold");
+      setStatus(loginStatus, "正在验证口令…", "is-gold");
+
+      // Validate against forum/admin if live; if forum backend isn't deployed yet (404/CORS),
+      // still enter the unified console so the embedded /api/stats tab works immediately.
       fetch(apiBase() + "/forum/admin/posts", {
         headers: { Authorization: "Bearer " + tok }
       })
         .then(function (res) {
-          if (res.status === 404) throw { code: "NOT_DEPLOYED" };
           if (res.status === 401) throw { code: "BAD_TOKEN" };
-          return res.json();
-        })
-        .then(function (data) {
-          if (data && data.ok) {
-            setToken(tok);
-            tokenInput.value = "";
-            setStatus(loginStatus, "", "");
-            enterWorkspace();
-          } else {
-            setStatus(loginStatus, "口令验证失败。", "is-error");
-          }
+          return true;
         })
         .catch(function (err) {
-          if (err && err.code === "BAD_TOKEN") setStatus(loginStatus, "管理员口令错误。", "is-error");
-          else if (err && err.code === "NOT_DEPLOYED") setStatus(loginStatus, "Azure 后端接口尚未部署。", "is-error");
-          else setStatus(loginStatus, "无法连接后端，请确认 Azure Functions 已部署。", "is-error");
+          if (err && err.code === "BAD_TOKEN") throw err;
+          return true; // Forum backend not yet deployed; allow entry for /api/stats
+        })
+        .then(function () {
+          setToken(tok);
+          tokenInput.value = "";
+          setStatus(loginStatus, "", "");
+          enterWorkspace();
+        })
+        .catch(function () {
+          setStatus(loginStatus, "口令错误。", "is-error");
         });
     });
 
     logoutBtn.addEventListener("click", leaveWorkspace);
+
+    if (statsDetailBtn) statsDetailBtn.addEventListener("click", function () { loadStats("detail"); });
+    if (statsSimpleBtn) statsSimpleBtn.addEventListener("click", function () { loadStats("simple"); });
+    if (statsRefreshBtn) statsRefreshBtn.addEventListener("click", function () { loadStats(statsMode); });
 
     tabBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         tabBtns.forEach(function (b) { b.classList.remove("is-active"); });
         btn.classList.add("is-active");
         var tab = btn.getAttribute("data-tab");
+        tabStats.hidden = tab !== "stats";
         tabForum.hidden = tab !== "forum";
         tabThoughts.hidden = tab !== "thoughts";
       });
@@ -355,7 +407,7 @@
             setStatus(artStatus, (data && data.error) || "保存失败。", "is-error");
           }
         })
-        .catch(function () { setStatus(artStatus, "网络错误，保存失败。", "is-error"); });
+        .catch(function () { setStatus(artStatus, "后端尚未接通，保存失败。", "is-error"); });
     });
 
     resetBtn.addEventListener("click", function () {

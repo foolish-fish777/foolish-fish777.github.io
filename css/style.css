@@ -640,6 +640,89 @@ section {
   color: var(--accent-deep);
 }
 
+/* ---- Subtle Private Entry Strip (Personal Thoughts) ---- */
+
+.quiet-entry {
+  margin-top: 1.35rem;
+  padding: 0.9rem 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.25rem;
+  background: rgba(246, 250, 248, 0.56);
+  border: 1px dashed rgba(34, 58, 52, 0.22);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.quiet-entry:hover {
+  background: rgba(248, 251, 249, 0.78);
+  border-color: rgba(34, 58, 52, 0.34);
+}
+
+.quiet-entry-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+}
+
+.quiet-entry-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.quiet-entry-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+
+.quiet-entry-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.78rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.quiet-entry-link:hover,
+.quiet-entry-link:focus-visible {
+  color: var(--ink-strong);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--line-strong);
+}
+
+/* ---- Admin Stats Iframe ---- */
+
+.stats-frame-wrap {
+  margin-top: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.stats-frame {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  min-height: 480px;
+  border: 0;
+  background: #fff;
+}
+
 /* ---- Subpage Components ---- */
 
 .toc {

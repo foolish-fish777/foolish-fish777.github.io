@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
-  <title>后台管理 — Sumiger</title>
+  <title>统一后台管理 — Sumiger</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -14,8 +14,8 @@
     <div class="wrap bar">
       <a class="brand" href="../">Sumiger</a>
       <nav class="site-nav" aria-label="站点">
-        <a href="../thoughts/verify/">个人看法</a>
         <a href="../forum/">讨论区</a>
+        <a href="../privacy/">隐私政策</a>
         <a href="./" aria-current="page">后台管理</a>
       </nav>
     </div>
@@ -24,20 +24,20 @@
   <main id="main" tabindex="-1">
     <div class="wrap dream-stage">
       <header class="home-hero" style="margin-bottom: 1.35rem;">
-        <h1 class="home-hero-title">后台管理</h1>
-        <p class="home-hero-sub">审核讨论区留言（可查看发帖人真实邮箱），并管理「作者的个人看法」文章。</p>
+        <h1 class="home-hero-title">统一后台管理</h1>
+        <p class="home-hero-sub">整合网站访问统计、讨论区评论审核（含真实邮箱）与「作者的个人看法」文章管理。</p>
       </header>
 
       <section class="monolith" id="admin-login-panel">
         <div class="monolith-head">
-          <h2>管理员登录</h2>
+          <h2>后台口令登录</h2>
           <span class="monolith-index" lang="en">admin</span>
         </div>
         <form id="admin-login-form">
           <div class="field-group">
-            <label class="field-label" for="admin-token-input">ADMIN_TOKEN</label>
+            <label class="field-label" for="admin-token-input">访问统计 / 管理员 Token</label>
             <div class="input-row">
-              <input id="admin-token-input" class="field-input" type="password" required placeholder="输入 Azure 环境变量中配置的 ADMIN_TOKEN">
+              <input id="admin-token-input" class="field-input" type="password" required placeholder="输入你的后台 Token">
               <button type="submit" class="ritual-btn" id="admin-login-btn">登录</button>
             </div>
           </div>
@@ -47,12 +47,31 @@
 
       <div id="admin-workspace" hidden>
         <div class="tab-bar">
-          <button type="button" class="tab-btn is-active" data-tab="forum">讨论区审核（含邮箱）</button>
+          <button type="button" class="tab-btn is-active" data-tab="stats">网站访问统计</button>
+          <button type="button" class="tab-btn" data-tab="forum">讨论区审核（含邮箱）</button>
           <button type="button" class="tab-btn" data-tab="thoughts">个人看法文章管理</button>
           <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="admin-logout-btn" style="margin-left: auto;">退出</button>
         </div>
 
-        <section class="monolith" id="tab-forum">
+        <!-- Tab 1: Existing Visit Analytics (/api/stats) -->
+        <section class="monolith" id="tab-stats">
+          <div class="monolith-head">
+            <h2>网站访问统计</h2>
+            <span class="monolith-index" lang="en">analytics</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="ritual-btn ritual-btn--sm" id="stats-detail-btn">详细模式</button>
+            <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="stats-simple-btn">简单模式</button>
+            <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="stats-refresh-btn">刷新统计</button>
+            <a class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="stats-ext-link" href="#" target="_blank" rel="noopener noreferrer">新标签页打开 &nearr;</a>
+          </div>
+          <div class="stats-frame-wrap">
+            <iframe id="stats-frame" class="stats-frame" title="网站访问统计" referrerpolicy="no-referrer"></iframe>
+          </div>
+        </section>
+
+        <!-- Tab 2: Forum Moderation -->
+        <section class="monolith" id="tab-forum" hidden>
           <div class="monolith-head">
             <h2>评论审核队列</h2>
             <span class="monolith-index">邮箱仅此页可见</span>
@@ -68,12 +87,13 @@
           <div id="mod-list"></div>
         </section>
 
+        <!-- Tab 3: Personal Thoughts CMS -->
         <section class="monolith" id="tab-thoughts" hidden>
           <div class="monolith-head">
             <h2>撰写 / 编辑个人看法</h2>
             <span class="monolith-index">私有存储</span>
           </div>
-          <p class="monolith-desc">文章保存在 Azure 私有存储中，不会出现在公开 GitHub 仓库里。</p>
+          <p class="monolith-desc">文章保存在后端私有存储中，不会出现在公开 GitHub 仓库里。</p>
 
           <form id="thought-editor-form">
             <div class="field-group">
