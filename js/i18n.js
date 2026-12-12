@@ -3303,6 +3303,7 @@
   /* Chinese Dreamcore clean & minimal v2 overrides for all 8 languages */
   var V2 = {
     "zh-CN": {
+      "welcome_tagline": "欢迎回到千禧年",
       "welcome_title": "Sumiger",
       "welcome_enter": "进入",
       "common_navThoughts": "个人看法",
@@ -3341,6 +3342,7 @@
       "thoughts_logout": "退出验证"
     },
     "zh-TW": {
+      "welcome_tagline": "歡迎回到千禧年",
       "welcome_title": "Sumiger",
       "welcome_enter": "進入",
       "common_navThoughts": "個人看法",
@@ -3373,6 +3375,7 @@
       "thoughts_logout": "退出驗證"
     },
     "yue": {
+      "welcome_tagline": "歡迎返到千禧年",
       "welcome_title": "Sumiger",
       "welcome_enter": "進入",
       "common_navThoughts": "個人睇法",
@@ -3400,6 +3403,7 @@
       "thoughts_logout": "退出驗證"
     },
     "en": {
+      "welcome_tagline": "Welcome Back to the Year 2000",
       "welcome_title": "Sumiger",
       "welcome_enter": "Enter",
       "common_navThoughts": "Thoughts",
@@ -3437,6 +3441,7 @@
       "thoughts_logout": "Sign out"
     },
     "wuu": {
+      "welcome_tagline": "欢迎回到千禧年",
       "welcome_title": "Sumiger",
       "welcome_enter": "进入",
       "common_navThoughts": "个人看法",
@@ -3460,6 +3465,7 @@
       "thoughts_logout": "退出验证"
     },
     "tairu": {
+      "welcome_tagline": "欢迎回到千禧年",
       "welcome_title": "Sumiger",
       "welcome_enter": "进入",
       "common_navThoughts": "个人看法",
@@ -3483,6 +3489,7 @@
       "thoughts_logout": "退出验证"
     },
     "ja": {
+      "welcome_tagline": "2000年へおかえりなさい",
       "welcome_title": "Sumiger",
       "welcome_enter": "入る",
       "common_navThoughts": "個人の見解",
@@ -3512,6 +3519,7 @@
       "thoughts_logout": "ログアウト"
     },
     "ko": {
+      "welcome_tagline": "밀레니엄으로 돌아온 걸 환영합니다",
       "welcome_title": "Sumiger",
       "welcome_enter": "들어가기",
       "common_navThoughts": "개인적 견해",

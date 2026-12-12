@@ -1073,10 +1073,10 @@ section {
   font-size: 0.78rem;
 }
 
-/* ---- Splash Welcome Screen (Classic Windows Bliss + AI Surreal Kitten, Minimal Text) ---- */
+/* ---- Splash Welcome Screen (Y2K Absurd Kitten + Responsive 3-Device Art + Live CRT Snow) ---- */
 
 html.welcome-pending {
-  background: #4e91d6;
+  background: #0d1624;
 }
 
 html.welcome-pending body {
@@ -1096,14 +1096,8 @@ html.welcome-open {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: 2rem 1.25rem clamp(2rem, 6vh, 3.6rem);
-  background-color: #4a8fd4;
-  background-image:
-    linear-gradient(180deg, rgba(16, 40, 74, 0.06) 0%, rgba(16, 40, 74, 0) 58%, rgba(14, 34, 22, 0.42) 100%),
-    url("../images/welcome-cat-win.jpg");
-  background-repeat: no-repeat;
-  background-position: center 46%;
-  background-size: cover;
+  padding: 1.5rem 1rem clamp(1.5rem, 5vh, 3rem);
+  background: #0d1624;
   visibility: visible;
   opacity: 1;
   transition: opacity 0.35s ease;
@@ -1114,24 +1108,102 @@ html.welcome-open {
   pointer-events: none;
 }
 
+.welcome-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+.welcome-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  image-rendering: pixelated;
+}
+
+.welcome-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(12, 24, 48, 0.08) 0%, transparent 52%, rgba(8, 20, 14, 0.52) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 1px,
+      rgba(255, 255, 255, 0.03) 1px,
+      rgba(255, 255, 255, 0.03) 3px
+    );
+}
+
+.welcome-scanlines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18%;
+  top: -20%;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  animation: crtSweep 6.5s linear infinite;
+}
+
+@keyframes crtSweep {
+  0% { top: -22%; }
+  100% { top: 112%; }
+}
+
+.welcome-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.welcome-tagline {
+  margin: 0;
+  font-size: clamp(1.18rem, 1rem + 0.9vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #ffffff;
+  text-align: center;
+  text-shadow:
+    -2px 0 0 rgba(255, 64, 140, 0.72),
+    2px 0 0 rgba(0, 232, 255, 0.72),
+    0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
 .welcome-dock {
   display: flex;
   align-items: center;
   gap: 1.1rem;
-  padding: 0.65rem 0.85rem 0.65rem 1.25rem;
-  background: rgba(236, 242, 249, 0.86);
+  padding: 0.58rem 0.78rem 0.58rem 1.2rem;
+  background: rgba(236, 242, 249, 0.88);
   border: 2px solid #ffffff;
   border-right-color: #7c8ca0;
   border-bottom-color: #7c8ca0;
-  border-radius: 6px;
-  box-shadow: 0 12px 34px rgba(14, 32, 48, 0.32);
+  border-radius: 5px;
+  box-shadow: 0 12px 34px rgba(10, 24, 40, 0.42);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 .welcome-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #162436;
@@ -1142,8 +1214,8 @@ html.welcome-open {
   align-items: center;
   justify-content: center;
   min-width: 5.5rem;
-  min-height: 2.35rem;
-  padding: 0.42rem 1.25rem;
+  min-height: 2.3rem;
+  padding: 0.4rem 1.2rem;
   font: inherit;
   font-size: 0.94rem;
   font-weight: 600;
