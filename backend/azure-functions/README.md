@@ -6,7 +6,7 @@
    - 验证答案保存在 Azure 环境变量 `THOUGHTS_ANSWER` 中，**绝不写入公开 GitHub 仓库**。
    - 文章正文存放在 Azure Table Storage 的 `ThoughtsArticles` 表中，只有回答正确拿到签名令牌后才能拉取列表与子页正文。
 2. **「讨论区」邮箱验证码 + 前台匿名 / 后台见邮箱 + 审核后上线**
-   - 通过你的 `MAXschedule@outlook.com` 发送 6 位数字验证码（支持 Microsoft Graph OAuth2 和 SMTP 双模式）。
+   - 通过你的 `MAXscheduleMAX@gmail.com` 发送 6 位数字验证码（支持 Microsoft Graph OAuth2 和 SMTP 双模式）。
    - 验证通过后前台仅展示匿名代号（如 `匿影 · #419`），公开接口绝不返回邮箱。
    - 所有新评论默认进入 `pending` 审核队列；只有你在 `https://sumiger.me/admin/` 后台查看邮箱并点击 **通过上线** 后，才会出现在前台讨论区。
 
@@ -22,14 +22,14 @@
 | `TOKEN_SECRET` | 一串 32 位以上随机字符串，用于签发会话令牌 |
 | `THOUGHTS_ANSWER` | 「作者的个人看法」验证问题的正确答案（**仅填在 Azure 后台，绝不提交到 GitHub**） |
 | `MAIL_PROVIDER` | 填 `graph`（推荐，微软官方 Graph API OAuth2）或 `smtp` |
-| `MAIL_FROM` | `MAXschedule@outlook.com` |
+| `MAIL_FROM` | `MAXscheduleMAX@gmail.com` |
 
-### 发信配置二选一（使用 `MAXschedule@outlook.com`）
+### 发信配置二选一（使用 `MAXscheduleMAX@gmail.com`）
 
 #### 方案 A：Microsoft Graph API OAuth2（推荐，`MAIL_PROVIDER=graph`）
 微软个人 Outlook 账号已停用旧版基础密码 SMTP，推荐通过 Graph API 发信：
 1. 在 [Azure Portal → App registrations](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade) 注册一个应用（支持的账户类型选 **Personal Microsoft accounts only** 或 **Any org + personal**），添加重定向 URI `http://localhost`（平台选 Mobile and desktop / Public client），在 API permissions 添加 `Mail.Send` 与 `offline_access`。
-2. 用 `MAXschedule@outlook.com` 授权获取一次 `refresh_token`。
+2. 用 `MAXscheduleMAX@gmail.com` 授权获取一次 `refresh_token`。
 3. 将以下三个值填入 Azure Function 环境变量：
    - `OUTLOOK_CLIENT_ID`
    - `OUTLOOK_CLIENT_SECRET`（如为机密客户端）

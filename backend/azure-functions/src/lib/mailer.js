@@ -8,7 +8,7 @@ function buildOtpMail(toEmail, code) {
     `本次 6 位验证码为：${code}\n\n` +
     `验证码 10 分钟内有效。验证通过后，你在讨论区前台将以匿名身份展示。\n` +
     `如果这不是你的操作，请忽略此邮件。\n\n` +
-    `— Sumiger (MAXschedule@outlook.com)`;
+    `— Sumiger (MAXscheduleMAX@gmail.com)`;
 
   const html = `
     <div style="background:#dce6f3;color:#22253a;padding:32px 20px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;line-height:1.8;">
@@ -82,7 +82,7 @@ async function sendViaMicrosoftGraph(toEmail, code) {
 async function sendViaSmtp(toEmail, code) {
   const host = process.env.SMTP_HOST || "smtp-mail.outlook.com";
   const port = Number(process.env.SMTP_PORT || 587);
-  const user = process.env.SMTP_USER || process.env.MAIL_FROM || "MAXschedule@outlook.com";
+  const user = process.env.SMTP_USER || process.env.MAIL_FROM || "MAXscheduleMAX@gmail.com";
   const pass = process.env.SMTP_PASS || "";
   const from = process.env.MAIL_FROM || user;
   if (!pass) throw new Error("SMTP_PASS is not configured");

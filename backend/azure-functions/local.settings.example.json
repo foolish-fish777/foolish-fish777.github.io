@@ -7,13 +7,13 @@
     "TOKEN_SECRET": "REPLACE_WITH_LONG_RANDOM_SIGNING_SECRET",
     "THOUGHTS_ANSWER": "REPLACE_WITH_YOUR_VERIFICATION_ANSWER_IN_AZURE_PORTAL_ONLY",
     "MAIL_PROVIDER": "graph",
-    "MAIL_FROM": "MAXschedule@outlook.com",
+    "MAIL_FROM": "MAXscheduleMAX@gmail.com",
     "OUTLOOK_CLIENT_ID": "",
     "OUTLOOK_CLIENT_SECRET": "",
     "OUTLOOK_REFRESH_TOKEN": "",
     "SMTP_HOST": "smtp-mail.outlook.com",
     "SMTP_PORT": "587",
-    "SMTP_USER": "MAXschedule@outlook.com",
+    "SMTP_USER": "MAXscheduleMAX@gmail.com",
     "SMTP_PASS": ""
   }
 }

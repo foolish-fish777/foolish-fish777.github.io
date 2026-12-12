@@ -1,7 +1,7 @@
 /* sumiger.me — Forum Frontend v2 (Email OTP Registration + Anonymous Display + Moderation Queue)
  *
  * Rules:
- *   1. Visitor registers/verifies via 6-digit email verification code sent from MAXschedule@outlook.com.
+ *   1. Visitor registers/verifies via 6-digit email verification code sent from MAXscheduleMAX@gmail.com.
  *   2. Public frontend displays ONLY the anonymous handle (e.g. 匿影 · #419); emails are NEVER shown publicly.
  *   3. Submitted comments enter the moderation queue (status = "pending") and appear publicly only after approval.
  *   4. No region gate (open everywhere).
@@ -182,7 +182,7 @@
         return;
       }
       sendCodeBtn.disabled = true;
-      setStatus(authStatus, "正在通过 MAXschedule@outlook.com 发送验证码…", "is-gold");
+      setStatus(authStatus, "正在通过 MAXscheduleMAX@gmail.com 发送验证码…", "is-gold");
 
       fetch(apiBase() + "/forum/send-code", {
         method: "POST",
