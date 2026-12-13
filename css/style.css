@@ -1215,6 +1215,7 @@ html.welcome-pending .y2k-edge-cat {
 
 .y2k-edge-cat {
   --cat-top: 56vh;
+  --cat-tilt: 0deg;
   position: fixed;
   right: 0;
   top: var(--cat-top);
@@ -1226,8 +1227,9 @@ html.welcome-pending .y2k-edge-cat {
   transition:
     transform 0.48s cubic-bezier(0.22, 1.24, 0.36, 1),
     top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.32s ease;
-  will-change: transform, top;
+  will-change: transform, top, left;
 }
 
 .y2k-edge-cat.is-visible,
@@ -1240,6 +1242,20 @@ html.welcome-pending .y2k-edge-cat {
   transform: translate3d(3%, -50%, 0) rotate(-2.2deg);
 }
 
+/* Free-roaming mode after left-click drag */
+.y2k-edge-cat.is-free,
+.y2k-edge-cat.is-free:hover {
+  transform: translate3d(0, 0, 0) rotate(var(--cat-tilt, 0deg));
+  opacity: 1;
+}
+
+.y2k-edge-cat.is-dragging,
+.y2k-edge-cat.is-dragging:hover {
+  transition: none;
+  transform: translate3d(0, 0, 0) scale(1.06) rotate(var(--cat-tilt, 0deg));
+  z-index: 28;
+}
+
 .y2k-cat-btn {
   position: relative;
   display: block;
@@ -1248,11 +1264,32 @@ html.welcome-pending .y2k-edge-cat {
   margin: 0;
   border: 0;
   background: transparent;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
   pointer-events: auto;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   filter: drop-shadow(-4px 8px 14px rgba(12, 44, 102, 0.28));
+  transition: filter 0.18s ease;
+}
+
+.y2k-cat-btn:focus {
+  outline: none;
+}
+
+.y2k-cat-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.y2k-edge-cat.is-dragging .y2k-cat-btn {
+  cursor: grabbing;
+  filter: drop-shadow(-6px 16px 22px rgba(12, 44, 102, 0.38));
+}
+
+.y2k-edge-cat.is-dragging .y2k-cat-stage {
+  animation: none;
 }
 
 .y2k-cat-stage {
@@ -1310,6 +1347,11 @@ html.welcome-pending .y2k-edge-cat {
 .y2k-edge-cat.has-bubble .y2k-cat-bubble {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+
+.y2k-edge-cat.bubble-right .y2k-cat-bubble {
+  right: auto;
+  left: 0.65rem;
 }
 
 @keyframes y2kCatFloat {
@@ -1490,11 +1532,14 @@ html.welcome-open {
 @media (max-width: 62rem) {
   .y2k-edge-cat {
     width: 142px;
+  }
+
+  .y2k-edge-cat:not(.is-visible):not(.is-free) {
     transform: translate3d(106%, -50%, 0);
     opacity: 0;
   }
 
-  .y2k-edge-cat:not(.is-visible) .y2k-cat-btn {
+  .y2k-edge-cat:not(.is-visible):not(.is-free) .y2k-cat-btn {
     pointer-events: none;
   }
 }
@@ -1504,7 +1549,7 @@ html.welcome-open {
     width: 112px;
   }
 
-  .y2k-edge-cat.is-visible {
+  .y2k-edge-cat.is-visible:not(.is-free) {
     transform: translate3d(10%, -50%, 0);
   }
 }
