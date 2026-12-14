@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
   <title>流光浏览器（Luma）隐私政策 — Sumiger</title>
-  <meta name="description" content="流光浏览器 / Luma（me.sumiger.luma）的隐私政策。极简无广告聚合搜索浏览器，书签、历史、下载与密码默认仅保存在您的设备本地。">
+  <meta name="description" content="流光浏览器 / Luma（me.sumiger.luma，适用于 HarmonyOS NEXT、Android、Windows）隐私政策：无广告无追踪、密码系统级加密存储、下载真实落盘与无痕模式禁下载说明。">
   <link rel="canonical" href="https://sumiger.me/privacy/luma/">
   <link rel="stylesheet" href="../../css/style.css?v=y2k5">
   <script>
@@ -39,42 +39,86 @@
           <span>更新日期 <time datetime="2026-12-14">2026-12-14</time></span>
         </p>
         <dl class="identity">
-          <div><dt>应用名称</dt><dd>流光浏览器 / Luma</dd></div>
+          <div><dt>应用名称</dt><dd>流光浏览器 / Luma（v1.0.1）</dd></div>
           <div><dt>开发者</dt><dd>孙明威 / Sumiger</dd></div>
-          <div><dt>包名</dt><dd><code translate="no">me.sumiger.luma</code></dd></div>
+          <div><dt>应用包名</dt><dd><code translate="no">me.sumiger.luma</code></dd></div>
+          <div><dt>适用平台</dt><dd>HarmonyOS NEXT / Android / Windows</dd></div>
         </dl>
       </header>
 
-      <p>本政策说明「流光浏览器（Luma）」聚合搜索与轻量化浏览器如何处理信息。应用提供国内版/国际版多搜索引擎切换、多标签浏览、常用网址保存、HTML 书签导入、历史记录、下载记录、本地密码管理与无痕模式。应用不含第三方广告或商业追踪 SDK。</p>
-      <p>未满 14 周岁儿童的说明另有单独页面：<a href="children/">儿童个人信息保护说明</a>。</p>
+      <p>本隐私政策用直白的语言说明「流光浏览器（Luma）」如何处理您的数据。流光浏览器没有后端云同步服务器，不接入任何第三方广告 SDK 或商业统计 SDK。您的常用网址、浏览历史、下载记录、加密密码与偏好设置全部仅保存在您自己的设备上。</p>
+      <p>未满 14 周岁儿童的保护说明请见单独页面：<a href="children/">流光浏览器儿童个人信息保护说明</a>。</p>
 
-      <section id="info">
-        <h2>1. 我们处理的信息</h2>
-        <p>您在使用流光浏览器时产生的数据默认仅存储在您的设备本地（通过鸿蒙系统 Preferences 本地保存），不会上传至开发者自有服务器：</p>
+      <section id="local-data">
+        <h2>1. 我们如何在您的设备本地处理数据</h2>
         <ul class="blocks">
-          <li><strong>常用网址与书签</strong>：您手动添加或通过系统文件选择器从其他浏览器导入的网址名称与链接，仅保存在本机。</li>
-          <li><strong>浏览历史与下载记录</strong>：普通模式下仅在本机保存，便于回顾与清空；开启「无痕模式」后，浏览历史不会被记录。</li>
-          <li><strong>本地密码管理</strong>：您主动保存的站点账号与密码仅保存在设备本地，您可随时查看或删除。</li>
-          <li><strong>华为账号登录（可选）</strong>：若您主动选择使用华为账号登录，身份验证由华为官方 Account Kit 处理；不登录亦可完整使用全部浏览与搜索功能。</li>
+          <li><strong>常用网址与导入的书签</strong>：您手动添加的常用站点，或通过系统文件选择器导入的 HTML 书签文件（按 UTF-8 解析，单文件上限 512 KB），仅保存在本机应用数据目录中，不会上传。</li>
+          <li><strong>浏览历史</strong>：普通模式下仅存于本机，方便您回看或一键清空。开启「无痕模式」后，不会新增浏览历史。</li>
+          <li><strong>密码管理与加密存储</strong>：您主动保存的网站账号与密码<strong>不会以明文落盘</strong>：
+            <ul>
+              <li><em>HarmonyOS NEXT</em>：通过鸿蒙 HUKS（<code>@kit.UniversalKeystoreKit</code>）生成受系统保护的密钥（密钥不出 HUKS），采用 AES-256-GCM 加密，每条密码使用独立随机 IV，仅将密文与 IV 写入本地；升级自旧版明文数据时自动迁移并在写入成功后清除明文。每次查看或复制明文密码前，必须通过本机生物识别（指纹/人脸）或锁屏密码核验（<code>@kit.UserAuthenticationKit</code>）。</li>
+              <li><em>Android</em>：通过 <code>AndroidKeyStore</code> 生成系统级 AES-256-GCM 密钥，每条记录独立随机 IV，仅落盘密文与 IV；查看或复制明文密码前必须通过本机生物识别或锁屏凭据验证。</li>
+              <li><em>Windows</em>：通过 Windows DPAPI（<code>CurrentUser</code> 作用域）与当前系统账户绑定加密后落盘，仅保存密文。</li>
+              <li><em>剪贴板自动清理</em>：复制密码后，若应用进程仍保持运行，约 60 秒后会自动清空剪贴板；若此前应用被手动关闭或被系统回收，则以操作系统自身的剪贴板机制为准。</li>
+            </ul>
+          </li>
+          <li><strong>下载文件保存位置与删除</strong>：
+            <ul>
+              <li><em>HarmonyOS NEXT / Android</em>：真实下载的文件保存在应用私有下载目录（如鸿蒙 <code>files/downloads/</code>），您可在下载管理中直接调用系统打开或另存为到自选目录；删除记录时，会弹窗询问是否同时删除本地文件。</li>
+              <li><em>Windows</em>：默认保存在当前用户的 <code>Downloads\Luma\</code> 文件夹，可直接打开文件、打开所在目录或在删除记录时选择同步删文件。</li>
+            </ul>
+          </li>
+          <li><strong>无痕模式说明</strong>：无痕模式下不记录浏览历史，<strong>禁止发起文件下载并给出提示</strong>（避免下载记录与文件在本地留痕）；无痕状态仅在本次运行会话内有效，<strong>不会跨重启保留</strong>，重启应用后自动回到普通模式。</li>
+        </ul>
+      </section>
+
+      <section id="account">
+        <h2>2. 账号登录与华为账号数据处理</h2>
+        <p>您完全无需登录任何账号即可使用流光浏览器的全部浏览、搜索、书签、下载与密码功能。</p>
+        <ul>
+          <li><strong>华为账号（仅 HarmonyOS NEXT 可选）</strong>：仅当您主动点击“华为账号登录”时，应用才会调用华为官方 Account Kit 完成授权。若授权成功，本机仅保存界面展示所需的昵称与经 <strong>SHA-256 单向哈希</strong>处理后的账号标识，<strong>不会明文保存原始 <code>unionID</code></strong>，也不向开发者服务器上传任何账号信息。</li>
+          <li><strong>本地账号</strong>：未登录华为账号时（或在 Android / Windows 端），您可选择创建明确标注为「本地账号（非华为账号）」的个人标签，仅用于本机多身份展示区分，绝不联网。</li>
+        </ul>
+      </section>
+
+      <section id="web-security">
+        <h2>3. 第三方网站访问、安全拦截与设备权限</h2>
+        <p>当您通过流光浏览器访问外部网站或使用第三方搜索引擎（如 Bing、百度、搜狗、Google、Yandex、GitHub 等）时，您主动输入的查询词与网页请求会由设备直接发送给对应目标网站，相关网站的数据处理受其各自隐私政策约束，开发者不中转也不留存您的浏览内容。</p>
+        <ul>
+          <li><strong>SSL / HTTPS 证书错误</strong>：如访问站点存在证书过期、自签名或域名不匹配，应用会拦截并显示包含域名与错误类型的明确提示页，不会静默放行。</li>
+          <li><strong>外部应用跳转</strong>：点击电话、短信、邮件、地图链接（<code>tel:</code> / <code>sms:</code> / <code>mailto:</code> / <code>geo:</code>）会直接拉起系统对应工具；第三方应用协议（如微信、支付宝等）会先弹窗征得您明确同意后再跳转。</li>
+          <li><strong>网页权限请求</strong>：网页请求定位、相机、麦克风等设备权限时默认拒绝，仅在弹窗告知具体来源网站并经您同意后才允许，应用本身不擅自申请多余权限。</li>
+          <li><strong>文件上传与书签导入</strong>：均通过系统文件选择器仅读取您手动勾选的单个文件，绝不扫描您设备的其他目录或相册。</li>
         </ul>
       </section>
 
       <section id="permissions">
-        <h2>2. 权限说明</h2>
+        <h2>4. 各平台申请的系统权限</h2>
         <ul>
-          <li><code>ohos.permission.INTERNET</code>：仅用于加载您主动输入的网址与发起的搜索引擎查询。</li>
-          <li>从其他浏览器导入书签时仅调用系统免权限文件选择器（DocumentViewPicker），只读取您明确选中的单个 HTML 书签文件，不会扫描本地存储。</li>
+          <li><strong>HarmonyOS NEXT</strong>：
+            <ul>
+              <li><code>ohos.permission.INTERNET</code>：用于加载您访问的网页与发起搜索。</li>
+              <li><code>ohos.permission.ACCESS_BIOMETRIC</code>：仅用于在您查看或复制已加密密码时，调用系统指纹/人脸/锁屏密码身份核验。</li>
+            </ul>
+          </li>
+          <li><strong>Android</strong>：仅申请 <code>android.permission.INTERNET</code>，用于加载网页与发起搜索。</li>
+          <li><strong>Windows</strong>：以普通用户权限运行，不申请管理员权限，依赖系统自带的 Microsoft Edge WebView2 运行时渲染网页。</li>
         </ul>
       </section>
 
       <section id="not-covered">
-        <h2>3. 当前版本不涉及</h2>
-        <p>当前版本不涉及应用内广告、应用内付费、个性化资讯推送，也不收集通讯录、位置、相机、麦克风、相册或设备广告标识（OAID / IMEI）。</p>
+        <h2>5. 本应用明确不做的事</h2>
+        <p>流光浏览器当前版本不接入任何第三方广告 SDK、统计分析 SDK 或推送 SDK，没有应用内付费，不收集通讯录、通话记录、短信、剪贴板监听内容或设备广告标识（OAID / IMEI / Android ID）。</p>
+      </section>
+
+      <section id="rights">
+        <h2>6. 您的控制权与数据清除</h2>
+        <p>您可随时在应用内清空浏览历史、逐条删除下载记录及本地文件、删除已保存的加密密码、退出账号，或直接卸载应用（Windows 便携版删除软件数据目录即可）彻底清除全部本地数据。</p>
       </section>
 
       <section id="contact">
-        <h2>4. 联系我们</h2>
-        <p>如对本隐私政策有任何疑问，请联系开发者 孙明威 / Sumiger：<a href="mailto:MAXscheduleMAX@gmail.com">MAXscheduleMAX@gmail.com</a>。</p>
+        <h2>7. 联系开发者</h2>
+        <p>如果您对本隐私政策或数据安全有任何疑问、建议或合规反馈，请联系开发者 孙明威 / Sumiger：<a href="mailto:MAXscheduleMAX@gmail.com">MAXscheduleMAX@gmail.com</a>。</p>
       </section>
     </article>
   </main>
