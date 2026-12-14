@@ -74,7 +74,9 @@
     var modList = document.getElementById("mod-list");
     var refreshPostsBtn = document.getElementById("refresh-posts-btn");
     var filterBtns = document.querySelectorAll("[data-filter]");
+    var boardFilterBtns = document.querySelectorAll("[data-board-filter]");
     var currentFilter = "pending";
+    var currentBoardFilter = "all";
     var allPosts = [];
 
     var editorForm = document.getElementById("thought-editor-form");
@@ -141,7 +143,10 @@
     function renderModerationList() {
       modList.innerHTML = "";
       var filtered = allPosts.filter(function (p) {
-        return currentFilter === "all" || p.status === currentFilter;
+        var statusOk = currentFilter === "all" || p.status === currentFilter;
+        var postBoard = p.board || "forum";
+        var boardOk = currentBoardFilter === "all" || postBoard === currentBoardFilter;
+        return statusOk && boardOk;
       });
       if (filtered.length === 0) {
         setStatus(modStatus, "当前筛选条件下没有评论。", "is-gold");
@@ -162,6 +167,11 @@
         left.style.gap = "0.45rem";
         left.style.alignItems = "center";
 
+        var boardPill = document.createElement("span");
+        var isPet = (post.board || "forum") === "pet";
+        boardPill.className = "pill " + (isPet ? "pill--approved" : "pill--email");
+        boardPill.textContent = isPet ? "桌宠许愿" : "讨论区";
+
         var badge = document.createElement("span");
         badge.className = "pill pill--" + (post.status || "pending");
         badge.textContent = post.status === "approved" ? "已上线" : (post.status === "rejected" ? "已拒绝" : "待审核");
@@ -174,6 +184,7 @@
         emailPill.className = "pill pill--email";
         emailPill.textContent = "邮箱：" + (post.email || "(未知)");
 
+        left.appendChild(boardPill);
         left.appendChild(badge);
         left.appendChild(anon);
         left.appendChild(emailPill);
@@ -396,6 +407,17 @@
     filterBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         currentFilter = btn.getAttribute("data-filter") || "pending";
+        renderModerationList();
+      });
+    });
+
+    boardFilterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentBoardFilter = btn.getAttribute("data-board-filter") || "all";
+        boardFilterBtns.forEach(function (b) {
+          var active = b === btn;
+          b.className = "ritual-btn ritual-btn--sm" + (active ? "" : " ritual-btn--ghost");
+        });
         renderModerationList();
       });
     });

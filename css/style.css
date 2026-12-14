@@ -1479,52 +1479,177 @@ html.welcome-open {
     0 2px 14px rgba(0, 0, 0, 0.65);
 }
 
-.welcome-dock {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  padding: 0.58rem 0.78rem 0.58rem 1.2rem;
-  background: rgba(236, 242, 249, 0.88);
-  border: 2px solid #ffffff;
-  border-right-color: #7c8ca0;
-  border-bottom-color: #7c8ca0;
-  border-radius: 5px;
-  box-shadow: 0 12px 34px rgba(10, 24, 40, 0.42);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+.welcome-windows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  width: min(100vw - 2rem, 38rem);
 }
 
-.welcome-title {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #162436;
+.welcome-win {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(242, 248, 255, 0.92);
+  border: 2px solid #1d64d4;
+  border-radius: 8px 8px 6px 6px;
+  box-shadow:
+    0 12px 32px rgba(8, 24, 52, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.72) inset;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.welcome-win--pet {
+  border-color: #16866a;
+}
+
+.welcome-win-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 24px;
+  padding: 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(6, 28, 72, 0.55);
+  background: linear-gradient(180deg, #62b1ff 0%, #2472e6 50%, #1459cc 100%);
+  border-bottom: 1px solid rgba(10, 48, 124, 0.55);
+}
+
+.welcome-win-bar--pet {
+  background: linear-gradient(180deg, #4ad9a6 0%, #1ea27d 50%, #137e60 100%);
+  border-bottom-color: rgba(10, 82, 62, 0.55);
+}
+
+.welcome-win-dots {
+  opacity: 0.85;
+  letter-spacing: 0.14em;
+}
+
+.welcome-win-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 0.85rem;
+}
+
+.welcome-win-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.welcome-win-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f223d;
+  line-height: 1.3;
+}
+
+.welcome-win-sub {
+  font-size: 0.76rem;
+  color: #466287;
+  line-height: 1.35;
 }
 
 .welcome-enter {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 5.5rem;
-  min-height: 2.3rem;
-  padding: 0.4rem 1.2rem;
+  min-width: 4.9rem;
+  min-height: 2.2rem;
+  padding: 0.38rem 0.95rem;
   font: inherit;
-  font-size: 0.94rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(180deg, #3c8be0 0%, #2463b2 100%);
-  border: 1px solid #194b8c;
-  border-radius: 4px;
+  text-decoration: none;
+  border-bottom: 0;
+  background: linear-gradient(180deg, #56abff 0%, #246fd9 52%, #195bc0 100%);
+  border: 1px solid #124494;
+  border-radius: 5px;
   cursor: pointer;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.42) inset;
   transition: filter 0.16s ease, transform 0.16s ease;
+}
+
+.welcome-enter--pet {
+  background: linear-gradient(180deg, #47d4a0 0%, #1d9a76 52%, #137d5e 100%);
+  border-color: #0e634a;
 }
 
 .welcome-enter:hover,
 .welcome-enter:focus-visible {
+  color: #fff;
   filter: brightness(1.08);
   transform: translateY(-1px);
+}
+
+/* ---- Desktop Pet Showcase Page (/pet/) ---- */
+
+.pet-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.pet-hero-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pet-hero-preview img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  filter: drop-shadow(-4px 10px 16px rgba(14, 52, 118, 0.24));
+  animation: y2kCatFloat 3.6s ease-in-out infinite;
+}
+
+.pet-download-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.25rem;
+  padding: 1rem 1.15rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(230, 244, 255, 0.88) 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+}
+
+.pet-download-info {
+  flex: 1 1 16rem;
+}
+
+@media (max-width: 38rem) {
+  .welcome-windows {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .pet-hero-grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .pet-hero-preview {
+    order: -1;
+  }
+
+  .pet-hero-preview img {
+    max-width: 146px;
+  }
 }
 
 /* ---- Responsive ---- */

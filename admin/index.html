@@ -6,7 +6,7 @@
   <meta name="format-detection" content="telephone=no">
   <title>统一后台管理 — Sumiger</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="../css/style.css?v=y2k3">
+  <link rel="stylesheet" href="../css/style.css?v=y2k4">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
@@ -76,12 +76,17 @@
             <h2>评论审核队列</h2>
             <span class="monolith-index">邮箱仅此页可见</span>
           </div>
-          <div class="btn-row" style="margin-bottom: 1rem;">
+          <div class="btn-row" style="margin-bottom: 0.65rem;">
             <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" data-filter="pending">待审核</button>
             <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" data-filter="approved">已上线</button>
             <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" data-filter="rejected">已拒绝</button>
-            <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" data-filter="all">全部</button>
+            <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" data-filter="all">全部状态</button>
             <button type="button" class="ritual-btn ritual-btn--sm" id="refresh-posts-btn">刷新</button>
+          </div>
+          <div class="btn-row" style="margin-bottom: 1rem;">
+            <button type="button" class="ritual-btn ritual-btn--sm" data-board-filter="all">全部板块</button>
+            <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" data-board-filter="forum">讨论区</button>
+            <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" data-board-filter="pet">桌宠功能许愿</button>
           </div>
           <p class="status-msg" id="mod-status" aria-live="polite"></p>
           <div id="mod-list"></div>
@@ -135,9 +140,9 @@
     </div>
   </footer>
 
-  <script src="/js/cosmos.js?v=y2k3" defer></script>
-  <script src="/js/y2k-cat.js?v=y2k3" defer></script>
-  <script src="/js/config.js?v=y2k3" defer></script>
-  <script src="admin.js?v=y2k3" defer></script>
+  <script src="/js/cosmos.js?v=y2k4" defer></script>
+  <script src="/js/y2k-cat.js?v=y2k4" defer></script>
+  <script src="/js/config.js?v=y2k4" defer></script>
+  <script src="admin.js?v=y2k4" defer></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 /* Responsive Y2K Dreamcore splash screen — once per browser-tab session.
  * Automatically picks Desktop (16:9), Tablet (4:3), or Mobile (9:16) art
- * based on viewport dimensions & aspect ratio, layered with live CRT TV snow. */
+ * based on viewport dimensions & aspect ratio, layered with live CRT TV snow,
+ * offering two classic Y2K windows: Enter Website or Download Desktop Pet (/pet/). */
 (function () {
   var KEY = "sumiger-welcome";
 
@@ -61,7 +62,6 @@
       if (stopped) return;
       for (var i = 0; i < buf32.length; i++) {
         var v = (Math.random() * 255) | 0;
-        // High-contrast analog TV snow pixels with subtle alpha
         var a = v > 195 ? 115 : (v < 50 ? 70 : 28);
         buf32[i] = (a << 24) | (v << 16) | (v << 8) | v;
       }
@@ -104,11 +104,29 @@
       '<div class="welcome-scanlines" aria-hidden="true"></div>' +
       '<div class="welcome-bottom">' +
         '<p id="welcome-tagline" class="welcome-tagline" data-i18n="welcome_tagline">欢迎回到千禧年</p>' +
-        '<div class="welcome-dock">' +
-          '<span class="welcome-title" data-i18n="welcome_title">Sumiger</span>' +
-          '<button type="button" class="welcome-enter" data-i18n="welcome_enter">进入</button>' +
-        "</div>" +
-      "</div>";
+        '<div class="welcome-windows">' +
+          '<div class="welcome-win">' +
+            '<div class="welcome-win-bar"><span>✦ SUMIGER.ME</span><span class="welcome-win-dots" aria-hidden="true">_ □ ×</span></div>' +
+            '<div class="welcome-win-body">' +
+              '<div class="welcome-win-meta">' +
+                '<strong class="welcome-win-title" data-i18n="welcome_siteTitle">进入个人网站</strong>' +
+                '<span class="welcome-win-sub" data-i18n="welcome_siteSub">App · 讨论区 · 主页</span>' +
+              '</div>' +
+              '<button type="button" class="welcome-enter" data-i18n="welcome_enter">进入</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="welcome-win welcome-win--pet">' +
+            '<div class="welcome-win-bar welcome-win-bar--pet"><span>✦ Y2K_CAT.EXE</span><span class="welcome-win-dots" aria-hidden="true">_ □ ×</span></div>' +
+            '<div class="welcome-win-body">' +
+              '<div class="welcome-win-meta">' +
+                '<strong class="welcome-win-title" data-i18n="welcome_petTitle">下载千禧小猫桌宠</strong>' +
+                '<span class="welcome-win-sub" data-i18n="welcome_petSub">Windows 桌宠 · 介绍与下载</span>' +
+              '</div>' +
+              '<a class="welcome-enter welcome-enter--pet" href="/pet/" data-i18n="welcome_petBtn">去下载</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
 
     var bgImg = modal.querySelector(".welcome-bg-img");
     var currentKind = art.kind;
@@ -126,12 +144,16 @@
     window.addEventListener("resize", onResize);
     window.addEventListener("orientationchange", onResize);
 
-    function dismiss() {
+    function dismiss(redirectUrl) {
       if (modal.classList.contains("is-leaving")) return;
       markSeen();
       stopSnow();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("orientationchange", onResize);
+      if (redirectUrl) {
+        window.location.href = redirectUrl;
+        return;
+      }
       modal.classList.add("is-leaving");
       setTimeout(function () {
         var nodes = document.body.children;
@@ -155,18 +177,31 @@
       window.SumigerI18n.reapply();
     }
 
-    var btn = modal.querySelector(".welcome-enter");
-    btn.addEventListener("click", dismiss);
+    var btnSite = modal.querySelector("button.welcome-enter");
+    var btnPet = modal.querySelector("a.welcome-enter--pet");
+
+    btnSite.addEventListener("click", function () { dismiss(""); });
+    btnPet.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var onPetPage = window.location.pathname.indexOf("/pet") === 0;
+      dismiss(onPetPage ? "" : "/pet/");
+    });
+
+    var focusables = [btnSite, btnPet];
     modal.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") {
         ev.preventDefault();
-        dismiss();
+        dismiss("");
       } else if (ev.key === "Tab") {
         ev.preventDefault();
-        btn.focus();
+        var idx = focusables.indexOf(document.activeElement);
+        var nextIdx = ev.shiftKey
+          ? (idx <= 0 ? focusables.length - 1 : idx - 1)
+          : ((idx + 1) % focusables.length);
+        focusables[nextIdx].focus();
       }
     });
-    btn.focus({ preventScroll: true });
+    btnSite.focus({ preventScroll: true });
   }
 
   if (document.readyState === "loading") {

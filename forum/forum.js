@@ -12,6 +12,11 @@
 
   var SESSION_KEY = "sumiger-forum-session-v2";
 
+  function currentBoard() {
+    var b = (document.body && document.body.getAttribute("data-forum-board")) || "forum";
+    return b === "pet" ? "pet" : "forum";
+  }
+
   function apiBase() {
     var cfg = window.SUMIGER_CONFIG || {};
     return (cfg.API_BASE || "").replace(/\/+$/, "");
@@ -142,9 +147,10 @@
         setStatus(listStatus, "", "");
         return;
       }
+      var board = currentBoard();
       var ctrl = typeof AbortController === "function" ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : 0;
-      fetch(base + "/forum/posts", ctrl ? { signal: ctrl.signal } : undefined)
+      fetch(base + "/forum/posts?board=" + encodeURIComponent(board), ctrl ? { signal: ctrl.signal } : undefined)
         .then(function (res) {
           if (timer) clearTimeout(timer);
           if (res.status === 404) throw { code: "NOT_DEPLOYED" };
@@ -213,7 +219,7 @@
           sendCodeBtn.disabled = false;
           if (err && err.code === "NOT_DEPLOYED") {
             offlineNote.hidden = false;
-            setStatus(authStatus, "Azure 讨论区后端尚未部署，请先按 backend/azure-functions/README.md 部署。", "is-error");
+            setStatus(authStatus, "留言后端服务暂时不可用，请稍后再试。", "is-error");
           } else {
             setStatus(authStatus, "网络错误，暂时无法发送验证码。", "is-error");
           }
@@ -284,7 +290,7 @@
           "Content-Type": "application/json",
           "Authorization": "Bearer " + sess.token
         },
-        body: JSON.stringify({ content: content })
+        body: JSON.stringify({ content: content, board: currentBoard() })
       })
         .then(function (res) {
           if (res.status === 401) {
