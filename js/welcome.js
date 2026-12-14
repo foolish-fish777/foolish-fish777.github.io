@@ -120,7 +120,7 @@
             '<div class="welcome-win-body">' +
               '<div class="welcome-win-meta">' +
                 '<strong class="welcome-win-title" data-i18n="welcome_petTitle">下载千禧小猫桌宠</strong>' +
-                '<span class="welcome-win-sub" data-i18n="welcome_petSub">Windows 桌宠 · 介绍与下载</span>' +
+                '<span class="welcome-win-sub" data-i18n="welcome_petSub">经典/可爱/荒谬/恐怖 · 4版下载</span>' +
               '</div>' +
               '<a class="welcome-enter welcome-enter--pet" href="/pet/" data-i18n="welcome_petBtn">去下载</a>' +
             '</div>' +
