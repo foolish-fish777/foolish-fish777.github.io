@@ -25,7 +25,7 @@
     <div class="wrap dream-stage">
       <header class="home-hero" style="margin-bottom: 1.35rem;">
         <h1 class="home-hero-title">统一后台管理</h1>
-        <p class="home-hero-sub">整合网站访问统计、讨论区评论审核（含真实邮箱）与「作者的个人看法」文章管理。</p>
+        <p class="home-hero-sub">整合网站访问统计、讨论区评论审核（含真实邮箱）、流光浏览器云用户与「作者的个人看法」文章管理。</p>
       </header>
 
       <section class="monolith" id="admin-login-panel">
@@ -49,6 +49,7 @@
         <div class="tab-bar">
           <button type="button" class="tab-btn is-active" data-tab="stats">网站访问统计</button>
           <button type="button" class="tab-btn" data-tab="forum">讨论区审核（含邮箱）</button>
+          <button type="button" class="tab-btn" data-tab="luma">流光浏览器用户</button>
           <button type="button" class="tab-btn" data-tab="thoughts">个人看法文章管理</button>
           <button type="button" class="ritual-btn ritual-btn--ghost ritual-btn--sm" id="admin-logout-btn" style="margin-left: auto;">退出</button>
         </div>
@@ -92,7 +93,21 @@
           <div id="mod-list"></div>
         </section>
 
-        <!-- Tab 3: Personal Thoughts CMS -->
+        <!-- Tab 3: Luma Browser Cloud Users -->
+        <section class="monolith" id="tab-luma" hidden>
+          <div class="monolith-head">
+            <h2>流光浏览器云端用户</h2>
+            <span class="monolith-index" lang="en">luma cloud</span>
+          </div>
+          <p class="monolith-desc">展示通过邮箱验证码登录流光浏览器并同步书签/偏好的用户档案（密码库仅加密存于用户本机，后台不可见）。</p>
+          <div class="btn-row" style="margin-bottom: 0.9rem;">
+            <button type="button" class="ritual-btn ritual-btn--sm" id="refresh-luma-users-btn">刷新用户列表</button>
+          </div>
+          <p class="status-msg" id="luma-users-status" aria-live="polite"></p>
+          <div id="luma-users-list"></div>
+        </section>
+
+        <!-- Tab 4: Personal Thoughts CMS -->
         <section class="monolith" id="tab-thoughts" hidden>
           <div class="monolith-head">
             <h2>撰写 / 编辑个人看法</h2>

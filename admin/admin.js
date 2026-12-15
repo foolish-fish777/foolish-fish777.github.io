@@ -61,7 +61,11 @@
     var tabBtns = document.querySelectorAll(".tab-btn");
     var tabStats = document.getElementById("tab-stats");
     var tabForum = document.getElementById("tab-forum");
+    var tabLuma = document.getElementById("tab-luma");
     var tabThoughts = document.getElementById("tab-thoughts");
+    var lumaUsersStatus = document.getElementById("luma-users-status");
+    var lumaUsersList = document.getElementById("luma-users-list");
+    var refreshLumaUsersBtn = document.getElementById("refresh-luma-users-btn");
 
     var statsFrame = document.getElementById("stats-frame");
     var statsDetailBtn = document.getElementById("stats-detail-btn");
@@ -130,6 +134,7 @@
       workspace.hidden = false;
       loadStats("detail");
       loadAdminPosts();
+      loadLumaUsers();
       loadAdminThoughts();
     }
 
@@ -286,6 +291,101 @@
         .catch(function () { setStatus(modStatus, "删除失败", "is-error"); });
     }
 
+    function loadLumaUsers() {
+      if (!lumaUsersList) return;
+      setStatus(lumaUsersStatus, "正在拉取流光浏览器用户…", "is-gold");
+      fetch(apiBase() + "/luma/admin/users", { headers: authHeaders() })
+        .then(function (res) {
+          if (res.status === 401) throw { code: "UNAUTHORIZED" };
+          if (!res.ok) throw { code: "HTTP_" + res.status };
+          return res.json();
+        })
+        .then(function (data) {
+          lumaUsersList.innerHTML = "";
+          if (!data || !data.ok) {
+            setStatus(lumaUsersStatus, (data && data.error) || "加载失败", "is-error");
+            return;
+          }
+          var users = data.users || [];
+          if (users.length === 0) {
+            setStatus(lumaUsersStatus, "暂无流光浏览器注册用户。", "is-gold");
+            return;
+          }
+          setStatus(lumaUsersStatus, "共 " + users.length + " 位注册用户。", "");
+          users.forEach(function (u) {
+            var card = document.createElement("article");
+            card.className = "post-card";
+
+            var meta = document.createElement("div");
+            meta.className = "post-meta";
+            var left = document.createElement("div");
+            left.style.display = "flex";
+            left.style.flexWrap = "wrap";
+            left.style.gap = "0.45rem";
+            left.style.alignItems = "center";
+
+            var nick = document.createElement("strong");
+            nick.className = "post-author";
+            nick.textContent = u.nickname || "流光用户";
+
+            var emailPill = document.createElement("span");
+            emailPill.className = "pill pill--email";
+            emailPill.textContent = u.email || "";
+
+            var platPill = document.createElement("span");
+            platPill.className = "pill pill--approved";
+            platPill.textContent = (u.platform || "harmonyos") + (u.appVersion ? " v" + u.appVersion : "");
+
+            left.appendChild(nick);
+            left.appendChild(emailPill);
+            left.appendChild(platPill);
+
+            var time = document.createElement("time");
+            time.textContent = "最近活跃：" + fmtTime(u.lastActiveAt || u.createdAt);
+            meta.appendChild(left);
+            meta.appendChild(time);
+
+            var info = document.createElement("p");
+            info.className = "post-content";
+            info.style.margin = "0.6rem 0 0.85rem";
+            var p = u.prefs || {};
+            info.textContent =
+              "注册时间：" + fmtTime(u.createdAt) +
+              " · 云端书签：" + (u.bookmarksCount || 0) + " 条" +
+              " · 同步次数：" + (u.syncCount || 0) +
+              " · 偏好：" + (p.region || "domestic") + " / " + (p.engineId || "default") +
+              (p.darkMode ? " / 深色模式" : "");
+
+            var actions = document.createElement("div");
+            actions.className = "btn-row";
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "ritual-btn ritual-btn--danger ritual-btn--sm";
+            delBtn.textContent = "删除该用户数据";
+            delBtn.addEventListener("click", function () {
+              if (!window.confirm("确定彻底删除用户 " + (u.email || u.uid) + " 的云端数据吗？")) return;
+              fetch(apiBase() + "/luma/admin/users/" + encodeURIComponent(u.uid), {
+                method: "DELETE",
+                headers: authHeaders()
+              }).then(function () { loadLumaUsers(); });
+            });
+            actions.appendChild(delBtn);
+
+            card.appendChild(meta);
+            card.appendChild(info);
+            card.appendChild(actions);
+            lumaUsersList.appendChild(card);
+          });
+        })
+        .catch(function (err) {
+          if (err && err.code === "UNAUTHORIZED") {
+            setStatus(lumaUsersStatus, "后台 Token 校验失败。", "is-error");
+          } else {
+            setStatus(lumaUsersStatus, "流光云后台暂未连接，请稍后重试。", "is-gold");
+          }
+        });
+    }
+
     function loadAdminThoughts() {
       fetch(apiBase() + "/thoughts/admin/articles", { headers: authHeaders() })
         .then(function (res) {
@@ -400,6 +500,7 @@
         var tab = btn.getAttribute("data-tab");
         tabStats.hidden = tab !== "stats";
         tabForum.hidden = tab !== "forum";
+        if (tabLuma) tabLuma.hidden = tab !== "luma";
         tabThoughts.hidden = tab !== "thoughts";
       });
     });
@@ -423,6 +524,7 @@
     });
 
     refreshPostsBtn.addEventListener("click", loadAdminPosts);
+    if (refreshLumaUsersBtn) refreshLumaUsersBtn.addEventListener("click", loadLumaUsers);
 
     editorForm.addEventListener("submit", function (ev) {
       ev.preventDefault();

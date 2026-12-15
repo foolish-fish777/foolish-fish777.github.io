@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
   <title>流光浏览器 · Luma — Sumiger</title>
-  <meta name="description" content="流光浏览器（Luma）v1.0.1 — 面向 HarmonyOS NEXT、Android 与 Windows 的极简无广告聚合搜索轻浏览器，支持硬件/系统级加密密码库、真实本地下载管理、国内/国际双模式多引擎搜索与会话级无痕模式。">
+  <meta name="description" content="流光浏览器（Luma）v2.0.0 — 面向 HarmonyOS NEXT、Android 与 Windows 的极简无广告聚合搜索轻浏览器，支持标准 Chrome 内核 UA、电脑版网页切换、页内查找、深色模式、2 列标签页网格、书签分组导出、扫码/语音搜索与可选流光云同步。">
   <link rel="canonical" href="https://sumiger.me/apps/luma/">
   <link rel="stylesheet" href="../../css/style.css?v=y2k5">
   <script>
@@ -36,27 +36,32 @@
           <img src="../../images/luma-icon.png" alt="流光浏览器图标" width="72" height="72" style="border-radius:16px;box-shadow:0 6px 18px rgba(10,20,38,.28);flex-shrink:0;">
           <div>
             <h1 style="margin:0;">流光浏览器 · Luma</h1>
-            <p class="en" lang="en" style="margin:4px 0 0;">Minimalist Meta-Search Browser · HarmonyOS NEXT / Android / Windows</p>
+            <p class="en" lang="en" style="margin:4px 0 0;">Minimalist Meta-Search Browser · HarmonyOS NEXT v2.0.0 / Android / Windows</p>
           </div>
         </div>
         <p class="dates">
           <span data-i18n="app_devLine">开发者 孙明威 / Sumiger</span>
-          <span> · 当前版本 v1.0.1 · 包名 me.sumiger.luma</span>
+          <span> · 鸿蒙版 v2.0.0（2000000） · 包名 me.sumiger.luma</span>
         </p>
       </header>
 
-      <p>流光浏览器（Luma）是一款极简无广告的聚合搜索与轻浏览器，现已提供 <strong>HarmonyOS NEXT</strong>、<strong>Android</strong> 与 <strong>Windows</strong> 三个平台版本。没有信息流推送、没有开屏广告、不含任何商业追踪 SDK；您的常用网址、历史记录、下载记录与加密密码均只保存在设备本地。</p>
+      <p>流光浏览器（Luma）是一款极简无广告的多引擎浏览器，现已提供 <strong>HarmonyOS NEXT（v2.0.0）</strong>、<strong>Android</strong> 与 <strong>Windows</strong> 三个平台版本。没有信息流推送、没有开屏广告、不含任何商业追踪 SDK；密码库全程仅在本机硬件/系统级加密存储，绝不上传云端。</p>
 
-      <h2>主要功能（v1.0.1）</h2>
+      <h2>主要功能（v2.0.0）</h2>
       <ul>
-        <li><strong>国内版 / 国际版双模式聚合搜索：</strong>一键切换国内版（Bing 中国、百度、搜狗、微博、B站、小红书、拼多多、淘宝、京东）与国际版（Bing、Yandex、Google、Twitter/X、Facebook、Threads、GitHub、Wikipedia、Amazon、Fortress），浏览网页时也可在顶部栏一键切换引擎直达同关键词结果。</li>
-        <li><strong>系统级加密密码管理：</strong>密码绝不明文落盘——鸿蒙端使用 HUKS AES-256-GCM 加密，Android 端使用 AndroidKeyStore AES-256-GCM 加密，Windows 端使用系统 DPAPI 加密；移动端查看或复制明文密码前必须通过本机指纹/人脸/锁屏密码验证，复制后若应用仍在运行，约 60 秒后自动清空剪贴板。</li>
-        <li><strong>真实下载管理与安全防护：</strong>支持实时进度、文件打开、另存为导出、失败重试，删除记录时可选择是否同步删除本地文件；遇到 SSL 证书异常时显示明确错误拦截页，第三方应用协议跳转前二次确认，网页敏感权限默认拒绝并弹窗询问。</li>
-        <li><strong>多标签、默认浏览器与会话级无痕模式：</strong>支持多标签切换、<code>target=_blank</code> 新标签打开、UTF-8 HTML 书签导入与系统 <code>http/https</code> 链接拉起；无痕模式不留浏览历史、禁止发起下载，且重启应用后自动恢复普通模式。</li>
-        <li><strong>清晰账号区分与多语言：</strong>无需登录即可完整使用；鸿蒙端支持可选华为账号登录（本机仅保存 SHA-256 哈希后的账号标识），未登录时可创建明确标注的「本地账号（非华为账号）」。内置简中 / 繁中 / 日文 / 英文 / 韩文 / 法文界面切换。</li>
+        <li><strong>Chrome / Edge 级浏览体验与现代内核 UA：</strong>采用标准现代 Chrome 移动端 / 桌面端 UA（彻底解决海外站点的浏览器兼容性拦截），支持一键切换电脑版网页、页内关键词查找、深色模式（界面与网页同步护眼）、80%–150% 网页字号缩放、基础广告与恶意弹窗拦截。</li>
+        <li><strong>智能地址栏与按需设备能力：</strong>支持 HTTPS 安全状态指示、一键星标收藏当前页、地址栏扫一扫二维码直达网址、语音搜索输入，以及网页相机/麦克风/定位的按需动态授权（默认拒绝、用到才询问）。</li>
+        <li><strong>国内版 / 国际版双模式聚合搜索 &amp; 书签分组：</strong>一键切换国内版 9 大引擎与国际版 10 大引擎；首页书签支持文件夹分组筛选、UTF-8 HTML 书签导入与导出。</li>
+        <li><strong>可视化 2 列标签网格与会话级无痕模式：</strong>支持恢复刚关闭的标签页、一键全关、无痕模式不留历史且禁止下载（重启自动退出无痕）。</li>
+        <li><strong>可选「流光云账号」同步与一键注销：</strong>支持通过邮箱验证码登录流光云账号，跨设备同步常用网址、书签与浏览器偏好（密码仅存于本机 HUKS AES-256-GCM 加密库，不上传），并支持在应用内一键永久注销账号并清空云端数据。</li>
       </ul>
 
-      <h2>下载（v1.0.1）</h2>
+      <h2>下载</h2>
+
+      <h3>HarmonyOS NEXT 鸿蒙版（v2.0.0，API 12+ 手机 / 平板 / 2in1）</h3>
+      <p><a href="luma-browser-2.0.0.app" download>下载鸿蒙归档包（.app，v2.0.0 未签名，约 2.1 MB）</a></p>
+      <p><a href="luma-browser-2.0.0.hap" download>下载鸿蒙调试包（.hap，v2.0.0 未签名，约 2.2 MB）</a></p>
+      <p>正式签名版将在华为应用市场审核通过后上线。</p>
 
       <h3>Windows 桌面版（Windows 10 / 11 64 位）</h3>
       <p><a href="Luma-Browser-1.0.1-Windows.zip" download>下载 Windows 便携版（.zip，v1.0.1，约 422 KB）</a></p>
@@ -64,15 +69,10 @@
 
       <h3>Android 安卓版（Android 7.0+ / API 24+）</h3>
       <p><a href="luma-browser-1.0.1.apk" download>下载 Android 安装包（.apk，v1.0.1，约 2.3 MB）</a></p>
-      <p>支持直接安装至安卓手机与平板（仅申请 <code>INTERNET</code> 权限，采用测试签名分发，系统若提示“未知来源应用”确认信任即可安装）。</p>
-
-      <h3>HarmonyOS NEXT 鸿蒙版（API 12+ 手机 / 平板 / 2in1）</h3>
-      <p><a href="luma-browser-1.0.1.app" download>下载鸿蒙安装包（.app，v1.0.1 未签名归档，约 2.1 MB）</a></p>
-      <p><a href="luma-browser-1.0.1.hap" download>下载鸿蒙调试包（.hap，v1.0.1 未签名归档，约 2.2 MB）</a></p>
-      <p>供开发者签名安装或后续上架参考；华为应用市场审核通过后，亦可直接在华为应用市场下载正式签名版。</p>
+      <p>支持直接安装至安卓手机与平板（仅申请 <code>INTERNET</code> 权限）。</p>
 
       <h2>隐私与合规</h2>
-      <p>您的书签、历史、下载与加密密码均仅存于本机存储；联系作者：<a href="mailto:MAXscheduleMAX@gmail.com">MAXscheduleMAX@gmail.com</a>。</p>
+      <p>未登录云账号时所有数据仅存于本机；登录云账号仅同步书签与偏好且支持一键永久注销；联系作者：<a href="mailto:MAXscheduleMAX@gmail.com">MAXscheduleMAX@gmail.com</a>。</p>
       <ul class="index-list">
         <li>
           <a href="../../privacy/luma/">
