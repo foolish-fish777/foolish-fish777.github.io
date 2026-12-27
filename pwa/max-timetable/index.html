@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MAX课程表">
+  <meta name="theme-color" content="#f8f7f4">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <title>MAX课程表</title>
+  <style>
+    :root {
+      --bg: #f8f7f4; --surface: rgba(255,255,255,.88); --card: #ffffff;
+      --text: #1f2421; --sub: #6b7280; --accent: #2f5d50; --line: rgba(31,36,33,.09);
+      --bg-grad: linear-gradient(180deg,#f8f7f4 0%,#f1efe8 100%);
+      --slot-h: 56px;
+    }
+    body[data-theme="ink"] {
+      --bg: #eef3f0; --surface: rgba(244,249,246,.88); --card: #ffffff;
+      --text: #162a24; --sub: #546e65; --accent: #1d6f5f; --line: rgba(22,42,36,.1);
+      --bg-grad: linear-gradient(160deg,#e4f0ea 0%,#f4f8f5 55%,#dceae4 100%);
+    }
+    body[data-theme="starry"] {
+      --bg: #0f1b38; --surface: rgba(20,34,68,.84); --card: rgba(27,45,88,.9);
+      --text: #f3f6ff; --sub: #a9badb; --accent: #f4c542; --line: rgba(255,255,255,.12);
+      --bg-grad: radial-gradient(circle at 20% 15%,#2b4a8c 0%,#122042 48%,#0a1228 100%);
+    }
+    body[data-theme="monet"] {
+      --bg: #f4f7f0; --surface: rgba(255,255,255,.82); --card: rgba(255,255,255,.92);
+      --text: #2c3a32; --sub: #647a6e; --accent: #6c8ead; --line: rgba(44,58,50,.09);
+      --bg-grad: linear-gradient(145deg,#f8e8ee 0%,#eef5e6 50%,#ddebf5 100%);
+    }
+    body[data-theme="pixel"] {
+      --bg: #fff5e6; --surface: rgba(255,250,240,.9); --card: #ffffff;
+      --text: #332211; --sub: #846247; --accent: #f26419; --line: rgba(51,34,17,.12);
+      --bg-grad: linear-gradient(180deg,#ffe4c4 0%,#fff6e8 55%,#ffd8be 100%);
+    }
+    body[data-theme="aurora"] {
+      --bg: #070b14; --surface: rgba(16,22,36,.84); --card: rgba(22,30,48,.9);
+      --text: #edf4ff; --sub: #8fa3bf; --accent: #38e8b0; --line: rgba(255,255,255,.11);
+      --bg-grad: radial-gradient(circle at 80% 10%,rgba(56,232,176,.26),transparent 45%),radial-gradient(circle at 15% 25%,rgba(110,92,255,.28),transparent 50%),linear-gradient(180deg,#080d1a 0%,#0c1528 100%);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      color: var(--text); background: var(--bg); background-image: var(--bg-grad);
+      background-size: cover; background-position: center; background-attachment: fixed;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    #diyBg {
+      position: fixed; inset: 0; z-index: 0; background-size: cover; background-position: center;
+      opacity: .32; pointer-events: none; display: none;
+    }
+    .app { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; }
+    header {
+      padding: calc(env(safe-area-inset-top) + 10px) 14px 10px;
+      background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .h-left { display: flex; flex-direction: column; }
+    .h-title { font-size: 18px; font-weight: 800; letter-spacing: -.2px; }
+    .h-sub { font-size: 12px; color: var(--sub); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .week-nav { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      border: 1px solid var(--line); background: var(--card); color: var(--text);
+      border-radius: 10px; height: 34px; min-width: 34px; padding: 0 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    body[data-theme="starry"] .icon-btn.primary, body[data-theme="aurora"] .icon-btn.primary { color: #0a1228; }
+
+    main { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 8px 16px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Week grid */
+    .day-head {
+      display: grid; grid-template-columns: 40px repeat(7, 1fr); gap: 3px;
+      position: sticky; top: 0; z-index: 5; background: var(--surface);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      padding: 6px 0; border-radius: 10px; margin-bottom: 6px; border: 1px solid var(--line);
+    }
+    .day-cell { text-align: center; font-size: 11px; color: var(--sub); font-weight: 600; padding: 2px 0; border-radius: 8px; }
+    .day-cell.today { background: var(--accent); color: #fff; }
+    body[data-theme="starry"] .day-cell.today, body[data-theme="aurora"] .day-cell.today { color: #0a1228; }
+
+    .grid-wrap { position: relative; display: grid; grid-template-columns: 40px repeat(7, 1fr); gap: 3px; }
+    .time-col { display: flex; flex-direction: column; }
+    .time-slot {
+      height: var(--slot-h); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 10px; color: var(--sub); border-bottom: 1px dashed var(--line);
+    }
+    .time-slot b { font-size: 12px; color: var(--text); }
+    .day-col { position: relative; border-left: 1px solid var(--line); min-height: calc(var(--slot-h) * 12); }
+    .slot-bg { height: var(--slot-h); border-bottom: 1px dashed var(--line); }
+    .course-box {
+      position: absolute; left: 2px; right: 2px; border-radius: 9px; padding: 4px 4px;
+      color: #fff; font-size: 11px; line-height: 1.25; overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,.14); cursor: pointer; display: flex; flex-direction: column;
+    }
+    .course-box .c-name { font-weight: 700; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .course-box .c-loc { font-size: 10px; opacity: .9; margin-top: auto; word-break: break-all; }
+
+    /* Day view */
+    .day-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; }
+    .pill {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; flex-shrink: 0;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: transparent; }
+    body[data-theme="starry"] .pill.active, body[data-theme="aurora"] .pill.active { color: #0a1228; }
+    .day-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: center;
+    }
+    .dc-bar { width: 5px; align-self: stretch; border-radius: 99px; }
+    .dc-info { flex: 1; }
+    .dc-title { font-size: 16px; font-weight: 700; }
+    .dc-meta { font-size: 13px; color: var(--sub); margin-top: 4px; }
+    .empty { text-align: center; color: var(--sub); padding: 48px 16px; font-size: 14px; }
+
+    /* Settings & Themes */
+    .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .panel h3 { margin: 0 0 10px; font-size: 15px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .theme-chip {
+      padding: 12px 10px; border-radius: 12px; border: 2px solid var(--line);
+      background: var(--surface); color: var(--text); font-weight: 700; font-size: 13px;
+      text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    .theme-chip.active { border-color: var(--accent); }
+    .swatch { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,.15); }
+    .row-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    textarea, input, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--text); font-size: 14px; font-family: inherit;
+    }
+
+    /* Bottom nav */
+    nav.tabs {
+      padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
+      background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--sub); font-size: 12px; font-weight: 600;
+      padding: 6px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .tab-btn.active { color: var(--accent); background: rgba(128,128,128,.08); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; background: var(--card); border-radius: 22px 22px 0 0;
+      padding: 18px 16px calc(env(safe-area-inset-bottom) + 20px); max-height: 88vh; overflow-y: auto;
+    }
+    .modal h3 { margin: 0 0 12px; font-size: 17px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; font-weight: 600; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .color-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .c-dot { width: 28px; height: 28px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+    .c-dot.active { border-color: var(--text); transform: scale(1.1); }
+  </style>
+</head>
+<body data-theme="paper">
+<div id="diyBg"></div>
+<div class="app">
+  <header>
+    <div class="h-left">
+      <div class="h-title">MAX课程表</div>
+      <div class="h-sub"><span id="weekLabel">第 1 周</span> · <span id="todayStr"></span></div>
+    </div>
+    <div class="week-nav">
+      <button class="icon-btn" id="prevWeek">‹</button>
+      <button class="icon-btn" id="nextWeek">›</button>
+      <button class="icon-btn primary" id="btnAdd">+ 课程</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-week" class="view active">
+      <div class="day-head" id="dayHead"></div>
+      <div class="grid-wrap" id="weekGrid"></div>
+    </section>
+
+    <section id="view-day" class="view">
+      <div class="day-pills" id="dayPills"></div>
+      <div id="dayList"></div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="panel">
+        <h3>6 套免费精选主题</h3>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+
+      <div class="panel">
+        <h3>相册 DIY 背景</h3>
+        <div class="row-btns">
+          <label class="icon-btn primary" style="cursor:pointer;">选择相册图片<input id="bgFile" type="file" accept="image/*" hidden></label>
+          <button class="icon-btn" id="clearBg">清除背景</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>快捷导入 / 导出（含 iPhone 日历）</h3>
+        <p style="font-size:12px;color:var(--sub);margin:0 0 8px;">每行一门课，格式：<code>星期(1-7),开始节,结束节,课程名,教室,老师,起始周-结束周</code></p>
+        <textarea id="bulkText" rows="4" placeholder="1,1,2,数据结构与算法,A302,张教授,1-16&#10;3,3,4,线性代数,B201,李老师,1-16"></textarea>
+        <div class="row-btns" style="margin-top:8px;">
+          <button class="icon-btn primary" id="btnBulkImport">导入文本课表</button>
+          <button class="icon-btn" id="btnExportIcs">导出 .ics 到 iPhone 日历</button>
+          <button class="icon-btn" id="btnExportJson">备份 JSON</button>
+          <label class="icon-btn" style="cursor:pointer;">恢复 JSON<input id="importJson" type="file" accept=".json" hidden></label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>学期设置</h3>
+        <div class="two-col">
+          <div class="field"><label>开学周一日期（用于导出日历）</label><input id="termStart" type="date"></div>
+          <div class="field"><label>总周数</label><input id="totalWeeks" type="number" min="1" max="30" value="20"></div>
+        </div>
+        <button class="icon-btn primary" id="saveTerm" style="margin-top:4px;">保存学期设置</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="week"><span>📅</span><span>周课表</span></button>
+    <button class="tab-btn" data-tab="day"><span>📋</span><span>今日课程</span></button>
+    <button class="tab-btn" data-tab="settings"><span>🎨</span><span>主题与导入</span></button>
+  </nav>
+</div>
+
+<div class="modal-bg" id="courseModal">
+  <div class="modal">
+    <h3 id="modalTitle">添加课程</h3>
+    <input type="hidden" id="cId">
+    <div class="field"><label>课程名称</label><input id="cName" placeholder="例如：计算机网络"></div>
+    <div class="two-col">
+      <div class="field"><label>上课地点 / 教室</label><input id="cLoc" placeholder="例如：T1-302"></div>
+      <div class="field"><label>任课教师</label><input id="cTeacher" placeholder="选填"></div>
+    </div>
+    <div class="two-col">
+      <div class="field"><label>星期</label>
+        <select id="cDay">
+          <option value="1">周一</option><option value="2">周二</option><option value="3">周三</option>
+          <option value="4">周四</option><option value="5">周五</option><option value="6">周六</option><option value="7">周日</option>
+        </select>
+      </div>
+      <div class="field"><label>周次范围</label>
+        <div class="two-col"><input id="cWStart" type="number" min="1" max="30" value="1"><input id="cWEnd" type="number" min="1" max="30" value="16"></div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="field"><label>开始节次 (1-12)</label><input id="cSStart" type="number" min="1" max="12" value="1"></div>
+      <div class="field"><label>结束节次 (1-12)</label><input id="cSEnd" type="number" min="1" max="12" value="2"></div>
+    </div>
+    <div class="field"><label>卡片颜色</label><div class="color-row" id="colorRow"></div></div>
+    <div class="row-btns" style="margin-top:14px;">
+      <button class="icon-btn primary" id="btnSaveCourse" style="flex:1;">保存课程</button>
+      <button class="icon-btn" id="btnDelCourse" style="color:#e53935;display:none;">删除</button>
+      <button class="icon-btn" id="btnCloseModal">取消</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY = 'max_timetable_pwa_v1';
+const DAYS = ['周一','周二','周三','周四','周五','周六','周日'];
+const SLOTS = [
+  ['08:00','08:45'],['08:55','09:40'],['10:00','10:45'],['10:55','11:40'],
+  ['14:00','14:45'],['14:55','15:40'],['16:00','16:45'],['16:55','17:40'],
+  ['19:00','19:45'],['19:55','20:40'],['20:50','21:35'],['21:45','22:30']
+];
+const THEMES = [
+  { id:'paper', name:'宣纸素白', swatch:'#f4f1ea' },
+  { id:'ink', name:'青山墨韵', swatch:'#1d6f5f' },
+  { id:'starry', name:'梵高·星夜', swatch:'#1d366f' },
+  { id:'monet', name:'莫奈·春园', swatch:'#a8c6d8' },
+  { id:'pixel', name:'像素晨光', swatch:'#f26419' },
+  { id:'aurora', name:'深空极光', swatch:'#38e8b0' }
+];
+const COLORS = ['#2f5d50','#3b82f6','#8b5cf6','#ec4899','#f59e0b','#10b981','#ef4444','#06b6d4','#6366f1','#d97706'];
+
+let state = load();
+let activeDay = (new Date().getDay() || 7);
+let pickedColor = COLORS[0];
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  return {
+    theme: 'paper', diyBg: '', currentWeek: 1, totalWeeks: 20,
+    termStart: new Date().toISOString().slice(0,10),
+    courses: [
+      { id:'demo1', name:'数据结构与算法', loc:'A302', teacher:'王老师', day:1, start:1, end:2, wStart:1, wEnd:16, color:'#2f5d50' },
+      { id:'demo2', name:'线性代数', loc:'B201', teacher:'李老师', day:2, start:3, end:4, wStart:1, wEnd:16, color:'#3b82f6' },
+      { id:'demo3', name:'计算机网络', loc:'C105', teacher:'陈老师', day:4, start:5, end:6, wStart:1, wEnd:16, color:'#8b5cf6' }
+    ]
+  };
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+function applyTheme() {
+  document.body.dataset.theme = state.theme || 'paper';
+  const bg = document.getElementById('diyBg');
+  if (state.diyBg) { bg.style.backgroundImage = `url(${state.diyBg})`; bg.style.display = 'block'; }
+  else { bg.style.display = 'none'; }
+  renderThemes();
+}
+
+function renderThemes() {
+  const box = document.getElementById('themeGrid');
+  box.innerHTML = '';
+  THEMES.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'theme-chip' + (state.theme === t.id ? ' active' : '');
+    b.innerHTML = `<span class="swatch" style="background:${t.swatch}"></span><span>${t.name}</span>`;
+    b.onclick = () => { state.theme = t.id; save(); applyTheme(); };
+    box.appendChild(b);
+  });
+}
+
+function renderWeek() {
+  document.getElementById('weekLabel').textContent = `第 ${state.currentWeek} 周`;
+  const now = new Date();
+  const todayDow = now.getDay() || 7;
+  document.getElementById('todayStr').textContent = `${now.getMonth()+1}月${now.getDate()}日 ${DAYS[todayDow-1]}`;
+
+  const head = document.getElementById('dayHead');
+  head.innerHTML = `<div class="day-cell">节次</div>` + DAYS.map((d,i) =>
+    `<div class="day-cell ${i+1===todayDow?'today':''}">${d}</div>`).join('');
+
+  const grid = document.getElementById('weekGrid');
+  grid.innerHTML = '';
+  const timeCol = document.createElement('div');
+  timeCol.className = 'time-col';
+  SLOTS.forEach((s, idx) => {
+    const el = document.createElement('div');
+    el.className = 'time-slot';
+    el.innerHTML = `<b>${idx+1}</b><span>${s[0]}</span>`;
+    timeCol.appendChild(el);
+  });
+  grid.appendChild(timeCol);
+
+  const slotH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--slot-h')) || 56;
+  for (let d = 1; d <= 7; d++) {
+    const col = document.createElement('div');
+    col.className = 'day-col';
+    for (let s = 0; s < 12; s++) {
+      const bg = document.createElement('div');
+      bg.className = 'slot-bg';
+      bg.onclick = () => openModal({ day: d, start: s+1, end: Math.min(12, s+2) });
+      col.appendChild(bg);
+    }
+    state.courses.filter(c => c.day === d && state.currentWeek >= c.wStart && state.currentWeek <= c.wEnd).forEach(c => {
+      const box = document.createElement('div');
+      box.className = 'course-box';
+      box.style.top = ((c.start - 1) * slotH + 2) + 'px';
+      box.style.height = ((c.end - c.start + 1) * slotH - 4) + 'px';
+      box.style.background = c.color || COLORS[0];
+      box.innerHTML = `<div class="c-name">${esc(c.name)}</div><div class="c-loc">${esc(c.loc || '')}</div>`;
+      box.onclick = e => { e.stopPropagation(); openModal(c); };
+      col.appendChild(box);
+    });
+    grid.appendChild(col);
+  }
+}
+
+function renderDay() {
+  const pills = document.getElementById('dayPills');
+  pills.innerHTML = DAYS.map((d, i) =>
+    `<button class="pill ${i+1===activeDay?'active':''}" onclick="setDay(${i+1})">${d}</button>`).join('');
+  const list = state.courses
+    .filter(c => c.day === activeDay && state.currentWeek >= c.wStart && state.currentWeek <= c.wEnd)
+    .sort((a,b) => a.start - b.start);
+  const wrap = document.getElementById('dayList');
+  if (!list.length) {
+    wrap.innerHTML = `<div class="empty">${DAYS[activeDay-1]}暂无课程，好好休息一下～</div>`;
+    return;
+  }
+  wrap.innerHTML = list.map(c => {
+    const t1 = SLOTS[c.start-1]?.[0] || '';
+    const t2 = SLOTS[c.end-1]?.[1] || '';
+    return `<div class="day-card" onclick='openModalById("${c.id}")'>
+      <div class="dc-bar" style="background:${c.color}"></div>
+      <div class="dc-info">
+        <div class="dc-title">${esc(c.name)}</div>
+        <div class="dc-meta">第 ${c.start}-${c.end} 节（${t1} - ${t2}） · ${esc(c.loc||'未填教室')} ${c.teacher?'· '+esc(c.teacher):''}</div>
+        <div class="dc-meta">第 ${c.wStart}-${c.wEnd} 周</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.setDay = d => { activeDay = d; renderDay(); };
+window.openModalById = id => { const c = state.courses.find(x => x.id === id); if (c) openModal(c); };
+
+function openModal(c = {}) {
+  document.getElementById('modalTitle').textContent = c.id ? '编辑课程' : '添加课程';
+  document.getElementById('cId').value = c.id || '';
+  document.getElementById('cName').value = c.name || '';
+  document.getElementById('cLoc').value = c.loc || '';
+  document.getElementById('cTeacher').value = c.teacher || '';
+  document.getElementById('cDay').value = c.day || activeDay;
+  document.getElementById('cSStart').value = c.start || 1;
+  document.getElementById('cSEnd').value = c.end || 2;
+  document.getElementById('cWStart').value = c.wStart || 1;
+  document.getElementById('cWEnd').value = c.wEnd || 16;
+  pickedColor = c.color || COLORS[state.courses.length % COLORS.length];
+  renderColors();
+  document.getElementById('btnDelCourse').style.display = c.id ? 'inline-flex' : 'none';
+  document.getElementById('courseModal').classList.add('open');
+}
+
+function renderColors() {
+  const row = document.getElementById('colorRow');
+  row.innerHTML = COLORS.map(col =>
+    `<span class="c-dot ${col===pickedColor?'active':''}" style="background:${col}" onclick="pickColor('${col}')"></span>`
+  ).join('');
+}
+window.pickColor = col => { pickedColor = col; renderColors(); };
+
+function closeModal() { document.getElementById('courseModal').classList.remove('open'); }
+function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+document.getElementById('btnAdd').onclick = () => openModal();
+document.getElementById('btnCloseModal').onclick = closeModal;
+document.getElementById('prevWeek').onclick = () => { if (state.currentWeek > 1) { state.currentWeek--; save(); renderWeek(); renderDay(); } };
+document.getElementById('nextWeek').onclick = () => { if (state.currentWeek < state.totalWeeks) { state.currentWeek++; save(); renderWeek(); renderDay(); } };
+
+document.getElementById('btnSaveCourse').onclick = () => {
+  const name = document.getElementById('cName').value.trim();
+  if (!name) return alert('请填写课程名称');
+  const start = Math.max(1, Math.min(12, +document.getElementById('cSStart').value || 1));
+  const end = Math.max(start, Math.min(12, +document.getElementById('cSEnd').value || start));
+  const wStart = Math.max(1, +document.getElementById('cWStart').value || 1);
+  const wEnd = Math.max(wStart, +document.getElementById('cWEnd').value || wStart);
+  const item = {
+    id: document.getElementById('cId').value || ('c_' + Date.now()),
+    name, loc: document.getElementById('cLoc').value.trim(),
+    teacher: document.getElementById('cTeacher').value.trim(),
+    day: +document.getElementById('cDay').value, start, end, wStart, wEnd, color: pickedColor
+  };
+  const idx = state.courses.findIndex(x => x.id === item.id);
+  if (idx >= 0) state.courses[idx] = item; else state.courses.push(item);
+  save(); closeModal(); renderWeek(); renderDay();
+};
+
+document.getElementById('btnDelCourse').onclick = () => {
+  const id = document.getElementById('cId').value;
+  state.courses = state.courses.filter(x => x.id !== id);
+  save(); closeModal(); renderWeek(); renderDay();
+};
+
+document.getElementById('bgFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const cvs = document.createElement('canvas');
+      const max = 1080; const scale = Math.min(1, max / Math.max(img.width, img.height));
+      cvs.width = img.width * scale; cvs.height = img.height * scale;
+      cvs.getContext('2d').drawImage(img, 0, 0, cvs.width, cvs.height);
+      state.diyBg = cvs.toDataURL('image/jpeg', 0.72);
+      save(); applyTheme();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(f);
+};
+document.getElementById('clearBg').onclick = () => { state.diyBg = ''; save(); applyTheme(); };
+
+document.getElementById('btnBulkImport').onclick = () => {
+  const lines = document.getElementById('bulkText').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  let cnt = 0;
+  lines.forEach((line, i) => {
+    const parts = line.split(/[,，\t]/).map(s => s.trim());
+    if (parts.length < 4) return;
+    const [day, s1, s2, name, loc = '', teacher = '', wr = '1-16'] = parts;
+    const [w1, w2] = wr.split('-').map(n => +n || 1);
+    state.courses.push({
+      id: 'imp_' + Date.now() + '_' + i, name, loc, teacher,
+      day: Math.max(1, Math.min(7, +day || 1)),
+      start: Math.max(1, Math.min(12, +s1 || 1)),
+      end: Math.max(1, Math.min(12, +s2 || +s1 || 2)),
+      wStart: w1 || 1, wEnd: w2 || w1 || 16,
+      color: COLORS[(state.courses.length + i) % COLORS.length]
+    });
+    cnt++;
+  });
+  if (cnt) { save(); renderWeek(); renderDay(); alert(`成功导入 ${cnt} 门课程`); document.getElementById('bulkText').value = ''; }
+  else alert('未识别到有效行，请按提示格式输入');
+};
+
+document.getElementById('btnExportIcs').onclick = () => {
+  const base = new Date((state.termStart || new Date().toISOString().slice(0,10)) + 'T00:00:00');
+  const pad = n => String(n).padStart(2,'0');
+  const fmt = (d, hm) => {
+    const [h, m] = hm.split(':');
+    return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${h}${m}00`;
+  };
+  const out = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sumiger//MAX Timetable PWA//CN'];
+  state.courses.forEach(c => {
+    const startD = new Date(base);
+    startD.setDate(base.getDate() + (c.wStart - 1) * 7 + (c.day - 1));
+    const count = Math.max(1, c.wEnd - c.wStart + 1);
+    const t1 = SLOTS[c.start-1]?.[0] || '08:00';
+    const t2 = SLOTS[c.end-1]?.[1] || '09:40';
+    out.push('BEGIN:VEVENT', `UID:${c.id}@sumiger.me`, `SUMMARY:${c.name}`,
+      `LOCATION:${c.loc||''}`, `DESCRIPTION:${c.teacher?'教师：'+c.teacher:''}`,
+      `DTSTART:${fmt(startD, t1)}`, `DTEND:${fmt(startD, t2)}`,
+      `RRULE:FREQ=WEEKLY;COUNT=${count}`, 'END:VEVENT');
+  });
+  out.push('END:VCALENDAR');
+  downloadBlob(new Blob([out.join('\r\n')], {type:'text/calendar;charset=utf-8'}), 'MAX课程表.ics');
+};
+
+document.getElementById('btnExportJson').onclick = () => {
+  downloadBlob(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}), 'max-timetable-backup.json');
+};
+document.getElementById('importJson').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    const data = JSON.parse(t);
+    if (Array.isArray(data.courses)) { state = Object.assign(state, data); save(); applyTheme(); renderWeek(); renderDay(); alert('恢复成功'); }
+  }).catch(() => alert('JSON 格式无效'));
+};
+document.getElementById('saveTerm').onclick = () => {
+  state.termStart = document.getElementById('termStart').value || state.termStart;
+  state.totalWeeks = Math.max(1, +document.getElementById('totalWeeks').value || 20);
+  save(); alert('已保存');
+};
+
+function downloadBlob(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-' + btn.dataset.tab).classList.add('active');
+  };
+});
+
+document.getElementById('termStart').value = state.termStart;
+document.getElementById('totalWeeks').value = state.totalWeeks;
+applyTheme(); renderWeek(); renderDay();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="千禧小猫">
+  <meta name="theme-color" content="#008080">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <title>千禧小猫桌宠 · Y2K</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    body {
+      background: #008080;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0px, rgba(255,255,255,.04) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at 25% 20%, rgba(180,255,255,.16), transparent 45%);
+      font-family: "MS Sans Serif", "PingFang SC", -apple-system, sans-serif;
+      display: flex; flex-direction: column;
+    }
+    body.mode-horror {
+      background: #14090c;
+      background-image: repeating-linear-gradient(0deg, rgba(255,0,40,.06) 0px, rgba(255,0,40,.06) 1px, transparent 1px, transparent 3px);
+    }
+    body.mode-cute {
+      background: linear-gradient(160deg, #ffe3f0 0%, #dff4ff 55%, #fff5d6 100%);
+    }
+    body.mode-absurd {
+      background: repeating-conic-gradient(from 0deg, #1b4d89 0deg 15deg, #215ea8 15deg 30deg);
+    }
+    .win-bar {
+      margin: calc(env(safe-area-inset-top) + 8px) 10px 0;
+      background: #c0c0c0; border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff;
+      box-shadow: 2px 2px 0 rgba(0,0,0,.35);
+    }
+    .titlebar {
+      background: linear-gradient(90deg, #000080, #1084d0); color: #fff;
+      padding: 5px 8px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+    }
+    body.mode-horror .titlebar { background: linear-gradient(90deg, #520000, #a30016); }
+    .skins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; }
+    .w98-btn {
+      background: #c0c0c0; border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff;
+      padding: 6px 4px; font-size: 12px; font-weight: 700; color: #000; cursor: pointer;
+    }
+    .w98-btn.active { border-color: #404040 #ffffff #ffffff #404040; background: #dcdcdc; }
+    .stats {
+      display: flex; justify-content: space-around; padding: 4px 8px 6px; font-size: 11px; color: #111;
+      border-top: 1px solid #999;
+    }
+
+    #stage { flex: 1; position: relative; overflow: hidden; touch-action: none; }
+    #petWrap {
+      position: absolute; width: 170px; left: 50%; top: 48%; transform: translate(-50%, -50%);
+      display: flex; flex-direction: column; align-items: center; cursor: grab;
+    }
+    #bubble {
+      background: #ffffe1; color: #000; border: 2px solid #000; border-radius: 10px;
+      padding: 7px 11px; font-size: 13px; line-height: 1.4; max-width: 240px; text-align: center;
+      margin-bottom: 8px; box-shadow: 3px 3px 0 rgba(0,0,0,.28); min-height: 36px;
+    }
+    #catImg {
+      width: 156px; height: 156px; object-fit: contain; pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); transition: transform .15s ease;
+    }
+    #catImg.bounce { transform: scale(1.12) rotate(-4deg); }
+
+    .dock {
+      margin: 0 10px calc(env(safe-area-inset-bottom) + 10px);
+      background: #c0c0c0; border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff;
+      padding: 8px;
+    }
+    .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .search-row { display: flex; gap: 6px; }
+    .search-row select { width: 88px; background: #fff; border: 2px inset #808080; font-size: 12px; padding: 5px; }
+    .search-row input { flex: 1; background: #fff; border: 2px inset #808080; font-size: 13px; padding: 6px 8px; user-select: text; }
+  </style>
+</head>
+<body>
+  <div class="win-bar">
+    <div class="titlebar">
+      <span>🐱 Y2K_Cat_Pet.exe — 欢迎回到千禧年</span>
+      <span id="clock">2000:00</span>
+    </div>
+    <div class="skins" id="skinBar">
+      <button class="w98-btn active" data-skin="classic">经典千禧</button>
+      <button class="w98-btn" data-skin="cute">可爱版</button>
+      <button class="w98-btn" data-skin="absurd">荒谬版</button>
+      <button class="w98-btn" data-skin="horror">恐怖版</button>
+    </div>
+    <div class="stats">
+      <span>💖 心情：<b id="moodVal">88</b></span>
+      <span>🐟 饱食：<b id="feedVal">80</b></span>
+      <span>🐾 互动：<b id="tapVal">0</b></span>
+    </div>
+  </div>
+
+  <div id="stage">
+    <div id="petWrap">
+      <div id="bubble">欢迎回到千禧年，拖着我到处逛逛吧。</div>
+      <img id="catImg" src="./sprites/classic.png" alt="千禧小猫">
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="actions">
+      <button class="w98-btn" id="btnPet">✋ 摸摸头</button>
+      <button class="w98-btn" id="btnFeed">🐟 喂小鱼干</button>
+      <button class="w98-btn" id="btnTalk">💬 聊一句</button>
+      <button class="w98-btn" id="btnJump">✨ 随机乱跑</button>
+    </div>
+    <form class="search-row" id="searchForm">
+      <select id="engine">
+        <option value="https://www.google.com/search?q=">Google</option>
+        <option value="https://www.bing.com/search?q=">Bing</option>
+        <option value="https://m.baidu.com/s?word=">百度</option>
+        <option value="https://zh.wikipedia.org/w/index.php?search=">维基</option>
+      </select>
+      <input id="q" placeholder="让小猫替你打开浏览器搜索...">
+      <button class="w98-btn" type="submit" style="padding:0 12px;">搜</button>
+    </form>
+  </div>
+
+<script>
+const KEY = 'y2k_cat_pwa_v1';
+const LINES = {
+  classic: [
+    '欢迎回到千禧年，CRT 显示器正在发出轻微嗡鸣。',
+    '刚才系统提示 1999 年 12 月 31 日 23:59:59 已到达。',
+    '别管外面的世界了，先把小鱼干放进我的回收站。',
+    '我是一只住在蓝绿色桌面上的像素猫。'
+  ],
+  cute: [
+    '喵呜～今天的你也超级棒！(｡･ω･｡)',
+    '蹭蹭你的手指，再多摸两下嘛～',
+    '吃饱小鱼干就给你打 100 分好运 buff！',
+    '软绵绵的云朵和我都陪着你呀。'
+  ],
+  absurd: [
+    '紧急通知：重力刚刚被我临时注释掉了。',
+    '我怀疑你的手机其实是一块会发光的压缩饼干。',
+    '经本猫测算，今天适合倒着走三步然后宣布独立。',
+    '警告：检测到空气中存在过量合理性，已自动清除。'
+  ],
+  horror: [
+    '……你确定刚才眨眼的，只是屏幕上的像素吗？',
+    '不要一直盯着我看，CRT 的雪花屏后面有东西。',
+    '现在是凌晨，但我从 2000 年就一直醒着。',
+    '你把我拖到这里，是因为背后太安静了吗？'
+  ]
+};
+
+let st = Object.assign({ skin:'classic', mood:88, feed:80, taps:0 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+const petWrap = document.getElementById('petWrap');
+const catImg = document.getElementById('catImg');
+const bubble = document.getElementById('bubble');
+
+function say(text) {
+  bubble.textContent = text;
+  catImg.classList.remove('bounce');
+  void catImg.offsetWidth;
+  catImg.classList.add('bounce');
+  setTimeout(() => catImg.classList.remove('bounce'), 180);
+}
+function pickLine() {
+  const arr = LINES[st.skin] || LINES.classic;
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+function applySkin(s) {
+  st.skin = s; save();
+  document.body.className = 'mode-' + s;
+  catImg.src = `./sprites/${s}.png`;
+  document.querySelectorAll('#skinBar button').forEach(b => b.classList.toggle('active', b.dataset.skin === s));
+  say(pickLine());
+}
+function syncStats() {
+  document.getElementById('moodVal').textContent = st.mood;
+  document.getElementById('feedVal').textContent = st.feed;
+  document.getElementById('tapVal').textContent = st.taps;
+}
+
+document.querySelectorAll('#skinBar button').forEach(b => b.onclick = () => applySkin(b.dataset.skin));
+document.getElementById('btnPet').onclick = () => { st.mood = Math.min(100, st.mood + 5); st.taps++; save(); syncStats(); say(pickLine()); };
+document.getElementById('btnFeed').onclick = () => { st.feed = Math.min(100, st.feed + 10); st.mood = Math.min(100, st.mood + 3); st.taps++; save(); syncStats(); say('咔嚓咔嚓！小鱼干真香～'); };
+document.getElementById('btnTalk').onclick = () => { st.taps++; save(); syncStats(); say(pickLine()); };
+document.getElementById('btnJump').onclick = () => {
+  const stage = document.getElementById('stage').getBoundingClientRect();
+  const x = 90 + Math.random() * Math.max(20, stage.width - 180);
+  const y = 110 + Math.random() * Math.max(20, stage.height - 220);
+  petWrap.style.left = x + 'px'; petWrap.style.top = y + 'px';
+  say('瞬移成功！');
+};
+
+// Touch / Pointer drag
+let dragging = false, moved = false, ox = 0, oy = 0;
+petWrap.addEventListener('pointerdown', e => {
+  dragging = true; moved = false;
+  const r = petWrap.getBoundingClientRect();
+  const sr = document.getElementById('stage').getBoundingClientRect();
+  ox = e.clientX - (r.left - sr.left + r.width / 2);
+  oy = e.clientY - (r.top - sr.top + r.height / 2);
+  petWrap.setPointerCapture(e.pointerId);
+});
+petWrap.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  moved = true;
+  const sr = document.getElementById('stage').getBoundingClientRect();
+  const nx = Math.max(70, Math.min(sr.width - 70, e.clientX - sr.left - ox));
+  const ny = Math.max(90, Math.min(sr.height - 80, e.clientY - sr.top - oy));
+  petWrap.style.left = nx + 'px'; petWrap.style.top = ny + 'px';
+});
+petWrap.addEventListener('pointerup', () => {
+  if (dragging && !moved) { st.taps++; st.mood = Math.min(100, st.mood + 1); save(); syncStats(); say(pickLine()); }
+  dragging = false;
+});
+
+document.getElementById('searchForm').onsubmit = e => {
+  e.preventDefault();
+  const q = document.getElementById('q').value.trim(); if (!q) return;
+  window.open(document.getElementById('engine').value + encodeURIComponent(q), '_blank');
+};
+
+setInterval(() => {
+  const d = new Date();
+  document.getElementById('clock').textContent = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}, 1000);
+
+syncStats();
+applySkin(st.skin);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="解压宝">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <title>解压宝 · Unzip Bao</title>
+  <style>
+    :root {
+      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --sub: #64748b;
+      --accent: #2563eb; --line: rgba(15,23,42,.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120; --card: #151f32; --text: #f1f5f9; --sub: #94a3b8;
+        --accent: #3b82f6; --line: rgba(255,255,255,.09);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg); color: var(--text); display: flex; flex-direction: column; overflow: hidden;
+    }
+    header {
+      padding: calc(env(safe-area-inset-top) + 12px) 16px 12px;
+      background: var(--card); border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { margin: 0; font-size: 18px; font-weight: 800; }
+    .tag { font-size: 11px; color: var(--accent); background: rgba(37,99,235,.12); padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+
+    main { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 14px 20px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 8px; font-size: 15px; }
+    .sub { font-size: 12px; color: var(--sub); line-height: 1.5; margin: 0 0 10px; }
+
+    .drop {
+      border: 2px dashed rgba(37,99,235,.4); border-radius: 14px; padding: 22px 14px; text-align: center;
+      background: rgba(37,99,235,.04); cursor: pointer; display: block; font-weight: 700; color: var(--accent);
+    }
+    .btn {
+      border: 1px solid var(--line); background: var(--bg); color: var(--text);
+      border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    input, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--text); font-size: 14px; font-family: inherit; margin-bottom: 8px;
+    }
+    .file-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line);
+    }
+    .file-row:last-child { border-bottom: none; }
+    .f-meta { flex: 1; min-width: 0; }
+    .f-name { font-size: 13px; font-weight: 700; word-break: break-all; }
+    .f-size { font-size: 11px; color: var(--sub); margin-top: 2px; }
+    .preview-box {
+      margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
+      max-height: 280px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-all;
+    }
+    .preview-box img { max-width: 100%; border-radius: 8px; display: block; margin: 0 auto; }
+
+    nav.tabs {
+      padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
+      background: var(--card); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--sub); font-size: 12px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; cursor: pointer;
+    }
+    .tab-btn.active { color: var(--accent); }
+  </style>
+</head>
+<body>
+<header>
+  <h1>解压宝 · Unzip Bao</h1>
+  <span class="tag">100% 本地零上传</span>
+</header>
+
+<main>
+  <!-- 1. Unzip -->
+  <section id="view-unzip" class="view active">
+    <div class="card">
+      <h3>解压 ZIP 文件</h3>
+      <p class="sub">完全在 iPhone 本地解析 ZIP 目录（支持 Store / Deflate 与中文文件名），支持图片/文本直接预览与单文件保存。</p>
+      <label class="drop">📦 点此选择 .zip 压缩包<input id="zipInput" type="file" accept=".zip,application/zip" hidden></label>
+      <div id="zipInfo" style="margin-top:10px;font-size:12px;color:var(--sub);"></div>
+    </div>
+    <div class="card" id="zipListCard" style="display:none;">
+      <h3>压缩包内文件</h3>
+      <div id="zipList"></div>
+      <div id="previewArea"></div>
+    </div>
+  </section>
+
+  <!-- 2. Zip / Pack -->
+  <section id="view-zip" class="view">
+    <div class="card">
+      <h3>打包文件为 ZIP</h3>
+      <p class="sub">从 iPhone 照片库或「文件」中多选文件，在本地直接压缩生成标准 .zip 保存。</p>
+      <label class="drop">➕ 添加要打包的文件 / 照片<input id="packInput" type="file" multiple hidden></label>
+      <div id="packList" style="margin-top:10px;"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <input id="packName" value="归档压缩包.zip" style="margin:0;flex:1;">
+        <button class="btn primary" id="btnBuildZip">生成 ZIP</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>新建本地文本并导出</h3>
+      <input id="noteName" placeholder="文件名，例如：备忘.txt">
+      <textarea id="noteBody" rows="4" placeholder="输入文本内容..."></textarea>
+      <button class="btn primary" id="btnSaveNote">保存为文件</button>
+    </div>
+  </section>
+
+  <!-- 3. Vault -->
+  <section id="view-vault" class="view">
+    <div class="card" id="vaultLockCard">
+      <h3>本地加密密码本（AES-256-GCM）</h3>
+      <p class="sub">使用浏览器原生 Web Crypto（PBKDF2 + AES-256-GCM）加密后仅存于本机。忘记主密码无法找回。</p>
+      <input id="masterPwd" type="password" placeholder="输入主密码（首次使用即设为新主密码）">
+      <button class="btn primary" id="btnUnlockVault" style="width:100%;">解锁 / 创建密码本</button>
+    </div>
+
+    <div id="vaultUnlocked" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">添加条目</h3>
+          <button class="btn" id="btnLockVault">锁定</button>
+        </div>
+        <input id="vTitle" placeholder="站点 / 应用名称（如 GitHub）">
+        <input id="vUser" placeholder="账号 / 邮箱">
+        <input id="vPass" placeholder="密码">
+        <input id="vNote" placeholder="备注（选填）">
+        <button class="btn primary" id="btnAddVault" style="width:100%;">加密保存</button>
+      </div>
+      <div class="card">
+        <h3>已保存条目</h3>
+        <input id="vSearch" placeholder="搜索站点或账号...">
+        <div id="vaultList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="unzip"><span>📂</span><span>解压查看</span></button>
+  <button class="tab-btn" data-tab="zip"><span>🗜️</span><span>压缩打包</span></button>
+  <button class="tab-btn" data-tab="vault"><span>🔐</span><span>密码本</span></button>
+</nav>
+
+<script>
+const esc = s => String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmtSize = b => b < 1024 ? b + ' B' : b < 1048576 ? (b/1024).toFixed(1) + ' KB' : (b/1048576).toFixed(2) + ' MB';
+
+// CRC32 table for ZIP packing
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function decodeName(u8, utf8Flag) {
+  if (utf8Flag) return new TextDecoder('utf-8').decode(u8);
+  try {
+    const s = new TextDecoder('utf-8', { fatal: true }).decode(u8);
+    return s;
+  } catch {
+    try { return new TextDecoder('gbk').decode(u8); } catch { return new TextDecoder('utf-8').decode(u8); }
+  }
+}
+
+async function inflateRaw(u8) {
+  if (typeof DecompressionStream === 'undefined') throw new Error('当前浏览器版本不支持原生 deflate-raw 解压');
+  const ds = new DecompressionStream('deflate-raw');
+  const writer = ds.writable.getWriter();
+  writer.write(u8); writer.close();
+  return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+}
+
+async function deflateRaw(u8) {
+  if (typeof CompressionStream === 'undefined') return null;
+  const cs = new CompressionStream('deflate-raw');
+  const writer = cs.writable.getWriter();
+  writer.write(u8); writer.close();
+  return new Uint8Array(await new Response(cs.readable).arrayBuffer());
+}
+
+function parseZip(buf) {
+  const u8 = new Uint8Array(buf);
+  const dv = new DataView(buf);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('不是有效的 ZIP 文件');
+  const cdCount = dv.getUint16(eocd + 10, true);
+  let off = dv.getUint32(eocd + 16, true);
+  const entries = [];
+  for (let i = 0; i < cdCount; i++) {
+    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    const flags = dv.getUint16(off + 8, true);
+    const method = dv.getUint16(off + 10, true);
+    const compSize = dv.getUint32(off + 20, true);
+    const uncompSize = dv.getUint32(off + 24, true);
+    const nameLen = dv.getUint16(off + 28, true);
+    const extraLen = dv.getUint16(off + 30, true);
+    const commLen = dv.getUint16(off + 32, true);
+    const lfhOff = dv.getUint32(off + 42, true);
+    const nameBytes = u8.slice(off + 46, off + 46 + nameLen);
+    const name = decodeName(nameBytes, (flags & 0x800) !== 0);
+    const encrypted = (flags & 1) !== 0;
+    entries.push({ name, method, compSize, uncompSize, lfhOff, encrypted, isDir: name.endsWith('/') });
+    off += 46 + nameLen + extraLen + commLen;
+  }
+  return { u8, dv, entries };
+}
+
+async function extractEntry(zip, e) {
+  if (e.encrypted) throw new Error('该条目已加密，浏览器端标准解压暂不支持传统加密 ZIP');
+  const lfh = e.lfhOff;
+  const nLen = zip.dv.getUint16(lfh + 26, true);
+  const xLen = zip.dv.getUint16(lfh + 28, true);
+  const start = lfh + 30 + nLen + xLen;
+  const comp = zip.u8.slice(start, start + e.compSize);
+  if (e.method === 0) return comp;
+  if (e.method === 8) return await inflateRaw(comp);
+  throw new Error('不支持的压缩算法: ' + e.method);
+}
+
+let currentZip = null;
+document.getElementById('zipInput').onchange = async ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  document.getElementById('previewArea').innerHTML = '';
+  try {
+    currentZip = parseZip(await f.arrayBuffer());
+    document.getElementById('zipInfo').textContent = `${f.name} · 共 ${currentZip.entries.length} 项（${fmtSize(f.size)}）`;
+    document.getElementById('zipListCard').style.display = 'block';
+    document.getElementById('zipList').innerHTML = currentZip.entries.filter(x => !x.isDir).map((e, idx) => `
+      <div class="file-row">
+        <div class="f-meta">
+          <div class="f-name">${esc(e.name)}</div>
+          <div class="f-size">${fmtSize(e.uncompSize)}${e.encrypted ? ' · 🔒已加密' : ''}</div>
+        </div>
+        <button class="btn" onclick="previewEntry(${idx})">预览</button>
+        <button class="btn primary" onclick="saveEntry(${idx})">提取</button>
+      </div>
+    `).join('') || '<div class="sub">压缩包内没有文件</div>';
+  } catch (err) {
+    alert(err.message);
+  }
+};
+
+function getVisibleEntries() { return currentZip.entries.filter(x => !x.isDir); }
+window.previewEntry = async idx => {
+  const e = getVisibleEntries()[idx];
+  const area = document.getElementById('previewArea');
+  try {
+    const data = await extractEntry(currentZip, e);
+    const low = e.name.toLowerCase();
+    if (/\.(png|jpg|jpeg|gif|webp|bmp)$/.test(low)) {
+      const url = URL.createObjectURL(new Blob([data]));
+      area.innerHTML = `<div class="preview-box"><img src="${url}"></div>`;
+    } else if (/\.(txt|md|json|csv|xml|html|js|css|py|java|kt|swift|log|conf|ini|yml|yaml)$/.test(low)) {
+      const txt = new TextDecoder('utf-8').decode(data.slice(0, 60000));
+      area.innerHTML = `<div class="preview-box">${esc(txt)}</div>`;
+    } else {
+      area.innerHTML = `<div class="preview-box">二进制文件（${fmtSize(data.length)}），请点「提取」保存到本地查看。</div>`;
+    }
+  } catch (err) { alert(err.message); }
+};
+window.saveEntry = async idx => {
+  const e = getVisibleEntries()[idx];
+  try {
+    const data = await extractEntry(currentZip, e);
+    const base = e.name.split('/').pop() || 'file';
+    downloadBlob(new Blob([data]), base);
+  } catch (err) { alert(err.message); }
+};
+
+// ZIP Builder
+let packFiles = [];
+document.getElementById('packInput').onchange = e => {
+  packFiles.push(...Array.from(e.target.files));
+  renderPackList();
+};
+function renderPackList() {
+  document.getElementById('packList').innerHTML = packFiles.map((f, i) => `
+    <div class="file-row">
+      <div class="f-meta"><div class="f-name">${esc(f.name)}</div><div class="f-size">${fmtSize(f.size)}</div></div>
+      <button class="btn" onclick="removePack(${i})">移除</button>
+    </div>
+  `).join('');
+}
+window.removePack = i => { packFiles.splice(i, 1); renderPackList(); };
+
+document.getElementById('btnBuildZip').onclick = async () => {
+  if (!packFiles.length) return alert('请先添加至少一个文件');
+  const localParts = [], centralParts = [];
+  let offset = 0;
+  const te = new TextEncoder();
+  for (const f of packFiles) {
+    const raw = new Uint8Array(await f.arrayBuffer());
+    const nameBytes = te.encode(f.name);
+    let comp = await deflateRaw(raw);
+    let method = 8;
+    if (!comp || comp.length >= raw.length) { comp = raw; method = 0; }
+    const crc = crc32(raw);
+
+    const lfh = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(lfh.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, method, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, comp.length, true);
+    lv.setUint32(22, raw.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lfh.set(nameBytes, 30);
+    localParts.push(lfh, comp);
+
+    const cdh = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(cdh.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, method, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, comp.length, true);
+    cv.setUint32(24, raw.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint32(42, offset, true);
+    cdh.set(nameBytes, 46);
+    centralParts.push(cdh);
+    offset += lfh.length + comp.length;
+  }
+  const cdSize = centralParts.reduce((s, a) => s + a.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, packFiles.length, true);
+  ev.setUint16(10, packFiles.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+
+  let outName = document.getElementById('packName').value.trim() || 'archive.zip';
+  if (!outName.toLowerCase().endsWith('.zip')) outName += '.zip';
+  downloadBlob(new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' }), outName);
+};
+
+document.getElementById('btnSaveNote').onclick = () => {
+  const n = document.getElementById('noteName').value.trim() || '新建文档.txt';
+  const b = document.getElementById('noteBody').value;
+  downloadBlob(new Blob([b], { type: 'text/plain;charset=utf-8' }), n);
+};
+
+// Local AES-256-GCM Password Vault
+const VAULT_KEY = 'unzip_bao_vault_v1';
+let vaultKeyObj = null, vaultItems = [], vaultSalt = null;
+
+async function deriveKey(pwd, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pwd), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name:'PBKDF2', salt, iterations: 120000, hash:'SHA-256' }, base, { name:'AES-GCM', length: 256 }, false, ['encrypt','decrypt']);
+}
+const b64e = u8 => btoa(String.fromCharCode(...u8));
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function saveVault() {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const enc = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, vaultKeyObj, new TextEncoder().encode(JSON.stringify(vaultItems))));
+  localStorage.setItem(VAULT_KEY, JSON.stringify({ salt: b64e(vaultSalt), iv: b64e(iv), data: b64e(enc) }));
+}
+
+document.getElementById('btnUnlockVault').onclick = async () => {
+  const pwd = document.getElementById('masterPwd').value;
+  if (!pwd || pwd.length < 4) return alert('请输入至少 4 位主密码');
+  const raw = localStorage.getItem(VAULT_KEY);
+  try {
+    if (!raw) {
+      vaultSalt = crypto.getRandomValues(new Uint8Array(16));
+      vaultKeyObj = await deriveKey(pwd, vaultSalt);
+      vaultItems = [];
+      await saveVault();
+    } else {
+      const obj = JSON.parse(raw);
+      vaultSalt = b64d(obj.salt);
+      vaultKeyObj = await deriveKey(pwd, vaultSalt);
+      const dec = await crypto.subtle.decrypt({ name:'AES-GCM', iv: b64d(obj.iv) }, vaultKeyObj, b64d(obj.data));
+      vaultItems = JSON.parse(new TextDecoder().decode(dec));
+    }
+    document.getElementById('vaultLockCard').style.display = 'none';
+    document.getElementById('vaultUnlocked').style.display = 'block';
+    document.getElementById('masterPwd').value = '';
+    renderVault();
+  } catch {
+    alert('主密码错误，解密失败');
+  }
+};
+
+document.getElementById('btnLockVault').onclick = () => {
+  vaultKeyObj = null; vaultItems = [];
+  document.getElementById('vaultUnlocked').style.display = 'none';
+  document.getElementById('vaultLockCard').style.display = 'block';
+};
+
+document.getElementById('btnAddVault').onclick = async () => {
+  const title = document.getElementById('vTitle').value.trim();
+  const user = document.getElementById('vUser').value.trim();
+  const pass = document.getElementById('vPass').value;
+  const note = document.getElementById('vNote').value.trim();
+  if (!title || !pass) return alert('请填写名称和密码');
+  vaultItems.unshift({ id: Date.now(), title, user, pass, note });
+  await saveVault();
+  ['vTitle','vUser','vPass','vNote'].forEach(id => document.getElementById(id).value = '');
+  renderVault();
+};
+
+function renderVault() {
+  const kw = document.getElementById('vSearch').value.trim().toLowerCase();
+  const list = vaultItems.filter(x => !kw || (x.title + x.user + x.note).toLowerCase().includes(kw));
+  document.getElementById('vaultList').innerHTML = list.map(x => `
+    <div class="file-row">
+      <div class="f-meta">
+        <div class="f-name">${esc(x.title)}</div>
+        <div class="f-size">${esc(x.user)}${x.note ? ' · ' + esc(x.note) : ''}</div>
+      </div>
+      <button class="btn primary" onclick="copyPass(${x.id})">复制密码</button>
+      <button class="btn" onclick="delVault(${x.id})">删</button>
+    </div>
+  `).join('') || '<div class="sub">暂无条目</div>';
+}
+document.getElementById('vSearch').oninput = renderVault;
+window.copyPass = id => {
+  const item = vaultItems.find(x => x.id === id);
+  if (item) navigator.clipboard?.writeText(item.pass).then(() => alert('已复制密码到剪贴板')).catch(() => prompt('请手动复制密码：', item.pass));
+};
+window.delVault = async id => {
+  vaultItems = vaultItems.filter(x => x.id !== id); await saveVault(); renderVault();
+};
+
+function downloadBlob(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('view-' + b.dataset.tab).classList.add('active');
+});
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+</body>
+</html>

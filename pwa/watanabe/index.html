@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="渡边记账">
+  <meta name="theme-color" content="#1e293b">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <title>渡边记账</title>
+  <style>
+    :root {
+      --bg: #f5f6f8; --card: #ffffff; --text: #111827; --sub: #6b7280;
+      --accent: #1e293b; --line: rgba(15,23,42,.08); --green: #16a34a; --red: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17; --card: #161d2b; --text: #f3f4f6; --sub: #9ca3af;
+        --accent: #38bdf8; --line: rgba(255,255,255,.09); --green: #4ade80; --red: #f87171;
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg); color: var(--text); display: flex; flex-direction: column; overflow: hidden;
+    }
+    header {
+      padding: calc(env(safe-area-inset-top) + 12px) 16px 12px;
+      background: var(--card); border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .month-bar { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; }
+    .btn {
+      border: 1px solid var(--line); background: var(--bg); color: var(--text);
+      border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #08121f; } }
+    .seg {
+      display: inline-flex; background: var(--bg); padding: 3px; border-radius: 10px; border: 1px solid var(--line);
+    }
+    .seg button {
+      border: none; background: transparent; color: var(--sub); padding: 5px 12px;
+      border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .seg button.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+
+    main { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 14px 86px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: var(--card); border-radius: 16px; padding: 14px; border: 1px solid var(--line); margin-bottom: 12px;
+    }
+    .sum-item { text-align: center; }
+    .sum-label { font-size: 11px; color: var(--sub); }
+    .sum-val { font-size: 16px; font-weight: 800; margin-top: 4px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+
+    /* List */
+    .day-group { background: var(--card); border-radius: 16px; border: 1px solid var(--line); margin-bottom: 10px; overflow: hidden; }
+    .dg-head {
+      padding: 8px 14px; font-size: 12px; color: var(--sub); background: rgba(128,128,128,.05);
+      display: flex; justify-content: space-between; border-bottom: 1px solid var(--line);
+    }
+    .tx-row {
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--line); cursor: pointer;
+    }
+    .tx-row:last-child { border-bottom: none; }
+    .tx-ico {
+      width: 36px; height: 36px; border-radius: 11px; background: rgba(128,128,128,.1);
+      display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+    }
+    .tx-mid { flex: 1; min-width: 0; }
+    .tx-title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-sub { font-size: 11px; color: var(--sub); margin-top: 2px; }
+    .tx-amt { font-size: 15px; font-weight: 800; flex-shrink: 0; }
+
+    /* Calendar */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background: var(--card); border-radius: 16px; padding: 10px; border: 1px solid var(--line); margin-bottom: 12px; }
+    .cal-dow { text-align: center; font-size: 11px; color: var(--sub); padding-bottom: 6px; font-weight: 700; }
+    .cal-cell {
+      min-height: 52px; border-radius: 10px; padding: 4px 2px; text-align: center;
+      border: 1px solid transparent; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cal-cell.sel { border-color: var(--accent); background: rgba(56,189,248,.1); }
+    .cal-d { font-size: 12px; font-weight: 700; }
+    .cal-net { font-size: 10px; font-weight: 700; word-break: break-all; }
+
+    /* Charts */
+    .card { background: var(--card); border-radius: 16px; padding: 14px; border: 1px solid var(--line); margin-bottom: 12px; }
+    .card h3 { margin: 0 0 10px; font-size: 15px; }
+    .chart-controls { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .legend { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .leg-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    th, td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    tfoot td { font-weight: 800; border-top: 2px solid var(--line); }
+
+    /* FAB */
+    .fab {
+      position: fixed; right: 18px; bottom: calc(env(safe-area-inset-bottom) + 74px); z-index: 20;
+      width: 54px; height: 54px; border-radius: 50%; border: none; background: var(--accent); color: #fff;
+      font-size: 28px; font-weight: 500; box-shadow: 0 8px 22px rgba(0,0,0,.24); cursor: pointer;
+    }
+    @media (prefers-color-scheme: dark) { .fab { color: #08121f; } }
+
+    nav.tabs {
+      padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
+      background: var(--card); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--sub); font-size: 12px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; cursor: pointer;
+    }
+    .tab-btn.active { color: var(--accent); }
+
+    /* Modal */
+    .modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: none; align-items: flex-end; justify-content: center; }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; background: var(--card); border-radius: 22px 22px 0 0;
+      padding: 18px 16px calc(env(safe-area-inset-bottom) + 20px); max-height: 90vh; overflow-y: auto;
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--text); font-size: 14px; font-family: inherit;
+    }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .cat-btn {
+      padding: 8px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+      color: var(--text); font-size: 12px; cursor: pointer; text-align: center;
+    }
+    .cat-btn.active { border-color: var(--accent); background: rgba(56,189,248,.14); font-weight: 700; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pending-item {
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="month-bar">
+    <button class="btn" id="prevMonth">‹</button>
+    <span id="monthLabel"></span>
+    <button class="btn" id="nextMonth">›</button>
+  </div>
+  <div class="seg" id="homeSeg">
+    <button class="active" data-mode="list">列表</button>
+    <button data-mode="calendar">日历</button>
+  </div>
+</header>
+
+<main>
+  <section id="view-home" class="view active">
+    <div class="summary">
+      <div class="sum-item"><div class="sum-label">当月收入</div><div class="sum-val pos" id="sumIn">0.00</div></div>
+      <div class="sum-item"><div class="sum-label">当月支出</div><div class="sum-val neg" id="sumOut">0.00</div></div>
+      <div class="sum-item"><div class="sum-label">当月结余</div><div class="sum-val" id="sumNet">0.00</div></div>
+    </div>
+    <div id="calWrap" style="display:none;"></div>
+    <div id="txList"></div>
+  </section>
+
+  <section id="view-charts" class="view">
+    <div class="card">
+      <div class="chart-controls">
+        <div class="seg" id="chartTypeSeg">
+          <button class="active" data-ct="pie">饼状图</button>
+          <button data-ct="line">折线图</button>
+        </div>
+        <div class="seg" id="chartDirSeg">
+          <button class="active" data-dir="expense">支出</button>
+          <button data-dir="income">收入</button>
+        </div>
+      </div>
+      <div id="chartCanvas" style="display:flex;justify-content:center;align-items:center;min-height:200px;"></div>
+      <div id="chartLegend" class="legend"></div>
+    </div>
+    <div class="card" id="dailyTableCard" style="display:none;">
+      <h3>每日收支明细</h3>
+      <div id="dailyTable"></div>
+    </div>
+  </section>
+
+  <section id="view-settings" class="view">
+    <div class="card">
+      <h3>作者寄语</h3>
+      <p style="font-size:13px;line-height:1.65;color:var(--sub);margin:0;">
+        渡边是日本的一个大姓，在日本社会深陷通缩时，出现了一群“渡边太太”。因国情不同，我们无法像“渡边太太”那样开源，但我们可以用渡边记账来节流。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>实验功能：微信 / 支付宝 CSV 本地导入</h3>
+      <p style="font-size:12px;color:var(--sub);margin:0 0 10px;">完全在浏览器本地解析，不上传任何服务器。解析后进入“待确认”列表，核对无误点“入账”才会写入账本。</p>
+      <label class="btn primary" style="display:inline-block;cursor:pointer;">选择账单 .csv 文件<input id="csvFile" type="file" accept=".csv,.txt" hidden></label>
+      <div id="pendingWrap" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <h3>本地数据备份与恢复</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn primary" id="btnExport">导出 JSON 备份</button>
+        <label class="btn" style="cursor:pointer;">恢复 JSON<input id="btnImport" type="file" accept=".json" hidden></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="fab" id="fabAdd">+</button>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="home"><span>📒</span><span>账本</span></button>
+  <button class="tab-btn" data-tab="charts"><span>📊</span><span>图表</span></button>
+  <button class="tab-btn" data-tab="settings"><span>⚙️</span><span>设置</span></button>
+</nav>
+
+<div class="modal-bg" id="txModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 id="txModalTitle" style="margin:0;">记一笔</h3>
+      <div class="seg" id="txDirSeg">
+        <button class="active" data-d="expense">支出</button>
+        <button data-d="income">收入</button>
+      </div>
+    </div>
+    <input type="hidden" id="txId">
+    <div class="field"><label>金额（元）</label><input id="txAmt" type="number" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+    <div class="field"><label>分类</label><div class="cat-grid" id="catGrid"></div></div>
+    <div class="two">
+      <div class="field"><label>日期</label><input id="txDate" type="date"></div>
+      <div class="field"><label>支付方式</label>
+        <select id="txPay"><option>微信</option><option>支付宝</option><option>银行卡</option><option>现金</option><option>Apple Pay</option><option>其他</option></select>
+      </div>
+    </div>
+    <div class="two">
+      <div class="field"><label>商户 / 对方</label><input id="txMerchant" placeholder="选填"></div>
+      <div class="field"><label>备注</label><input id="txNote" placeholder="选填"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn primary" id="btnSaveTx" style="flex:1;padding:11px;">保存入账</button>
+      <button class="btn" id="btnDelTx" style="color:var(--red);display:none;">删除</button>
+      <button class="btn" id="btnCancelTx">取消</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY = 'watanabe_pwa_v1';
+const EXP_CATS = [
+  ['🍜','餐饮'],['🚇','交通'],['🛒','日用'],['🎮','娱乐'],
+  ['📚','学习'],['🏠','住房'],['👕','服饰'],['📦','其他']
+];
+const INC_CATS = [['💰','工资'],['🧧','转账/红包'],['📈','兼职/理财'],['✨','其他收入']];
+const PALETTE = ['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#ec4899','#06b6d4','#64748b'];
+
+let txs = JSON.parse(localStorage.getItem(KEY) || '[]');
+let curYear = new Date().getFullYear(), curMonth = new Date().getMonth() + 1;
+let homeMode = 'list', selectedDay = null;
+let chartType = 'pie', chartDir = 'expense';
+let modalDir = 'expense', modalCat = '餐饮';
+let pendingList = [];
+
+function save() { localStorage.setItem(KEY, JSON.stringify(txs)); }
+const pad = n => String(n).padStart(2, '0');
+const ymStr = () => `${curYear}-${pad(curMonth)}`;
+const monthTxs = () => txs.filter(t => (t.date || '').startsWith(ymStr()));
+const catIcon = (dir, name) => (dir === 'income' ? INC_CATS : EXP_CATS).find(c => c[1] === name)?.[0] || '🧾';
+const esc = s => String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function render() {
+  document.getElementById('monthLabel').textContent = `${curYear}年${pad(curMonth)}月`;
+  const list = monthTxs();
+  let inc = 0, exp = 0;
+  list.forEach(t => t.type === 'income' ? inc += t.amount : exp += t.amount);
+  const net = inc - exp;
+  document.getElementById('sumIn').textContent = '+' + inc.toFixed(2);
+  document.getElementById('sumOut').textContent = '-' + exp.toFixed(2);
+  const netEl = document.getElementById('sumNet');
+  netEl.textContent = (net >= 0 ? '+' : '') + net.toFixed(2);
+  netEl.className = 'sum-val ' + (net >= 0 ? 'pos' : 'neg');
+
+  const calWrap = document.getElementById('calWrap');
+  if (homeMode === 'calendar') {
+    calWrap.style.display = 'block';
+    renderCalendar(list);
+  } else {
+    calWrap.style.display = 'none';
+    selectedDay = null;
+  }
+  const filtered = selectedDay ? list.filter(t => t.date === selectedDay) : list;
+  renderTxList(filtered);
+  renderCharts(list);
+}
+
+function renderCalendar(list) {
+  const byDay = {};
+  list.forEach(t => {
+    byDay[t.date] = (byDay[t.date] || 0) + (t.type === 'income' ? t.amount : -t.amount);
+  });
+  const firstDow = new Date(curYear, curMonth - 1, 1).getDay();
+  const daysInMonth = new Date(curYear, curMonth, 0).getDate();
+  let html = '<div class="cal-grid">' + ['日','一','二','三','四','五','六'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for (let i = 0; i < firstDow; i++) html += '<div></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${ymStr()}-${pad(d)}`;
+    const v = byDay[ds];
+    const cls = ds === selectedDay ? 'cal-cell sel' : 'cal-cell';
+    const netHtml = v !== undefined ? `<div class="cal-net ${v>=0?'pos':'neg'}">${v>=0?'+':''}${v.toFixed(0)}</div>` : '';
+    html += `<div class="${cls}" onclick="pickCalDay('${ds}')"><div class="cal-d">${d}</div>${netHtml}</div>`;
+  }
+  html += '</div>';
+  document.getElementById('calWrap').innerHTML = html;
+}
+window.pickCalDay = ds => { selectedDay = (selectedDay === ds ? null : ds); render(); };
+
+function renderTxList(list) {
+  const el = document.getElementById('txList');
+  if (!list.length) {
+    el.innerHTML = `<div style="text-align:center;color:var(--sub);padding:44px 12px;font-size:14px;">${selectedDay ? selectedDay + ' 无记录' : '本月还没有记账，点右下角 + 记一笔吧'}</div>`;
+    return;
+  }
+  const groups = {};
+  list.slice().sort((a,b) => (b.date + b.id).localeCompare(a.date + a.id)).forEach(t => {
+    (groups[t.date] = groups[t.date] || []).push(t);
+  });
+  el.innerHTML = Object.keys(groups).sort().reverse().map(date => {
+    const items = groups[date];
+    const net = items.reduce((s,t) => s + (t.type==='income'?t.amount:-t.amount), 0);
+    return `<div class="day-group">
+      <div class="dg-head"><span>${date}</span><span class="${net>=0?'pos':'neg'}">结余 ${net>=0?'+':''}${net.toFixed(2)}</span></div>
+      ${items.map(t => `<div class="tx-row" onclick="editTx('${t.id}')">
+        <div class="tx-ico">${catIcon(t.type, t.category)}</div>
+        <div class="tx-mid">
+          <div class="tx-title">${esc(t.category)}${t.merchant ? ' · ' + esc(t.merchant) : ''}</div>
+          <div class="tx-sub">${esc(t.payMethod || '')}${t.note ? ' · ' + esc(t.note) : ''}</div>
+        </div>
+        <div class="tx-amt ${t.type==='income'?'pos':'neg'}">${t.type==='income'?'+':'-'}${t.amount.toFixed(2)}</div>
+      </div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+function renderCharts(list) {
+  const cvs = document.getElementById('chartCanvas');
+  const leg = document.getElementById('chartLegend');
+  const tblCard = document.getElementById('dailyTableCard');
+  const filtered = list.filter(t => t.type === chartDir);
+
+  if (chartType === 'pie') {
+    tblCard.style.display = 'none';
+    const map = {};
+    filtered.forEach(t => map[t.category] = (map[t.category] || 0) + t.amount);
+    const entries = Object.entries(map).sort((a,b) => b[1] - a[1]);
+    const total = entries.reduce((s, e) => s + e[1], 0);
+    if (!total) {
+      cvs.innerHTML = '<div style="color:var(--sub);font-size:13px;">本月暂无该类型数据</div>';
+      leg.innerHTML = ''; return;
+    }
+    let acc = 0; const r = 72, cx = 100, cy = 100, circ = 2 * Math.PI * r;
+    const segs = entries.map((e, i) => {
+      const pct = e[1] / total, dash = pct * circ, offset = -acc * circ; acc += pct;
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${PALETTE[i%PALETTE.length]}" stroke-width="26" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+    }).join('');
+    cvs.innerHTML = `<svg width="200" height="200" viewBox="0 0 200 200">${segs}<text x="100" y="96" text-anchor="middle" fill="currentColor" font-size="11" opacity=".6">${chartDir==='expense'?'总支出':'总收入'}</text><text x="100" y="116" text-anchor="middle" fill="currentColor" font-size="15" font-weight="800">${total.toFixed(2)}</text></svg>`;
+    leg.innerHTML = entries.map((e, i) => `<div class="leg-row">
+      <span class="leg-dot" style="background:${PALETTE[i%PALETTE.length]}"></span>
+      <span style="flex:1;">${esc(e[0])}</span>
+      <span style="color:var(--sub);">${(e[1]/total*100).toFixed(1)}%</span>
+      <b>¥${e[1].toFixed(2)}</b>
+    </div>`).join('');
+  } else {
+    leg.innerHTML = '';
+    tblCard.style.display = 'block';
+    const days = new Date(curYear, curMonth, 0).getDate();
+    const vals = [];
+    for (let d = 1; d <= days; d++) {
+      const ds = `${ymStr()}-${pad(d)}`;
+      const v = filtered.filter(t => t.date === ds).reduce((s,t) => s + t.amount, 0);
+      vals.push({ d, ds, v });
+    }
+    const maxV = Math.max(10, ...vals.map(x => x.v));
+    const W = 320, H = 160, padX = 16, padY = 16;
+    const pts = vals.map((x, i) => {
+      const px = padX + (i / Math.max(1, days - 1)) * (W - padX * 2);
+      const py = H - padY - (x.v / maxV) * (H - padY * 2);
+      return `${px.toFixed(1)},${py.toFixed(1)}`;
+    }).join(' ');
+    const stroke = chartDir === 'expense' ? '#ef4444' : '#16a34a';
+    cvs.innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="${stroke}" stroke-width="2.5" points="${pts}" /><text x="${padX}" y="12" fill="currentColor" font-size="10" opacity=".6">峰值 ¥${maxV.toFixed(0)}</text></svg>`;
+
+    // Daily table with total row
+    const dailyMap = {};
+    list.forEach(t => {
+      const row = dailyMap[t.date] || { inc: 0, exp: 0 };
+      if (t.type === 'income') row.inc += t.amount; else row.exp += t.amount;
+      dailyMap[t.date] = row;
+    });
+    const dates = Object.keys(dailyMap).sort();
+    let totIn = 0, totOut = 0;
+    const rows = dates.map(ds => {
+      const r = dailyMap[ds]; totIn += r.inc; totOut += r.exp; const net = r.inc - r.exp;
+      return `<tr><td>${ds}</td><td class="pos">${r.inc.toFixed(2)}</td><td class="neg">${r.exp.toFixed(2)}</td><td class="${net>=0?'pos':'neg'}">${net>=0?'+':''}${net.toFixed(2)}</td></tr>`;
+    }).join('');
+    document.getElementById('dailyTable').innerHTML = dates.length
+      ? `<table><thead><tr><th>日期</th><th>收入</th><th>支出</th><th>结余</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>总计</td><td class="pos">${totIn.toFixed(2)}</td><td class="neg">${totOut.toFixed(2)}</td><td class="${totIn-totOut>=0?'pos':'neg'}">${(totIn-totOut>=0?'+':'')+(totIn-totOut).toFixed(2)}</td></tr></tfoot></table>`
+      : '<div style="color:var(--sub);font-size:13px;">本月暂无记录</div>';
+  }
+}
+
+function openTxModal(t = null) {
+  document.getElementById('txModalTitle').textContent = t ? '编辑记录' : '记一笔';
+  document.getElementById('txId').value = t?.id || '';
+  modalDir = t?.type || 'expense';
+  modalCat = t?.category || (modalDir === 'income' ? INC_CATS[0][1] : EXP_CATS[0][1]);
+  document.getElementById('txAmt').value = t ? t.amount : '';
+  document.getElementById('txDate').value = t?.date || new Date().toISOString().slice(0,10);
+  document.getElementById('txPay').value = t?.payMethod || '微信';
+  document.getElementById('txMerchant').value = t?.merchant || '';
+  document.getElementById('txNote').value = t?.note || '';
+  document.getElementById('btnDelTx').style.display = t ? 'inline-block' : 'none';
+  syncModalDir();
+  document.getElementById('txModal').classList.add('open');
+}
+window.editTx = id => { const t = txs.find(x => x.id === id); if (t) openTxModal(t); };
+
+function syncModalDir() {
+  document.querySelectorAll('#txDirSeg button').forEach(b => b.classList.toggle('active', b.dataset.d === modalDir));
+  const cats = modalDir === 'income' ? INC_CATS : EXP_CATS;
+  if (!cats.some(c => c[1] === modalCat)) modalCat = cats[0][1];
+  document.getElementById('catGrid').innerHTML = cats.map(c =>
+    `<button class="cat-btn ${c[1]===modalCat?'active':''}" onclick="pickCat('${c[1]}')">${c[0]}<br>${c[1]}</button>`
+  ).join('');
+}
+window.pickCat = c => { modalCat = c; syncModalDir(); };
+
+document.getElementById('fabAdd').onclick = () => openTxModal();
+document.getElementById('btnCancelTx').onclick = () => document.getElementById('txModal').classList.remove('open');
+document.querySelectorAll('#txDirSeg button').forEach(b => b.onclick = () => { modalDir = b.dataset.d; syncModalDir(); });
+
+document.getElementById('btnSaveTx').onclick = () => {
+  const amt = parseFloat(document.getElementById('txAmt').value);
+  if (!amt || amt <= 0) return alert('请输入有效金额');
+  const item = {
+    id: document.getElementById('txId').value || ('tx_' + Date.now()),
+    type: modalDir, amount: amt, category: modalCat,
+    date: document.getElementById('txDate').value || new Date().toISOString().slice(0,10),
+    payMethod: document.getElementById('txPay').value,
+    merchant: document.getElementById('txMerchant').value.trim(),
+    note: document.getElementById('txNote').value.trim()
+  };
+  const i = txs.findIndex(x => x.id === item.id);
+  if (i >= 0) txs[i] = item; else txs.push(item);
+  save(); document.getElementById('txModal').classList.remove('open'); render();
+};
+document.getElementById('btnDelTx').onclick = () => {
+  const id = document.getElementById('txId').value;
+  txs = txs.filter(x => x.id !== id);
+  save(); document.getElementById('txModal').classList.remove('open'); render();
+};
+
+document.getElementById('prevMonth').onclick = () => { curMonth--; if (curMonth < 1) { curMonth = 12; curYear--; } selectedDay = null; render(); };
+document.getElementById('nextMonth').onclick = () => { curMonth++; if (curMonth > 12) { curMonth = 1; curYear++; } selectedDay = null; render(); };
+document.querySelectorAll('#homeSeg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#homeSeg button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); homeMode = b.dataset.mode; render();
+});
+document.querySelectorAll('#chartTypeSeg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#chartTypeSeg button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); chartType = b.dataset.ct; render();
+});
+document.querySelectorAll('#chartDirSeg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#chartDirSeg button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); chartDir = b.dataset.dir; render();
+});
+document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('view-' + b.dataset.tab).classList.add('active');
+  document.getElementById('homeSeg').style.visibility = b.dataset.tab === 'home' ? 'visible' : 'hidden';
+});
+
+// Experimental local CSV parser (WeChat / Alipay)
+document.getElementById('csvFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const buf = await f.arrayBuffer();
+  let text = new TextDecoder('utf-8').decode(buf);
+  if (!text.includes('交易') && !text.includes('金额')) {
+    try { text = new TextDecoder('gbk').decode(buf); } catch {}
+  }
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  pendingList = [];
+  for (const line of lines) {
+    const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+    const dateCol = cols.find(c => /^\d{4}[-/]\d{1,2}[-/]\d{1,2}/.test(c));
+    const amtCol = cols.find(c => /^[¥￥]?\d+(\.\d{1,2})?$/.test(c));
+    if (!dateCol || !amtCol) continue;
+    const isInc = cols.some(c => c === '收入');
+    const isExp = cols.some(c => c === '支出');
+    if (!isInc && !isExp) continue;
+    const amt = parseFloat(amtCol.replace(/[¥￥]/g, ''));
+    if (!amt) continue;
+    const date = dateCol.slice(0, 10).replace(/\//g, '-');
+    const merchant = cols[2] || cols[3] || '账单导入';
+    pendingList.push({
+      id: 'csv_' + Date.now() + '_' + pendingList.length,
+      type: isInc ? 'income' : 'expense', amount: amt,
+      category: isInc ? '其他收入' : '其他', date,
+      payMethod: text.includes('支付宝') ? '支付宝' : '微信',
+      merchant: merchant.slice(0, 24), note: 'CSV导入'
+    });
+    if (pendingList.length >= 50) break;
+  }
+  renderPending();
+};
+
+function renderPending() {
+  const w = document.getElementById('pendingWrap');
+  if (!pendingList.length) { w.innerHTML = '<div style="font-size:12px;color:var(--sub);">暂无待确认记录（未识别到微信/支付宝收支行）</div>'; return; }
+  w.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b style="font-size:13px;">待确认（${pendingList.length} 条）</b><button class="btn primary" onclick="confirmAllPending()">全部入账</button></div>` +
+    pendingList.map((p, idx) => `<div class="pending-item">
+      <div><b>${esc(p.merchant)}</b><div style="font-size:11px;color:var(--sub);">${p.date} · ${p.payMethod}</div></div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <b class="${p.type==='income'?'pos':'neg'}">${p.type==='income'?'+':'-'}${p.amount.toFixed(2)}</b>
+        <button class="btn" onclick="confirmOne(${idx})">入账</button>
+      </div>
+    </div>`).join('');
+}
+window.confirmOne = idx => { txs.push(pendingList.splice(idx, 1)[0]); save(); renderPending(); render(); };
+window.confirmAllPending = () => { txs.push(...pendingList); pendingList = []; save(); renderPending(); render(); alert('已全部入账'); };
+
+document.getElementById('btnExport').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(txs, null, 2)], {type:'application/json'}));
+  a.download = `渡边记账备份-${ymStr()}.json`; a.click();
+};
+document.getElementById('btnImport').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    const arr = JSON.parse(t);
+    if (Array.isArray(arr)) { txs = arr; save(); render(); alert(`已恢复 ${arr.length} 条记录`); }
+  }).catch(() => alert('JSON 无效'));
+};
+
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+</body>
+</html>

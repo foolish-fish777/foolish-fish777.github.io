@@ -1,0 +1,14 @@
+{
+  "name": "解压宝",
+  "short_name": "解压宝",
+  "description": "纯本地 ZIP 压缩解压预览、AES-256 加密密码本与文件箱，全程零上传。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

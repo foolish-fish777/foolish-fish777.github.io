@@ -1,0 +1,14 @@
+{
+  "name": "MAX课程表",
+  "short_name": "MAX课程表",
+  "description": "本地离线课程表工具：周/日排课、作息设置、6 套免费主题与相册 DIY 背景、导出日历。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f7f4",
+  "theme_color": "#2f5d50",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
