@@ -1,6 +1,0 @@
-{
-    "version":  "1.2.0",
-    "runtime":  "native-win32",
-    "channel":  "native-verification",
-    "implementation":  "settings-shell"
-}
